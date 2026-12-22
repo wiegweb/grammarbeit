@@ -13,7 +13,7 @@
 :root{--paper:#f7f8fe;--paper-2:#efeefe;--card:#fff;--ink:#1e1b45;--ink-2:#5a5a80;--rule:#dcdff2;--line:#b0b4d6;--ok:#15804d;--ok-bg:#f1faf5;--bad:#b3261e;--bad-2:#c7361a;--bad-bg:#fdece8;--amber:#8a5a00;--amber-bg:#fff6e0;--amber-line:#d8a126;--focus:#6b3fd4;--sky:#f1effe;--vio:#4a2fa8;--fade:linear-gradient(100deg,#6b3fd4,#3b74d6) border-box;--soft:linear-gradient(100deg,#f0ebff,#e8f5ff);--edge:#c9c5ec;
   --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--serif:ui-serif,'New York',Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation}
 html{background:var(--paper)}
 body{margin:0;min-height:100vh;background:linear-gradient(rgba(247,248,254,0) 40%,#f7f8fe) top/100% 330px no-repeat,linear-gradient(112deg,#d8caff 0%,#cfdcff 45%,#c4ebff 100%) top/100% 330px no-repeat,var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -518,11 +518,13 @@ function trayHtml(t) {
   return '<div class="tray">' + pens + '</div>';
 }
 /* Fest am unteren Rand: Rückgängig und nächster Stift */
+/* „Nächste Umschreibung“, aber nicht „Nächste Nebensatz“ */
+function naechste(t) { return 'Nächste ' + (/(form|ung|heit|keit|ion|stelle|art|zeit|phrase|gruppe)$/i.test(t.einheit) ? t.einheit : 'Lösung'); }
 function hatDock(t) { return !!t && (t.typ === 'markieren' || t.typ === 'anzahl'); }
 function dockHtml(t) {
   if (!hatDock(t)) return '';
   return '<div class="dock"><p class="traymsg" id="m-msg" role="status"></p><div class="dock-in">' + (t.typ === 'anzahl' ? '<img class="dock-pen" src="' + PEN.lila + '" alt="">' : '') + '<button type="button" class="btn sec" id="m-undo">Rückgängig</button>' +
-    (t.typ === 'markieren' ? '<button type="button" class="btn" id="m-next">Nächste ' + esc(t.einheit) + '</button>' : '') + '</div></div>';
+    (t.typ === 'markieren' ? '<button type="button" class="btn" id="m-next">' + esc(naechste(t)) + '</button>' : '') + '</div></div>';
 }
 function bindMark(t) {
   var undo = S.undo[t.nr] = S.undo[t.nr] || [];
@@ -585,7 +587,7 @@ function toast(title, text, ms) {
   var el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status');
   el.innerHTML = '<div><b>' + esc(title) + '</b>' + (text ? '<div class="small">' + esc(text) + '</div>' : '') + '</div><button type="button">OK</button>';
   document.body.appendChild(el);
-  el.querySelector('button').addEventListener('click', function () { el.remove(); });
+  el.addEventListener('click', function () { el.remove(); }); // überall antippbar: Die Meldung liegt über den Aufgaben-Reitern
   setTimeout(function () { if (el.parentNode) el.remove(); }, ms || 6000);
 }
 
@@ -1213,7 +1215,8 @@ function hookPage() {
   window.addEventListener('pagehide', function () { if (S && S.run && !S.run.final && !S.gesperrt) saveRun(); });
 }
 function curTask() { return taskByNr(S.arbeit, S.run.page); }
-function ans(nr) { var a = S.run.answers[nr]; if (!a || typeof a !== 'object') a = S.run.answers[nr] = {}; return a; }
+/* Leere Antworten kommen vom Server als [] zurück – darin gingen neue Eingaben beim Speichern verloren */
+function ans(nr) { var a = S.run.answers[nr]; if (!a || typeof a !== 'object' || Array.isArray(a)) a = S.run.answers[nr] = {}; return a; }
 function changed() { saveRun(); syncSoon(); updateTabs(); }
 function go(page, noScroll) {
   if (PAGES.indexOf(page) < 0) page = 'text';
@@ -1287,7 +1290,7 @@ function taskHtml(t) {
   if (t.typ === 'heft') return '<div class="task"><span class="heftbadge">✎ Im Heft bearbeiten</span>' + head + heftInhalt(S.arbeit, t) + '</div>';
   if (t.typ === 'markieren' || t.typ === 'anzahl') {
     var how = t.typ === 'markieren'
-      ? '<div class="how"><p>Eine Lösung besteht oft aus <b>mehreren Wörtern</b>, die auseinanderstehen können.</p><ol><li>Tippe <b>alle Wörter</b> einer Lösung an.</li><li>Dann <b>„Nächste ' + esc(t.einheit) + '“</b> – du bekommst einen neuen Stift.</li></ol><p class="muted small">Falsch markiert? Wort noch einmal antippen.</p></div>'
+      ? '<div class="how"><p>Eine Lösung besteht oft aus <b>mehreren Wörtern</b>, die auseinanderstehen können.</p><ol><li>Tippe <b>alle Wörter</b> einer Lösung an.</li><li>Dann <b>„' + esc(naechste(t)) + '“</b> – du bekommst einen neuen Stift.</li></ol><p class="muted small">Falsch markiert? Wort noch einmal antippen.</p></div>'
       : '<div class="how"><p>Markiere die ' + esc(t.einheitMehrzahl) + ' im Text, auch wenn sie aus <b>mehreren Teilen</b> bestehen. Trage dann die Anzahl ein.</p><p class="muted small">Falsch markiert? Wort noch einmal antippen.</p></div>';
     return '<div class="task' + (t.typ === 'anzahl' ? ' zwei' : '') + '">' + head + how + '<div class="sp-l"><div class="abs">Abschnitt ' + t.abschnitt + '</div><div class="text" id="mtext">' + markText(t) + '</div></div>' +
       '<div class="sp-r">' + (t.typ === 'anzahl' ? countHtml(t) : '') + '<div id="tray">' + trayHtml(t) + '</div>' + '</div></div>';
@@ -1736,7 +1739,7 @@ function drawS2() {
 }
 function uebernimmQuelle(obj, id, geprueft) {
   if (!FAECHER[str(obj.fach)]) obj.fach = E.v.fach; if (!obj.klasse) obj.klasse = E.v.klasse;
-  E.q = obj; E.ok = geprueft || {}; E.textOk = !!geprueft; E.id = id || null; E.v.fach = str(obj.fach); E.v.klasse = Math.max(5, Math.min(10, rund(ganz(obj.klasse)) || 7)); if (obj.art === 'probe' || obj.art === 'ka') E.v.art = obj.art;
+  E.q = obj; E.ok = geprueft || {}; E.textOk = !!(geprueft && geprueft._text); E.id = id || null; E.v.fach = str(obj.fach); E.v.klasse = Math.max(5, Math.min(10, rund(ganz(obj.klasse)) || 7)); if (obj.art === 'probe' || obj.art === 'ka') E.v.art = obj.art;
   merke(); drawNeu(); var s = $('#s3'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -1861,7 +1864,7 @@ function drawS4() {
   }
 }
 function speichere() {
-  if (!E.id) E.id = uid(10); merke(); var A = K.arbeit, q = clone(E.q); q.geprueft = E.ok; q.art = E.v.art; delete q.hinweise;
+  if (!E.id) E.id = uid(10); merke(); var A = K.arbeit, q = clone(E.q); q.geprueft = Object.assign({}, E.ok, { _text: !!E.textOk }); q.art = E.v.art; delete q.hinweise;
   return lk('sammlung_save', { id: E.id, titel: A.textTitel || A.titel, info: JSON.stringify({ fach: A.fach, klasse: A.klasse, punkte: A.gesamt, titel: A.titel, art: E.v.art, offen: offen().length + K.fehler.length }), quelle: JSON.stringify(q) }, 2);
 }
 function parseRoster(t) { return String(t || '').split(/[\n,;]+/).map(normKennung).filter(Boolean).slice(0, 60); }
@@ -1994,7 +1997,7 @@ function zeileMenu(sub) {
   var kn = [{ text: 'Kürzel speichern', fn: function (el) { var k = normKennung($('#zm-k', el).value); if (!k) return false; if (k !== r.kennung) tu({ op: 'rename', kennung: k }); } }];
   if (d.status === 'open' && !r.final && d.deadline) kn.push({ text: 'Mehr Zeit geben', art: 'sec', fn: function () { setTimeout(function () { zeitFenster('Mehr Zeit für ' + r.kennung, 'Zum Beispiel als Nachteilsausgleich. Nur dieses iPad bekommt die Zeit.', function (m) { liveTu('extend', { subId: sub, minutes: m }).catch(function () {}); }); }, 0); } });
   if (r.final && d.status === 'open') kn.push({ text: 'Abgabe zurückgeben', art: 'sec', fn: function () { if (d.deadline) setTimeout(function () { zeitFenster(r.kennung + ' weiterschreiben lassen?', 'Die Antworten bleiben erhalten und lassen sich wieder ändern.', function (m) { tu({ op: 'release', minutes: m }); }, 'Mindestens so viel Zeit bleibt dann noch:'); }, 0); else tu({ op: 'release', minutes: 5 }); } });
-  kn.push({ text: 'Löschen', art: 'danger', fn: function () { setTimeout(function () { popup({ titel: r.kennung + ' löschen?', html: '<p>Die Antworten dieses Geräts werden vom Server gelöscht.</p>', knoepfe: [{ text: 'Löschen', art: 'danger', fn: function () { tu({ op: 'delete' }); } }, { text: 'Abbrechen', art: 'sec' }] }); }, 0); } }, { text: 'Schließen', art: 'quiet' });
+  kn.push({ text: 'Löschen', art: 'danger', fn: function () { setTimeout(function () { popup({ titel: r.kennung + ' löschen?', html: '<p>Die Antworten dieses Geräts werden vom Server gelöscht. Schließe vorher die Seite auf dem iPad, sonst meldet es sich von selbst wieder an.</p>', knoepfe: [{ text: 'Löschen', art: 'danger', fn: function () { tu({ op: 'delete' }); } }, { text: 'Abbrechen', art: 'sec' }] }); }, 0); } }, { text: 'Schließen', art: 'quiet' });
   popup({ titel: r.kennung, html: '<label class="f" for="zm-k" style="margin-top:0">Kürzel</label><input type="text" id="zm-k" maxlength="12" value="' + esc(r.kennung) + '" autocomplete="off" autocapitalize="characters" spellcheck="false">' + (r.final && d.status === 'closed' ? '<p class="hint">Zum Weiterschreiben zuerst die Arbeit wieder öffnen.</p>' : ''), knoepfe: kn, keinFokus: true });
 }
 function qrIn(el, code, size) { if (!el) return; el.innerHTML = ''; try { new QRCode(el, { text: baseUrl() + '#' + code, width: size, height: size, correctLevel: QRCode.CorrectLevel.M }); } catch (e) {} }
@@ -2221,7 +2224,7 @@ function pdfReport(d, rows) {
     t += 8; doc.text(L, t, (d.opts.idm === 'nr' ? 'Nummer ' : 'Kürzel: ') + x.r.kennung, 12.5, { bold: true }); doc.text(R, t + 2, d.title + ', ' + date, 9.5, { gray: 0.35, align: 'right' }); t += 27;
     if (tasks.length) {
       ueber('Am iPad (vorkorrigiert)');
-      t = pdfTabelle(doc, t, iCols, tasks.map(function (k) { var r = f.tasks[k.nr]; return { z: [k.nr, r.deine.join('\n'), r.loesung.join('\n'), pts(r.p) + ' / ' + k.max] }; }), SZ, LIMIT, weiter);
+      t = pdfTabelle(doc, t, iCols, tasks.map(function (k) { var r = f.tasks[k.nr]; return { z: [k.nr, r.deine.join('\n').replace(/ ✓/g, ' – richtig').replace(/ ✗/g, ' – falsch'), r.loesung.join('\n'), pts(r.p) + ' / ' + k.max] }; }), SZ, LIMIT, weiter);
       if (t + 20 > LIMIT) t = weiter();
       doc.text(R, t + 6, 'Summe am iPad: ' + pts(f.sum) + ' / ' + ipadMax, 10.5, { bold: true, align: 'right' }); t += 32;
     }
