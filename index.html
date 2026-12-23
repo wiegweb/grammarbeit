@@ -906,7 +906,7 @@ function massstab(v, typen) {
   if (typen.ankreuzen) r.push('ankreuzen: Falsche Antworten greifen typische Fehler auf und klingen plausibel. Alle Antworten sind etwa gleich lang. Die richtigen stehen verteilt, nicht alle oben.');
   if (typen.zuordnen) r.push('zuordnen: Mindestens eine Kategorie bleibt übrig oder kommt mehrfach vor, sonst ergibt sich die letzte Lösung von selbst. Das steht auch im Auftrag.');
   if (typen.einsetzen) r.push('einsetzen: Die Sätze ergeben nacheinander einen zusammenhängenden Text. Jede Lücke prüft genau eine Regel, und nur eine Form passt.');
-  if (typen.heft) r.push('heft: 2 bis 5 Kriterien je Aufgabe. Jedes beschreibt etwas, das man im Text der Lernenden sehen kann, und lässt andere richtige Lösungen zu.' + (les ? ' Deutungen zählen, wenn sie mit Textstellen belegt sind.' : ''));
+  if (typen.heft) r.push('heft: 2 bis 5 Kriterien je Aufgabe. Jedes beschreibt etwas, das man im Text der Lernenden sehen kann, und lässt andere richtige Lösungen zu. Die Musterlösung hält den verlangten Umfang selbst ein.' + (les ? ' Deutungen zählen, wenn sie mit Textstellen belegt sind.' : ''));
   r.push(dauerText(v));
   if (f) r.push('Typische Fehler laut amtlichen Auswertungen: ' + f + '. Nutze sie für falsche Antworten' + (les ? '.' : ' und Grenzfälle.'));
   return r.map(function (x) { return '- ' + x; }).join('\n');
@@ -977,7 +977,7 @@ function baueProm(v) {
   var dar = v.wahl.darstellung || (vorlage ? 12 : 0);
   s.push('# Format\n{"fach":"' + v.fach + '","klasse":' + v.klasse + ',"titel":"' + titel + '","untertitel":"…",' + (vorlage || les ? '' : '"schwerpunkt":' + JSON.stringify(v.schwerpunkt || '…') + ',') + '"einleitung":"","textTitel":"…","quelle":"…","abschnitte":["erster Absatz","zweiter Absatz"],"aufgaben":[…],"darstellung":' + (dar ? '{"punkte":' + dar + ',"kriterien":[{"text":"…","punkte":2}]}' : 'null') + ',' + (vorlage ? '' : '"orientierung":[{"titel":"…","link":"https://…","uebernommen":"Aufbau, Anspruch oder Bewertung"}],') + '"hinweise":[]}' +
     (vorlage ? '\n„darstellung“ nur, wenn die Vorlage dafür Punkte vergibt, sonst null.' : '') + '\n„einleitung“ steht nur vor der ersten Aufgabe. Lass sie leer, wenn der Auftrag genügt.\n\nSo sieht eine Aufgabe je Typ aus (Beispiele, nicht übernehmen):\n\n' + formatFuer(typen, v.fach, les));
-  s.push('# Regeln für die Lösungen\n- Jede genannte Form steht wirklich im angegebenen Abschnitt, Wort für Wort.\n- Es fehlt keine Form. Gehe jeden Abschnitt Satz für Satz durch und zähle nach.\n- Wo man streiten kann, setzt du bei der Lösung "unsicher": true und erklärst es in "hinweis".\n- Eine Aufgabe darf die Lösung einer anderen nicht verraten.' + (!les && (typen.markieren || typen.anzahl) ? (typen.zuordnen ? ' Deshalb liegen die Stellen zum Zuordnen in anderen Abschnitten als die Aufgaben zum Markieren und Zählen.' : '') + ' Kein Auftrag und keine Antwort zitiert eine Form, die an anderer Stelle gesucht wird.' : ''));
+  s.push('# Regeln für die Lösungen\n- Jede genannte Form und jedes Zitat steht wirklich im angegebenen Abschnitt, Wort für Wort.\n- Es fehlt keine Form. Gehe jeden Abschnitt Satz für Satz durch und zähle nach.\n- Wo man streiten kann, setzt du bei der Lösung "unsicher": true und erklärst es in "hinweis".\n- Eine Aufgabe darf die Lösung einer anderen nicht verraten.' + (!les && (typen.markieren || typen.anzahl) ? (typen.zuordnen ? ' Deshalb liegen die Stellen zum Zuordnen in anderen Abschnitten als die Aufgaben zum Markieren und Zählen.' : '') + ' Kein Auftrag und keine Antwort zitiert eine Form, die an anderer Stelle gesucht wird.' : ''));
   s.push('# Vor dem Absenden prüfen\n- Löse jede Aufgabe einmal selbst, ohne in die Lösung zu sehen. Kommt dasselbe heraus?\n' + (vorlage ? '' : '- Ist jeder Punkt des Qualitätsmaßstabs erfüllt? Bessere nach, bevor du antwortest.\n') + '- Ist das JSON gültig? In Texten nur ' + (v.fach === 'Englisch' ? '“diese”' : v.fach === 'Französisch' ? '« diese »' : '„diese“') + ' Anführungszeichen, keine geraden. Keine Zeilenumbrüche in Texten, stattdessen \\n. Keine Quellenmarken im JSON.\n- Stimmen Punkte, Anzahlen und Abschnittsnummern?\n- Ist jeder Auftrag für Klasse ' + v.klasse + ' verständlich?');
   return s.join('\n\n');
 }
@@ -1249,6 +1249,39 @@ function schaetzeZeit(A) {
   var von = Math.max(5, Math.round(m / 5) * 5); return [von, Math.max(von + 5, Math.round(m * 1.3 / 5) * 5)];
 }
 
+/* Verlangter Umfang aus dem Auftrag, z. B. „in zwei bis drei Sätzen“ → { satz, min, max, text } oder null. Teilaufgaben werden addiert. */
+var ZAHLWORT = { ein: 1, eine: 1, einem: 1, zwei: 2, drei: 3, vier: 4, 'fünf': 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, sept: 7, huit: 8, dix: 10 };
+function umfangVon(s) {
+  var z = '(\\d{1,3}|' + Object.keys(ZAHLWORT).sort(function (a, b) { return b.length - a.length; }).join('|') + ')', saetze = [], woerter = [], m, je = false;
+  var re = new RegExp('(^|[^a-zäöüß\\d])(mindestens |wenigstens |at least |au moins |höchstens |maximal |at most |au maximum )?' + z + '(?:\\s*(?:bis(?: zu)?|oder|to|or|ou|à|–|-)\\s*' + z + ')?\\s+(?:(?:ganzen?|vollständigen?|eigenen?|full|complete)\\s+)?(sätzen?|satz|sentences?|phrases?|wörtern?|words?|mots?)(?![a-zäöüß])', 'gi');
+  function zahl(x) { return ZAHLWORT[x.toLowerCase()] || +x || 0; }
+  while ((m = re.exec(s))) {
+    var vor = s.slice(0, m.index + m[1].length), lo = zahl(m[3]), hi = m[4] ? zahl(m[4]) : lo, wort = /^(w|mot)/i.test(m[5]);
+    if (/(^|[^a-zäöüß])(je|jeweils|pro|each)\s*$/i.test(vor)) je = true;
+    if (wort ? lo < 20 : !/(^|[^a-zäöüß])(in|en|schreib\S*|verfass\S*|formulier\S*|write|écri\S*|rédige\S*)(\s+(dazu|davon|darüber|hierzu|etwa|ungefähr|rund|ca\.|about|around|environ))*\s*$/i.test(vor)) continue;
+    if (/^(mind|wenig|at least|au moins)/i.test(m[2] || '')) hi = Infinity; else if (m[2]) lo = 0;
+    (wort ? woerter : saetze).push([lo, hi]);
+  }
+  var l = saetze.length ? saetze : woerter; if (je || !l.length || (saetze.length && woerter.length)) return null;
+  var a = l.reduce(function (n, x) { return n + x[0]; }, 0), b = l.reduce(function (n, x) { return n + x[1]; }, 0), satz = !!saetze.length;
+  return { satz: satz, min: satz || b === Infinity ? a : a * 0.75, max: satz || !a ? b : b * 1.3,
+    text: (b === Infinity ? 'mindestens ' + a : !a ? 'höchstens ' + b : a === b ? (satz ? '' : 'etwa ') + a : a + ' bis ' + b) + (satz ? (b === 1 ? ' Satz' : ' Sätze') : ' Wörter') };
+}
+function satzzahl(s) {
+  s = String(s || '').replace(/\((?:in\s+)?(?:Abschnitt|Absatz|Zeile|Z\.|paragraphe?|line|ligne)[^)]*\)/gi, '').replace(/(^|\s)([zZ]\.\s?B|[dD]\.\s?h|[uU]\.\s?a|[sS]\.\s?o|bzw|usw|etc|ca|Nr|Dr|Mr|Mrs|vgl|ggf)\./g, '$1 ').replace(/(^|\s)(d(?:er|ie|as|em|en|es)|am|im|zum|vom|beim)(\s+\d{1,2})\./gi, '$1$2$3').replace(/(\d)\.(?=\d|\s+[a-zäöü]|\s+(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Jahrhundert))/g, '$1');
+  return (s.match(/[.!?…]+(?:\s?»|[“”")])*(?=\s+[„“«"(]*\s*[A-ZÄÖÜÀÂÉÈÊÇ0-9]|\s+[a-h]\)|\s*$)/g) || []).length || (s.trim() ? 1 : 0);
+}
+/* Zitate ab drei Wörtern, bei denen der Abschnitt genannt ist → [{ text, a, ok }] */
+function zitateMitStelle(A, s) {
+  var re = /[„“«]\s*([^„“”«»\n]+?)\s*[“”»]/g, O = '(?:Abschnitt|Absatz|paragraphe?)\\s+(\\d+)(?!\\s*(?:bis|und|–|-))', r = [], m; s = String(s || '');
+  while ((m = re.exec(s))) {
+    if (wortzahl(m[1]) < 3 || m[1].indexOf('+') >= 0) continue;
+    var a = new RegExp('^\\s*\\(?(?:in\\s+|aus\\s+)?' + O, 'i').exec(s.slice(m.index + m[0].length)) || new RegExp(O + '[^.!?„“«»\\n]{0,30}$', 'i').exec(s.slice(0, m.index)), t = a ? absText(A, +a[1]) : '';
+    if (t) r.push({ text: m[1], a: +a[1], ok: !!findeStellen(toks(t), m[1].replace(/[\[(]\s*(…|\.\.\.)\s*[\])]/g, '…')).length });
+  }
+  return r;
+}
+
 /* → { hinweise: [{nr, text, misch}], ok: [Text], afb: {1: Punkte, 2: …, 3: …}, ohne: [Nummern ohne AFB], zeit: [von, bis] } */
 function pruefeDidaktik(q, A, art) {
   var T = A.aufgaben, h = [], ok = [], n = { 1: 0, 2: 0, 3: 0 }, ohne = [], zeit = schaetzeZeit(A), dauer = FAECHER[A.fach].dauer[A.klasse] || [1, 2];
@@ -1285,6 +1318,14 @@ function pruefeDidaktik(q, A, art) {
   });
   je(heft(/^(schreiben|mittlung|begruenden|deuten)$/), 'Der erwartete Umfang steht im Auftrag', function (t) { return UMFANG.test(t.auftrag) ? '' : 'Im Auftrag fehlt der Umfang, z. B. „in zwei bis drei Sätzen“ oder eine Wortzahl.'; });
   je(T.filter(function (t) { return t.typ === 'heft' && t.max >= 6; }), 'Heftaufgaben haben mehrere Kriterien', function (t) { var k = t.loesung.kriterien.length; return k > 1 ? '' : k ? 'Nur ein Kriterium für ' + t.max + ' Punkte. Mehrere machen die Bewertung nachvollziehbar.' : 'Es fehlen Kriterien für die Bewertung.'; });
+  je(heft(/./).filter(function (t) { return t.loesung.muster && umfangVon(t.auftrag); }), 'Musterlösungen halten den verlangten Umfang ein', function (t) {
+    var u = umfangVon(t.auftrag), n = u.satz ? satzzahl(t.loesung.muster) : wortzahl(t.loesung.muster);
+    return n >= u.min && n <= u.max ? '' : 'Verlangt ' + (/^\d* ?Satz$|^1 Satz/.test(u.text) ? 'ist ' : 'sind ') + u.text + ', die Musterlösung hat ' + n + '.';
+  });
+  function zit(t) { return zitateMitStelle(A, t.auftrag).concat(t.typ === 'heft' ? zitateMitStelle(A, t.loesung.muster) : []); }
+  je(T.filter(function (t) { return zit(t).length; }), 'Zitate stehen wörtlich im genannten Abschnitt', function (t) {
+    var f = zit(t).filter(function (x) { return !x.ok; })[0]; return f ? 'Das Zitat „' + kurz(f.text, 80) + '“ steht so nicht in Abschnitt ' + f.a + '.' : '';
+  });
   function gram(t) { return t.bereich === 'grammatik'; }
   var such = von('markieren').concat(von('anzahl')).filter(gram); if (such.length && T.length > 1) je(T, 'Keine Aufgabe zeigt Lösungen einer anderen', function (z) {
     var zitate = [z.auftrag].concat((z.optionen || []).map(function (o) { return o.text; })).join('\n').match(/[„“«][^„“”«»\n]+[“”»]/g) || [], v = such.filter(function (m) {
