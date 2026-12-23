@@ -28,10 +28,11 @@ p{margin:0}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:12px;border:1.5px solid transparent;background:var(--fade);color:#fff;font-weight:700;font-size:1.02rem;cursor:pointer;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .btn:disabled{opacity:.55;cursor:default}
+@media (hover:hover){.btn:not(:disabled):hover{filter:brightness(1.07)}.btn.sec:not(:disabled):hover{filter:none;background:var(--paper-2)}}
 .btn.sec{background:#fff;color:var(--vio);border-color:var(--edge)}
 .btn.dark{background:var(--ink);border-color:var(--ink)}
 .btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
-.btn.sm{min-height:40px;padding:6px 14px;font-size:.92rem;border-radius:10px}
+.btn.sm{min-height:44px;padding:6px 14px;font-size:.92rem;border-radius:10px}
 .btn.quiet{background:none;border-color:transparent;color:var(--vio);font-weight:600;text-decoration:underline;padding-left:6px;padding-right:6px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .card{background:var(--card);border-radius:18px;padding:22px 24px;box-shadow:0 1px 2px rgba(30,27,69,.06)}
@@ -41,6 +42,7 @@ p{margin:0}
 .notice.good{border-left-color:var(--ok);background:var(--ok-bg)}
 .notice.warn{border-left-color:var(--amber-line);background:var(--amber-bg)}
 label.f{display:block;font-weight:700;margin:16px 0 6px}
+input[type=text],input[type=number],input[type=url],input[type=password],select{min-height:44px}
 input[type=text],input[type=number],input[type=url],input[type=password],textarea,select{width:100%;font-size:1rem;background:#fff;border:1.5px solid var(--rule);border-radius:10px;padding:.7rem .8rem}
 textarea{min-height:90px;resize:vertical}
 details>summary{cursor:pointer;font-weight:600}
@@ -55,13 +57,13 @@ details>summary{cursor:pointer;font-weight:600}
 .clock.low{color:var(--bad)}
 .net{color:var(--bad);font-weight:600}
 .tabs{display:flex;gap:7px;flex-wrap:wrap}
-.tab{min-height:42px;min-width:48px;padding:6px 13px;border-radius:10px;border:1.5px solid var(--rule);background:#fff;color:var(--ink-2);font-weight:700;font-size:.98rem;cursor:pointer}
+.tab{min-height:44px;min-width:48px;padding:6px 13px;border-radius:10px;border:1.5px solid var(--rule);background:#fff;color:var(--ink-2);font-weight:700;font-size:.98rem;cursor:pointer}
 .tab.done::after{content:" \2713";color:var(--ok)}
 .tab.heft{border-style:dashed;border-color:#e2c27a;background:#fffaf0;color:var(--amber)}
 .tab.heft::after{content:" \270E"}
 .tab.on{background:var(--ink);border-color:var(--ink);color:#fff;border-style:solid}
 .tab.on.done::after{color:#9be3bd}
-.tabs .sp{flex:1}
+.tabs-r{display:flex;gap:inherit;margin-left:auto}
 .bar{margin-top:26px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .bar .early{margin-left:auto}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--rule);padding:12px 0 calc(14px + env(safe-area-inset-bottom))}
@@ -153,21 +155,21 @@ details>summary{cursor:pointer;font-weight:600}
 .dlg .btns .btn{width:100%;min-height:56px}
 .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:40;background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:14px;align-items:center;max-width:calc(100% - 28px)}
 .toast b{font-size:1.1rem}
-.toast button{border:0;background:#fff;color:var(--ink);border-radius:10px;font-weight:700;padding:8px 12px;min-height:40px;cursor:pointer}
+.toast button{border:0;background:#fff;color:var(--ink);border-radius:10px;font-weight:700;padding:8px 12px;min-height:44px;cursor:pointer}
 /* Start */
 .big{font-size:2rem;font-weight:800;letter-spacing:-.02em}
 .done-head{display:flex;gap:16px;align-items:center}
 .done-check{width:56px;height:56px;border-radius:28px;background:var(--ok);color:#fff;font-size:2rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
 
 /* ===== Lehrkraft ===== */
-.page-h{font-size:2rem;font-weight:800;letter-spacing:-.025em;margin-bottom:6px}
+.page-h{font-size:2rem;font-weight:800;letter-spacing:-.025em;margin-bottom:6px}.page-h+.card{margin-top:16px}
 .sec-h{font-size:1.2rem;font-weight:800;margin:28px 0 10px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
 @media (max-width:640px){.grid2{grid-template-columns:1fr}}
 .list{list-style:none;padding:0;margin:0}
 .list li{background:#fff;border-radius:14px;padding:14px 16px;margin-top:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 1px 2px rgba(30,27,69,.06)}
 .list .grow{flex:1;min-width:200px}
-.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:700;background:var(--sky);color:var(--ink-2)}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:700;letter-spacing:normal;background:var(--sky);color:var(--ink-2)}
 .pill.open{background:#dff3e8;color:var(--ok)}.pill.closed{background:#eceff2;color:var(--ink-2)}.pill.waiting{background:var(--amber-bg);color:var(--amber)}
 .kpis{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
 .kpi{background:#fff;border-radius:14px;padding:12px 18px;min-width:130px;box-shadow:0 1px 2px rgba(30,27,69,.06)}
@@ -198,7 +200,7 @@ table.t td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 /* ===== Gemeinsam ===== */
 .s-am{color:var(--amber)}
 .hint{color:var(--ink-2);font-size:.88rem;margin:8px 0 0}
-.lnk{border:0;background:none;padding:4px 0;color:var(--vio);font-weight:600;text-decoration:underline;cursor:pointer}
+.lnk{position:relative;border:0;background:none;padding:4px 0;color:var(--vio);font-weight:600;text-decoration:underline;cursor:pointer}.lnk::before{content:"";position:absolute;inset:-8px -4px}
 .lst{margin:8px 0 0;padding-left:22px}.lst li{margin:5px 0}
 .vis-h{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 .vis-h:focus-visible+*{outline:3px solid var(--focus)}
@@ -221,7 +223,8 @@ select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/s
 .codein.pw{text-transform:none;font-weight:500;letter-spacing:normal;font-size:1.05rem!important}
 .btn.wide{width:100%;min-height:52px;margin-top:12px}
 #code-err:empty,#s-err:empty,#lg-e:empty,#p-err:empty{display:none}
-.frontcard .s-bad{margin-top:12px}
+.frontcard .s-bad{margin-top:12px}.frontcard .tipps{margin-top:14px}.frontcard .tipps a{display:inline-block;padding:14px 8px;margin:-14px -8px}.frontcard p{text-wrap:balance}.frontcard .notice{text-align:left}
+.notice.bleib{font-size:.92rem;line-height:1.45;margin:14px 0 0;text-wrap:pretty}
 .student-note{max-width:660px;margin:22px auto 0;color:var(--ink-2);font-size:.85rem;text-align:center}
 .student-note p+p{margin-top:8px}.student-note span,.student-note b{display:inline-block}.student-note b{color:var(--ink);font-weight:600}.student-note i{font-style:normal}
 .kz{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:6px 14px;margin:14px 0}.kz b{font-size:1.3rem;letter-spacing:.06em}
@@ -254,8 +257,11 @@ select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/s
 .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:700;color:#5b35c0;margin-bottom:10px}
 .hero{font-size:clamp(1.65rem,4.6vw,2.15rem);font-weight:800;letter-spacing:-.04em;line-height:1.16;-webkit-hyphens:manual;hyphens:manual}
 .kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.zumcode{font-size:.88rem;margin-top:12px}.zumcode a{display:inline-block;padding:12px 0;margin:-4px 0}
 .uhr{font-size:1.1rem;color:var(--ink);font-variant-numeric:tabular-nums}
 .mwi{display:inline-flex;align-items:center}
+.schloss{vertical-align:-.13em;margin-right:7px}.btn .schloss{margin-right:0}
+.pwf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.pwf input[type=password]{flex:1 1 220px;width:auto}.pwf p{flex:1 0 100%;margin:0}.pwf p:empty{display:none}
 .info{border:0;background:none;color:var(--vio);cursor:pointer;min-width:40px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .mwi .info{margin-left:-8px}
 #tip{position:fixed;z-index:80;max-width:290px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:.92rem;line-height:1.4;box-shadow:0 10px 30px rgba(30,27,69,.3);pointer-events:none}
@@ -264,7 +270,7 @@ select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/s
 .stk{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;margin:-9px 0;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}.stk:after{content:"";flex:none;width:9px;height:9px;margin:0 6px;border:solid var(--vio);border-width:0 2.5px 2.5px 0;transform:translateY(2px) rotate(-135deg);transition:transform .15s}
 .st.zu .stk:after{transform:translateY(-2px) rotate(45deg)}.st.zu .bd>:not(h3){display:none}.st.zu{padding-bottom:18px}.st.zu h3{margin-bottom:4px}.st .bd{flex:1;min-width:0}
 .no{flex:none;width:36px;height:36px;border-radius:18px;background:linear-gradient(120deg,#6b3fd4,#3b74d6);color:#fff;display:flex;align-items:center;justify-content:center}
-.fold{margin-top:18px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.fold>summary{font-weight:700}.fold+.fold{margin-top:0;border-top:0}
+.fold{margin-top:18px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.fold[open]{padding-bottom:12px}.fold>summary{font-weight:700;padding:11px 0;min-height:44px}.card>.fold:last-child:not([open])>summary{margin-bottom:-11px}details.card>summary{padding:11px 0;margin:-11px 0}.fold+.fold{margin-top:0;border-top:0}.card>.fold:last-child{border-bottom:0;padding-bottom:0}
 .baus{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
 .bau{display:flex;align-items:center;border:1.5px solid var(--edge);border-radius:12px;background:#fff;min-width:0}.bau.on{background:#f4f0ff;border-color:#8f74e4}
 .bauk{flex:1;min-width:0;display:flex;gap:10px;align-items:center;text-align:left;border:0;background:none;padding:9px 6px 9px 12px;cursor:pointer;min-height:58px}
@@ -279,7 +285,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .pasted,.ck{display:flex;gap:12px;align-items:center}.pasted{background:var(--soft);border-radius:14px;padding:12px 16px}.pasted .hint{margin:0}.pasted .lnk{margin-left:auto}
 .dot{flex:none;width:26px;height:26px;border-radius:13px;background:var(--ok);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center}
 .ak{border:1.5px solid var(--rule);border-radius:14px;padding:14px 16px;margin-top:14px}.ak.ok{border-color:#9bd0b1;background:#fbfefc}
-.akk{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}.akk .nr{font-size:1.1rem}.akk select{width:auto;flex:0 1 auto;font-size:.9rem;padding:.4rem .7rem;margin-left:auto}.akk select+select{margin-left:0}.did{background:var(--paper-2)}.did details{margin-top:10px}.did summary{font-size:.92rem}
+.akk{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}.akk .nr{font-size:1.1rem}.akk select{width:auto;flex:0 1 auto;font-size:.9rem;padding:.4rem .7rem;margin-left:auto}.akk select+select{margin-left:0}.did{background:var(--paper-2)}.did details{margin-top:10px}.did summary{font-size:.92rem}.did summary,.st summary{padding:11px 0;min-height:44px}
 .auf{margin-top:10px;min-height:0;font-weight:600}.ak textarea{overflow:hidden}
 .lsg{margin-top:10px}.akf{margin-top:14px}
 .okb{border:1.5px solid var(--ok);background:#fff;color:var(--ok);border-radius:10px;padding:9px 16px;font-weight:700;min-height:44px;cursor:pointer}.okb[aria-pressed=true]{background:var(--ok);color:#fff}.okb:disabled{opacity:.4;cursor:default}
@@ -287,7 +293,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .ziele{display:grid;gap:6px;margin-top:10px}.zl{display:grid;grid-template-columns:44px minmax(110px,190px) 1fr;gap:10px;align-items:center;font-size:.92rem;border-radius:10px}.zl.on{background:#f4f0ff}.zl input{padding:.4rem .6rem;font-size:.92rem}
 .zb{width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}.zb i{width:26px;height:26px;border-radius:8px;border:2px solid}.zl.on .zb i{outline:3px solid var(--focus);outline-offset:2px}
 .mini-text.ed span[data-n]{cursor:pointer}
-.ol{display:flex;gap:10px;align-items:center;margin-top:6px}.ol textarea{min-height:0;resize:none}.hkb{width:36px;height:36px;border-radius:10px;cursor:pointer}.hkb.on{background:var(--ok);border-color:var(--ok)}
+.ol{display:flex;gap:10px;align-items:center;margin-top:6px}.ol textarea{min-height:0;resize:none}.hkb{width:44px;height:44px;border-radius:10px;cursor:pointer}.hkb.on{background:var(--ok);border-color:var(--ok)}
 .zuo{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--rule);font-size:.95rem}.zuo>span{flex:1}.zuo select{width:auto;font-size:.92rem}.zuo mark,.so mark{background:#d9ccff;border-radius:5px;padding:1px 5px;color:var(--ink)}
 .ein{padding:8px 0;border-top:1px solid var(--rule)}.ein textarea{min-height:0;resize:none;border-color:transparent;background:none;padding:6px 4px}.ein textarea:focus{background:#fff}.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 12px}.ein small{display:block;margin:3px 4px 0;color:var(--ink-2)}
 .nst{display:flex;gap:8px;flex-wrap:wrap}.nst label{display:grid;justify-items:center;gap:3px;font-weight:700}.nst input{width:62px;text-align:center;padding:.4rem}.nst small{color:var(--ink-2);font-weight:500;font-size:.78rem}
@@ -303,7 +309,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 /* Live, Auswertung, Beamer */
 .codebox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:18px 20px;margin:16px 0}
 .code-steps,.beamer-steps{margin:0}.code-steps dt{font-size:.85rem;font-weight:600;color:var(--ink-2);margin-top:12px}.code-steps dt:first-child{margin-top:0}.code-steps dd,.beamer-steps dd{margin:2px 0 0}
-.code-addr{font-weight:700;overflow-wrap:anywhere}
+.code-addr{font-weight:700;font-size:clamp(.86rem,4vw,1.0625rem);overflow-wrap:anywhere}
 .code-big{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:2.4rem;font-weight:800;letter-spacing:.06em;line-height:1.1}.code-big span+span,.beamer-code span+span{margin-left:.4em}
 .qr{line-height:0}.qr img,.qr canvas{image-rendering:pixelated}
 .kzs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.kzb{border:1px solid var(--edge);background:#fff;border-radius:9px;padding:8px 12px;font-weight:700;min-height:44px;cursor:pointer}
@@ -311,18 +317,20 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .gk{min-width:60px}
 .detail .dl{grid-template-columns:44px 1fr 1fr 90px}
 @media (max-width:700px){.detail .dl{grid-template-columns:32px minmax(0,1fr)}.detail .dl>div{grid-column:2}}
-.beamer{position:fixed;inset:0;z-index:60;background:linear-gradient(112deg,#e6dcff,#e3ebff 45%,#dcf3ff);color:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3vh;padding:5vh 5vw;overflow:auto}
+.beamer{position:fixed;inset:0;z-index:60;background:linear-gradient(112deg,#e6dcff,#e3ebff 45%,#dcf3ff);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:3vh;padding:5vh 5vw;overflow:auto}
 .beamer-close{position:absolute;top:16px;right:16px}
-.beamer-title{font-size:clamp(1.1rem,2.4vw,2rem);color:var(--ink-2);text-align:center;font-weight:700}
+.beamer-title{font-size:clamp(1.1rem,2.4vw,2rem);color:var(--ink-2);text-align:center;font-weight:700;margin-top:auto;max-width:78%}.beamer>:last-child{margin-bottom:auto}
 .beamer-main{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4vh 6vw}
-.beamer-steps dt{font-size:clamp(1rem,2vw,1.6rem);font-weight:600;color:var(--ink-2);margin-top:3vh}.beamer-steps dt:first-child{margin-top:0}
-.beamer-addr{font-size:clamp(1.3rem,3vw,2.7rem);font-weight:700;overflow-wrap:anywhere}
+.beamer-steps{min-width:0}.beamer-steps dt{font-size:clamp(1rem,2vw,1.6rem);font-weight:600;color:var(--ink-2);margin-top:3vh}.beamer-steps dt:first-child{margin-top:0}
+.beamer-addr{font-size:clamp(1.2rem,2.6vw,2.7rem);font-weight:700;overflow-wrap:anywhere}
 .beamer-code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:clamp(3.2rem,10.5vw,9rem);font-weight:800;letter-spacing:.05em;line-height:1}
-.beamer-qr{margin:0;text-align:center}.beamer-qr-box{background:#fff;padding:14px;border-radius:14px;line-height:0}.beamer-qr-box img,.beamer-qr-box canvas{width:min(32vh,320px)!important;height:auto!important;image-rendering:pixelated}.beamer-qr figcaption{color:var(--ink-2);font-size:clamp(.9rem,1.6vw,1.2rem);margin-top:.6rem}
+.beamer-qr{margin:0;text-align:center;flex:none}.beamer-qr-box{background:#fff;padding:14px;border-radius:14px;line-height:0;display:inline-block}.beamer-qr-box img,.beamer-qr-box canvas{width:min(32vh,320px)!important;height:auto!important;image-rendering:pixelated}.beamer-qr figcaption{color:var(--ink-2);font-size:clamp(.9rem,1.6vw,1.2rem);margin-top:.6rem}
 .beamer-line{display:flex;gap:6vw;justify-content:center;font-size:clamp(1.4rem,3vw,2.6rem);font-variant-numeric:tabular-nums}
 .beamer-gross{font-size:clamp(2rem,6vw,4.5rem);font-weight:800;text-align:center}
-@media (max-width:640px){.student-note b{display:block}.student-note i{display:none}.wrap{padding:18px 14px 60px}.st{flex-direction:column;gap:8px;padding:18px 16px}.st.zu{flex-direction:row;gap:14px;padding:14px 16px}.brand-logo{width:60px;height:60px;border-radius:16px}.modes{display:flex}.modes button{padding:9px 11px;font-size:.95rem}.zl{grid-template-columns:44px 1fr}.zl>span{grid-column:2}.zuo{flex-direction:column;align-items:stretch}.zuo select{width:100%}.dlg{padding:12px}.dlg .box{padding:20px 18px}.top-in,.dock-in,.traymsg{padding-left:14px;padding-right:14px}.task{padding:18px 16px 20px}.q{font-size:1.4rem}.q.lang{font-size:1.08rem}}
-@media (max-width:520px){.bar{gap:7px}.bar .btn,.dock .btn{padding:9px 12px;font-size:.95rem}.early{font-size:.8rem;padding:6px 9px}}
+#bm-start{min-height:64px;padding:14px 38px;border-radius:16px;font-size:clamp(1.15rem,2vw,1.7rem)}
+@media (min-width:900px) and (orientation:landscape){.beamer-main{flex-wrap:nowrap}}
+@media (max-width:640px){.student-note b{display:block}.student-note i{display:none}.wrap{padding:18px 14px 60px}.st{flex-direction:column;gap:8px;padding:18px 16px}.st.zu{flex-direction:row;gap:14px;padding:14px 16px}.brand-logo{width:60px;height:60px;border-radius:16px}.navl{padding:9px 10px;gap:6px}.navright{gap:2px}.modes{display:flex}.modes button{padding:9px 10px;font-size:.95rem}.modes .lang{display:none}.modes>*{flex:1 1 auto;justify-content:center}.mwi .info{min-width:32px}.kpi{flex:1;min-width:0;padding:12px}.kpi b{font-size:1.4rem}.zl{grid-template-columns:44px 1fr}.zl>span{grid-column:2}.zuo{flex-direction:column;align-items:stretch}.zuo select{width:100%}.dlg{padding:12px}.dlg .box{padding:20px 18px}.top-in,.dock-in,.traymsg{padding-left:14px;padding-right:14px}.task{padding:18px 16px 20px}.q{font-size:1.4rem}.q.lang{font-size:1.08rem}}
+@media (max-width:520px){.tabs{gap:5px}.tab{min-width:40px;padding:6px 8px;font-size:.92rem}.bar{gap:7px}.bar .btn,.dock .btn{padding:9px 12px;font-size:.95rem}.early{font-size:.8rem;padding:6px 9px}}
 @media print{.noprint{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -423,10 +431,32 @@ function withTimeout(p, ms) {
     });
   });
 }
+/* Arbeiten vom Server in feste Form bringen: Zahlen sind Zahlen, Kennungen ohne Sonderzeichen, Unbekanntes fällt weg.
+   Durchgänge kann jede Person anlegen. Auf diesem Weg darf kein fremder Code auf die Seite kommen.
+   z = Zahl, t = Text, b = ja/nein, i = Kennung, n = Aufgabennummer, '*' = beliebige Kennungen */
+var FORM = (function () {
+  var krit = [{ text: 't', max: 'z' }], neben = [{ ids: ['i'], hinweis: 't', ziel: 'z' }];
+  return { v: 'z', fach: 't', klasse: 'z', titel: 't', untertitel: 't', textTitel: 't', quelle: 't', einleitung: 't', abschnitte: ['t'], gesamt: 'z', noten: [{ ab: 'z', name: 't' }], darstellung: { max: 'z', kriterien: krit },
+    aufgaben: [{ nr: 'n', typ: 'i', auftrag: 't', bereich: 'i', max: 'z', abschnitt: 'z', abschnitte: ['z'], einheit: 't', einheitMehrzahl: 't', optionen: [{ id: 'i', text: 't' }], abzug: 'b', mehrere: 'b', kategorien: ['t'], kategorieName: 't',
+      stellen: [{ id: 'i', a: 'z', von: 'z', bis: 'z' }], saetze: [{ id: 'i', teile: ['t'], wahl: { '*': ['t'] } }], material: 't',
+      loesung: { ziele: [{ name: 't', kern: ['i'], erlaubt: ['i'], anzeige: 't', src: 'z' }], koeder: neben, grenz: neben, anzahl: 'z', formen: { '*': 't' }, richtig: ['i'], werte: { '*': 't' }, luecken: { '*': [['t']] }, regeln: { '*': ['t'] }, muster: 't', kriterien: krit } }] };
+})();
+function forme(x, f) {
+  if (f === 'z') { x = Number(x); return isFinite(x) ? x : 0; }
+  if (f === 'b') return x === true;
+  if (typeof f === 'string') { x = typeof x === 'string' || typeof x === 'number' ? String(x) : ''; return f === 't' ? x : f === 'n' ? x.replace(/[<>&"'`]/g, '').slice(0, 4) : x.replace(/[^A-Za-z0-9._-]/g, '').slice(0, 20); }
+  if (Array.isArray(f)) return Array.isArray(x) ? x.map(function (y) { return forme(y, f[0]); }) : [];
+  if (f['*'] && Array.isArray(x)) return x.map(function (y) { return forme(y, f['*']); });
+  var o = {}; if (!x || typeof x !== 'object') return o;
+  if (f['*']) Object.keys(x).forEach(function (k) { o[forme(k, 'i')] = forme(x[k], f['*']); });
+  else Object.keys(f).forEach(function (k) { if (x[k] !== undefined && x[k] !== null) o[k] = forme(x[k], f[k]); });
+  return o;
+}
+function sauber(a) { a = forme(a, FORM); a.aufgaben = arr(a.aufgaben).filter(function (t) { return TYP[t.typ]; }); a.abschnitte = arr(a.abschnitte); return a; }
 function readApi(r) {
   return r.text().then(function (txt) {
     var body = String(txt || '').trim();
-    if (body.charAt(0) === '{') { try { return JSON.parse(body); } catch (e) {} }
+    if (body.charAt(0) === '{') { var j = null; try { j = JSON.parse(body); } catch (e) {} if (j) { if (j.arbeit) j.arbeit = sauber(j.arbeit); return j; } }
     var msg;
     if (r.status === 404) msg = 'Unter dieser Adresse liegt keine grammarbeit-api.php (Fehler 404)';
     else if (r.status >= 500) msg = 'Der Server meldet einen internen Fehler (' + r.status + ')';
@@ -447,7 +477,7 @@ function apiGet(ep, params) {
 }
 function apiRetry(ep, payload, tries) {
   return apiPost(ep, payload).catch(function (e) {
-    if (tries <= 0 || /Kein Zugriff|nicht bekannt|ungültig|fehlt/.test(e.message)) throw e;
+    if (tries <= 0 || /Kein Zugriff|nicht bekannt|ungültig|fehlt|neu anmelden|nur auf dem Gerät|sehr viele Durchgänge/.test(e.message)) throw e;
     return new Promise(function (res) { setTimeout(res, 700 + Math.random() * 1300); }).then(function () { return apiRetry(ep, payload, tries - 1); });
   });
 }
@@ -1660,11 +1690,17 @@ function studentNoteHtml() {
   return '<div class="student-note"><p><b>' + TRANSPARENZ.replace(' · ', '</b> <i aria-hidden="true">·</i> <b>') + '</b></p>' +
     '<p><span>Dein Name wird nicht abgefragt –</span> <span>nur dein Kürzel.</span> <span>Das Kürzel wird nach ' + KEEP_DAYS + ' Tagen gelöscht.</span></p></div>';
 }
+/* Hinweis beim Anmelden und Warten: Das Verlassen der Seite wird nach dem Start erfasst und angezeigt */
+var BLEIB = '<div class="notice warn bleib"><b>Bleib auf dieser Seite.</b> Verlässt du sie während der Arbeit, wird das gespeichert und deiner Lehrkraft gemeldet.</div>';
+/* Beide Tools haben gleich aufgebaute Codes: Bei einem unbekannten Code führt ein Link nach nebenan */
+function andereAppHtml(code) {
+  return /\/grammarbeit\/(index\.html?)?$/i.test(location.pathname) ? '<p class="small tipps">Code für einen Vokabeltest?<br><a href="../vokabeltester/#' + esc(code) + '">Im Vokabeltester öffnen</a></p>' : '';
+}
 function frontHtml(inner) { return '<div class="front"><div class="card frontcard"><img class="frontlogo" src="' + LOGO + '" width="104" height="104" alt=""><p class="frontname">Grammarbeit</p>' + inner + '</div>'; }
 function renderCodeEntry(msg) {
   APP.innerHTML = frontHtml('<h1>Code eingeben</h1><p class="muted">Den Code bekommst du von deiner Lehrkraft.</p>' +
     '<input id="code-in" class="codein" type="text" maxlength="9" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="z. B. K7M 4QX" aria-label="Code"><button class="btn wide" id="code-go" type="button">Öffnen</button>' +
-    '<p id="code-err" class="small s-bad" role="status">' + esc(msg || '') + '</p>') + studentNoteHtml() + '</div>';
+    '<p id="code-err" class="small s-bad" role="status">' + esc(msg || '') + '</p><p class="small tipps"><a href="#">Arbeit anlegen (für Lehrkräfte)</a></p>') + studentNoteHtml() + '</div>';
   var inp = $('#code-in');
   function go() {
     var c = normCode(inp.value), err = $('#code-err');
@@ -1677,9 +1713,9 @@ function renderCodeEntry(msg) {
   inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
   inp.addEventListener('input', function () { $('#code-err').textContent = ''; });
 }
-function renderStudentError(msg, again) {
+function renderStudentError(msg, again, mehr) {
   APP.innerHTML = frontHtml('<h1>Das hat nicht geklappt</h1><div class="notice err" style="text-align:left">' + esc(msg) + '</div>' +
-    (again ? '<a class="btn wide" href="#code">Code neu eingeben</a>' : '') + '<button class="btn sec wide" type="button" onclick="location.reload()">Erneut versuchen</button>') + '</div>';
+    (again ? '<a class="btn wide" href="#code">Code neu eingeben</a>' : '') + '<button class="btn sec wide" type="button" onclick="location.reload()">Erneut versuchen</button>' + (mehr || '')) + '</div>';
 }
 
 /* Einstieg über den Code. Ohne Netz geht es mit dem gespeicherten Stand weiter. */
@@ -1703,7 +1739,7 @@ function bootStudent(code) {
     if (j.status === 'closed') { renderStudentError('Diese Arbeit ist bereits beendet.'); return; }
     renderKennung();
   }).catch(function (e) {
-    if (/Keine Arbeit/.test(e.message)) { renderStudentError('Zum Code ' + code + ' gibt es keine Arbeit. Bitte den Code noch einmal genau abschreiben.', true); return; }
+    if (/Keine Arbeit/.test(e.message)) { renderStudentError('Zum Code ' + code + ' gibt es keine Arbeit. Bitte den Code noch einmal genau abschreiben.', true, andereAppHtml(code)); return; }
     var lokal = lokalerStand(code);
     if (lokal) { S = { test: { id: lokal.testId, code: code, title: lokal.title || '', ep: ep, idm: lokal.idm, art: lokal.art }, arbeit: lokal.arbeit, run: lokal, preview: false, undo: {}, sel4: null }; if (lokal.final) { nurNeuGeladen(lokal); renderDone(); sendFinal(); } else startWork(true); return; }
     renderStudentError('Die Arbeit konnte nicht geladen werden: ' + e.message + '.', true);
@@ -1723,7 +1759,7 @@ function renderKennung() {
     '<label class="f" for="s-id" style="text-align:left">' + esc(cfg.student) + (cfg.example ? ' <span class="muted" style="font-weight:400">(' + esc(cfg.example) + ')</span>' : '') + '</label>' +
     (test.idm === 'nr' ? '<input type="number" id="s-id" class="codein" min="1" max="99" inputmode="numeric" autocomplete="off">'
       : '<input type="text" id="s-id" class="codein" maxlength="' + cfg.len + '" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">') +
-    '<button class="btn wide" id="s-go" type="button">Weiter</button><p id="s-err" class="small s-bad" role="status"></p>') + studentNoteHtml() + '</div>';
+    '<button class="btn wide" id="s-go" type="button">Weiter</button><p id="s-err" class="small s-bad" role="status"></p>' + BLEIB) + studentNoteHtml() + '</div>';
   var f = $('#s-id'); f.value = alt;
   function go() {
     var v = normKennung(f.value);
@@ -1755,7 +1791,7 @@ function waitForStart() {
   var run = S.run, test = S.test, stop = false;
   APP.innerHTML = frontHtml('<p class="muted">' + esc(test.title) + '</p><h1>Gleich geht es los.</h1>' +
     '<p class="kz"><span class="muted">' + esc((IDM[test.idm] || IDM.libe).student) + '</span><b>' + esc(run.kennung) + '</b><button type="button" class="btn quiet" id="kz-neu">ändern</button></p>' +
-    '<p class="muted">Warte, bis deine Lehrkraft die Arbeitszeit startet. Die Seite geht dann von selbst weiter.</p>' +
+    '<p class="muted">Warte, bis deine Lehrkraft die Arbeitszeit startet. Die Seite geht dann von selbst weiter.</p>' + BLEIB +
     '<p class="small muted" id="wait-status" role="status"></p>') + studentNoteHtml() + '</div>';
   $('#kz-neu').addEventListener('click', function () { stop = true; renderKennung(); });
   keepAwake();
@@ -1843,8 +1879,8 @@ function topHtml() {
     return '<button type="button" class="' + cls + '" data-go="' + esc(t.nr) + '" aria-label="Aufgabe ' + esc(t.nr) + (t.typ === 'heft' ? ' (im Heft)' : '') + '">' + esc(t.nr) + '</button>';
   }).join('');
   return '<div class="top"><div class="top-in"><div class="meta"><span><b>' + esc(S.run.kennung) + '</b></span><span class="net" id="net" hidden>Verbindung gestört – Antworten bleiben auf dem iPad</span><span class="clock" id="clock"></span></div>' +
-    '<div class="tabs" id="tabs">' + tabs + '<span class="sp"></span><button type="button" class="tab' + (S.run.page === 'text' ? ' on' : '') + '" data-go="text">Text</button>' +
-    '<button type="button" class="tab' + (S.run.page === 'abgabe' ? ' on' : '') + '" data-go="abgabe">Abgeben</button></div></div></div>';
+    '<div class="tabs" id="tabs">' + tabs + '<span class="tabs-r"><button type="button" class="tab' + (S.run.page === 'text' ? ' on' : '') + '" data-go="text">Text</button>' +
+    '<button type="button" class="tab' + (S.run.page === 'abgabe' ? ' on' : '') + '" data-go="abgabe">Abgeben</button></span></div></div></div>';
 }
 function updateTabs() {
   $$('#tabs .tab[data-go]').forEach(function (b) {
@@ -2184,30 +2220,48 @@ function renderPreviewResult() {
 }
 
 /* =====================================================================
- * LEHRKRAFT: Anmeldung, neue Arbeit, Sammlung
+ * LEHRKRAFT: Zugang, neue Arbeit, Sammlung
  * ===================================================================== */
+/* Das Passwort schützt die Sammlung. Alles andere geht ohne: Ein Durchgang gehört dem Gerät, auf dem er angelegt wurde.
+   Den Schlüssel dazu merkt sich das Gerät (ga_zugang). Angemeldete Geräte sehen ihre Durchgänge gegenseitig. */
 function token() { return lsGet('ga_token', ''); }
-/* Alle Lehrkraft-Anfragen: mit Anmeldung; ist sie abgelaufen, erscheint die Anmeldeseite */
-function lk(action, daten, tries) {
-  var p = Object.assign({ action: action, token: token() }, daten || {});
-  return apiRetry(activeEp(), p, tries || 0).catch(function (e) { if (/neu anmelden/.test(e.message)) { lsDel('ga_token'); renderLogin('Bitte neu anmelden.'); e.still = true; } throw e; });
+function zugaenge() { var z = lsGet('ga_zugang', null); return z && typeof z === 'object' && !Array.isArray(z) ? z : {}; }
+function zugang(id) { var z = zugaenge()[id]; return z && z.k || ''; }
+function merkeZugang(id, key, pw) { var z = zugaenge(); z[id] = { k: key, t: z[id] ? z[id].t : Date.now(), pw: !!pw }; return lsSet('ga_zugang', z); }
+/* Schlüssel mit der Liste vom Server abgleichen: Gelöschte Durchgänge fallen weg, ganz neue bleiben auf jeden Fall */
+function pflegeZugaenge(liste) {
+  var z = zugaenge(), da = {}, neu = {}; liste.forEach(function (t) { da[t.id] = t; });
+  Object.keys(z).forEach(function (id) { if (da[id]) neu[id] = { k: z[id].k, t: z[id].t, pw: !!da[id].pw }; else if (Date.now() - z[id].t < 36e5) neu[id] = z[id]; });
+  lsSet('ga_zugang', neu);
+}
+/* Alle Lehrkraft-Anfragen. Fehlt das Passwort, öffnet sich das Fenster dafür und danach geht es weiter; mit „leise“ meldet das nur e.anmelden. */
+function lk(action, daten, tries, leise) {
+  function los() { return apiRetry(activeEp(), Object.assign({ action: action, token: token() }, daten && daten.testId ? { key: zugang(daten.testId) } : {}, daten || {}), tries || 0); }
+  return los().catch(function (e) {
+    if (!/neu anmelden/.test(e.message)) throw e;
+    lsDel('ga_token'); if (leise) { e.anmelden = true; throw e; }
+    return anmelden(action === 'sammlung_save').then(los);
+  });
 }
 function zeigeFehler(e, vor) { if (e && e.still) return; popup({ titel: vor || 'Das hat nicht geklappt', html: '<p>' + esc(e && e.message || e) + '</p>', knoepfe: [{ text: 'OK' }] }); }
+var RAD = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M10.4 4.7L10.7 1.9L13.3 1.9L13.6 4.7L16 5.7L18.2 3.9L20.1 5.8L18.3 8L19.3 10.4L22.1 10.7L22.1 13.3L19.3 13.6L18.3 16L20.1 18.2L18.2 20.1L16 18.3L13.6 19.3L13.3 22.1L10.7 22.1L10.4 19.3L8 18.3L5.8 20.1L3.9 18.2L5.7 16L4.7 13.6L1.9 13.3L1.9 10.7L4.7 10.4L5.7 8L3.9 5.8L5.8 3.9L8 5.7Z"/><circle cx="12" cy="12" r="3.1"/></svg>';
+function schloss() { return '<svg class="schloss" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (token() ? ' hidden' : '') + '><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.2 10.5V7.6a3.8 3.8 0 0 1 7.6 0v2.9"/></svg>'; }
 function nav(active) {
   function l(h, label) { return '<a class="navl' + (active === h ? ' active' : '') + '" href="#' + h + '"' + (active === h ? ' aria-current="page"' : '') + '>' + label + '</a>'; }
   return '<nav class="nav" aria-label="Hauptnavigation"><a class="brand" href="#"><img class="brand-logo" src="' + LOGO + '" alt="" width="80" height="80">Grammarbeit</a><span class="navright">' + l('', 'Arbeiten') +
-    '<button type="button" class="navl navb" data-info="vorgaben">Vorgaben <i class="ic" aria-hidden="true">i</i></button>' + l('einrichtung', 'Einrichtung') + '</span></nav>';
+    '<button type="button" class="navl navb" data-info="vorgaben">Vorgaben <i class="ic" aria-hidden="true">i</i></button>' + l('einrichtung', RAD + 'Einrichtung') + '</span></nav>';
 }
 /* ----- Fenster und Info-Kreise ----- */
+var POPZU = null; // schließt das offene Fenster
 function popup(o) {
-  var alt = $('#pop'); if (alt) alt.remove();
+  if (POPZU) POPZU();
   var el = document.createElement('div'); el.id = 'pop'; el.className = 'dlg'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', o.titel);
   el.innerHTML = '<div class="box' + (o.breit ? ' breit' : '') + '">' + (o.stufe ? '<span class="stufe ' + o.stufe + '">' + (o.stufe === 'rot' ? 'Vorgabe nicht erfüllt' : 'Bitte prüfen') + '</span>' : '') + '<h3>' + esc(o.titel) + '</h3><div class="pbody">' + o.html + '</div><div class="btns quer">' +
     o.knoepfe.map(function (k, i) { return '<button type="button" class="btn' + (k.art ? ' ' + k.art : '') + '" data-pk="' + i + '">' + esc(k.text) + '</button>'; }).join('') + '</div></div>';
   document.body.appendChild(el);
-  function zu() { el.remove(); document.removeEventListener('keydown', esc27); }
+  function zu() { el.remove(); document.removeEventListener('keydown', esc27); if (POPZU === zu) { POPZU = null; if (o.zu) o.zu(); } }
   function esc27(e) { if (e.key === 'Escape') zu(); }
-  document.addEventListener('keydown', esc27);
+  document.addEventListener('keydown', esc27); POPZU = zu;
   el.addEventListener('click', function (e) { if (e.target === el) zu(); });
   $$('[data-pk]', el).forEach(function (b) { b.addEventListener('click', function () { var k = o.knoepfe[+b.getAttribute('data-pk')]; if (k.fn && k.fn(el) === false) return; zu(); }); });
   if (o.nach) o.nach(el);
@@ -2235,29 +2289,45 @@ function infoKreis(id, text) { return '<button type="button" class="info" data-t
   window.addEventListener('scroll', weg, true);
 })();
 
-/* ----- Anmeldung ----- */
-function renderLogin(msg) {
-  var ep = activeEp();
-  if (!ep) { APP.innerHTML = frontHtml('<h1>Noch nicht eingerichtet</h1><p class="muted">Es fehlt die Adresse des Servers.</p><a class="btn wide" href="#einrichtung">Zur Einrichtung</a>') + '</div>'; return; }
-  APP.innerHTML = '<div class="front"><p class="muted" style="text-align:center">Wird geladen …</p></div>';
+/* ----- Passwort ----- */
+/* Passwort-Feld in Sammlung, Fenster und Einrichtung. Liegt auf dem Server noch keins, wird es hier festgelegt. */
+function passwortFeld(box, fertig, leise) {
+  var ep = activeEp(); box.innerHTML = '<p class="muted">Wird geladen …</p>';
   apiGet(ep, {}).then(function (j) {
     if (j.service !== 'grammarbeit') throw new Error('Unter der Adresse antwortet ein anderer Dienst');
     var neu = !j.hasPassword;
-    APP.innerHTML = frontHtml('<h1>' + (neu ? 'Passwort festlegen' : 'Für Lehrkräfte') + '</h1><p class="muted">' + (neu ? 'Es schützt deine Arbeiten und Lösungen. Mindestens 8 Zeichen.' : 'Bitte mit deinem Passwort anmelden.') + '</p>' +
-      '<form id="lg"><input type="text" name="username" value="Grammarbeit" autocomplete="username" hidden><input type="password" id="lg-p" class="codein pw" autocomplete="' + (neu ? 'new-password' : 'current-password') + '" aria-label="Passwort" placeholder="Passwort">' +
-      (neu ? '<input type="password" id="lg-p2" class="codein pw" autocomplete="new-password" aria-label="Passwort wiederholen" placeholder="Passwort wiederholen">' : '') +
-      '<button class="btn wide" type="submit">' + (neu ? 'Festlegen' : 'Anmelden') + '</button></form><p id="lg-e" class="small s-bad" role="status">' + esc(msg || '') + '</p><p class="small" style="margin-top:14px"><a href="#code">Ich habe einen Code (Schüler:in)</a></p>') + '</div>';
-    $('#lg').addEventListener('submit', function (ev) {
-      ev.preventDefault(); var p = $('#lg-p').value, err = $('#lg-e'), btn = $('#lg button');
+    box.innerHTML = '<form class="pwf">' + (j.version < 2 ? '<p class="small">Auf dem Server liegt noch die alte Server-Datei. Bis sie ersetzt ist, geht auch das Anlegen nur mit Passwort.</p>' : '') + (neu ? '<p class="small">Noch gibt es keins. Lege jetzt eins fest, mindestens 8 Zeichen.</p>' : '') +
+      '<input type="text" name="username" value="Grammarbeit" autocomplete="username" hidden><input type="password" class="pw1" autocomplete="' + (neu ? 'new-password' : 'current-password') + '" aria-label="Passwort" placeholder="Passwort">' +
+      (neu ? '<input type="password" class="pw2" autocomplete="new-password" aria-label="Passwort wiederholen" placeholder="Passwort wiederholen">' : '') +
+      '<button class="btn" type="submit">' + (neu ? 'Festlegen' : 'Anmelden') + '</button><p class="small s-bad" role="status"></p></form>';
+    var fo = $('form', box), p1 = $('.pw1', box), err = $('.s-bad', box); if (!leise) p1.focus({ preventScroll: true });
+    fo.addEventListener('submit', function (ev) {
+      ev.preventDefault(); var p = p1.value, btn = $('button', fo);
       if (neu && p.length < 8) { err.textContent = 'Das Passwort braucht mindestens 8 Zeichen.'; return; }
-      if (neu && p !== $('#lg-p2').value) { err.textContent = 'Die beiden Eingaben sind verschieden.'; return; }
+      if (neu && p !== $('.pw2', fo).value) { err.textContent = 'Die beiden Eingaben sind verschieden.'; return; }
       btn.disabled = true; err.textContent = '';
-      apiPost(ep, { action: neu ? 'setpw' : 'login', password: p }).then(function (r) { lsSet('ga_token', r.token); boot(); }).catch(function (e) { btn.disabled = false; err.textContent = e.message; });
+      apiPost(ep, { action: neu ? 'setpw' : 'login', password: p }).then(function (a) { lsSet('ga_token', a.token); fertig(); nachAnmeldung(); }).catch(function (e) { btn.disabled = false; err.textContent = e.message; });
     });
-  }).catch(function (e) {
-    APP.innerHTML = frontHtml('<h1>Server nicht erreichbar</h1><div class="notice err" style="text-align:left">' + esc(e.message) + '</div><button class="btn wide" type="button" onclick="location.reload()">Erneut versuchen</button><a class="btn sec wide" href="#einrichtung">Zur Einrichtung</a>') + '</div>';
-  });
+  }).catch(function (e) { box.innerHTML = '<div class="notice err">' + esc(e.message) + '</div><button type="button" class="btn sec sm">Erneut versuchen</button>'; $('button', box).onclick = function () { passwortFeld(box, fertig, leise); }; });
 }
+/* Fenster mit Passwort-Feld. Mehrere Anfragen warten auf dieselbe Anmeldung. Abbrechen ist ein stiller Fehler (e.still). */
+var ANM = null;
+function anmelden(speichern) {
+  if (!ANM) ANM = new Promise(function (ok, nein) {
+    var da = false;
+    popup({ titel: 'Mit Passwort anmelden', html: (speichern ? '<p>Die Sammlung ist mit einem Passwort geschützt.</p>' : '') + '<div class="anm"></div>', keinFokus: true,
+      knoepfe: (speichern ? [{ text: 'Lieber als Datei sichern', art: 'sec', fn: sichereDatei }] : []).concat([{ text: 'Abbrechen', art: 'sec' }]),
+      nach: function (el) { passwortFeld($('.anm', el), function () { da = true; POPZU(); ok(); }); },
+      zu: function () { ANM = null; if (!da) nein(Object.assign(new Error('Ohne Passwort geht das nicht.'), { still: true })); } });
+  });
+  return ANM;
+}
+function nachAnmeldung() { $$('.schloss').forEach(function (x) { x.toggleAttribute('hidden', !!token()); }); if ($('#tests')) drawTests(); if ($('#neu') && E.modus === 'sammlung') drawNeu(); }
+/* Live-Ansicht oder Auswertung ohne Zugang: Passwort-Feld statt Inhalt */
+function zeigeAnmeldung(box, weiter) {
+  if (!box) return; box.innerHTML = '<div class="card"><h2 class="sec-h" style="margin-top:0">' + schloss() + 'Mit Passwort öffnen</h2><p class="muted">Dieser Durchgang wurde mit Passwort angelegt.</p><div class="anm"></div></div>'; passwortFeld($('.anm', box), weiter);
+}
+function renderOhneServer() { APP.innerHTML = frontHtml('<h1>Noch nicht eingerichtet</h1><p class="muted">Es fehlt die Adresse des Servers.</p><a class="btn wide" href="#einrichtung">Zur Einrichtung</a>') + '</div>'; }
 
 /* ----- Start: neue Arbeit in Schritten ----- */
 var E = null; // Entwurf: { modus: 'neu'|'vorlage'|'sammlung'|'variante', v: Vorgaben, q: Quelle, ok: {nr: true}, textOk, id, ack: {}, muster: Quelle für die Variante, wie: Schwerpunkt wie im Original }
@@ -2277,16 +2347,16 @@ function merke() { E.t = Date.now(); lsSet('ga_entwurf', E); }
 function stand() { var s = JSON.stringify([E.q, E.ok, !!E.textOk, E.v.art]), h = 5381, i = s.length; while (i) h = (h * 33) ^ s.charCodeAt(--i); return (h >>> 0) + '.' + s.length; }
 function frei(weiter) {
   if (!E.q || E.stand === stand()) { weiter(); return; }
-  K = kompiliere(E.q); popup({ titel: 'Erst speichern?', html: '<p>Die Arbeit „' + esc(K.arbeit.textTitel || K.arbeit.titel) + '“ ist noch nicht in der Sammlung gespeichert.</p>', knoepfe: [
-    { text: 'Speichern', fn: function () { speichere().then(weiter).catch(function (e) { zeigeFehler(e, 'Speichern hat nicht geklappt'); }); } }, { text: 'Verwerfen', art: 'danger', fn: function () { weiter(); } }, { text: 'Abbrechen', art: 'sec' }] });
+  K = kompiliere(E.q); popup({ titel: 'Erst speichern?', html: '<p>Die Arbeit „' + esc(K.arbeit.textTitel || K.arbeit.titel) + '“ ist noch nicht ' + (token() ? 'in der Sammlung ' : '') + 'gespeichert.</p>', knoepfe: [
+    !token() ? { text: 'Als Datei sichern', fn: function (el) { sichereDatei(); $('[data-pk="1"]', el).textContent = 'Weiter'; return false; } } : { text: 'Speichern', fn: function () { speichere().then(weiter).catch(function (e) { zeigeFehler(e, 'Speichern hat nicht geklappt'); }); } }, { text: 'Verwerfen', art: 'danger', fn: function () { weiter(); } }, { text: 'Abbrechen', art: 'sec' }] });
 }
 var FOTOS = [];
 function renderHome() {
   ladeEntwurf(); lsDel('ga_vorschau');
   APP.innerHTML = '<div class="wrap">' + nav('') +
-    '<header><p class="eyebrow">Grammatikarbeit anlegen&nbsp;· Digital schreiben&nbsp;· Auswerten lassen</p><h1 class="hero">Dreiviertel&shy;automatisierte<br>Korrektur&shy;entlastung für Grammatik&shy;arbeiten</h1></header>' +
+    '<header><p class="eyebrow">Grammatikarbeit anlegen&nbsp;· Digital schreiben&nbsp;· Auswerten lassen</p><h1 class="hero">Dreiviertel&shy;automatisierte<br>Korrektur&shy;entlastung für Grammatik&shy;arbeiten</h1><p class="zumcode"><a href="#code">Ich habe einen Code (Schüler:in)</a></p></header>' +
     '<h2 class="sec-h">Neue Arbeit</h2><div class="modes" role="group" aria-label="Weg wählen">' +
-    '<button type="button" data-m="neu">Mit KI erstellen</button><span class="mwi"><button type="button" data-m="vorlage">Aus Vorlage</button>' + infoKreis('i-vorlage', INFO_VORLAGE) + '</span><button type="button" data-m="sammlung">Aus Sammlung</button></div>' +
+    '<button type="button" data-m="neu">Mit KI<span class="lang"> erstellen</span></button><span class="mwi"><button type="button" data-m="vorlage"><span class="lang">Aus </span>Vorlage</button>' + infoKreis('i-vorlage', INFO_VORLAGE) + '</span><button type="button" data-m="sammlung">' + schloss() + '<span class="lang">Aus </span>Sammlung</button></div>' +
     '<div id="neu"></div><h2 class="sec-h" style="margin-top:40px">Meine Durchgänge</h2><div id="tests"><p class="muted">Wird geladen …</p></div></div>';
   $$('.modes [data-m]').forEach(function (b) { b.addEventListener('click', function () { E.modus = b.getAttribute('data-m'); if (E.zu) delete E.zu[1]; merke(); drawNeu(); }); });
   drawNeu(); drawTests();
@@ -2581,7 +2651,7 @@ function drawS4() {
     '<div class="grid2"><div><label class="f" for="d-t">Lerngruppe</label><input type="text" id="d-t" maxlength="40" placeholder="z. B. 7b" value="' + esc(d.title) + '"></div><div><label class="f" for="d-z">Arbeitszeit in Minuten <span class="muted">(mit Heft, 0 = ohne Limit)</span></label><input type="number" id="d-z" min="0" max="240" step="5" inputmode="numeric" value="' + minuten() + '"><p class="hint" id="d-zi">' + zeitInfo() + '</p></div></div>' +
     '<label class="f">So melden sich die Lernenden an</label><div class="seg" id="d-i">' + ['libe', 'ini', 'nr'].map(function (k) { return '<button type="button" data-i="' + k + '" aria-pressed="' + (k === d.idm) + '">' + esc(IDM[k].name) + '</button>'; }).join('') + '</div>' +
     '<details class="fold"' + (d.roster ? ' open' : '') + '><summary>Klassenliste für „fehlt noch“</summary><p class="hint">Kürzel oder Nummern, durch Komma oder Zeilen getrennt. Bleibt nur auf diesem Gerät.</p><textarea id="d-r" placeholder="LIBE, MAMU, …">' + esc(d.roster) + '</textarea></details>' +
-    '<div class="row" style="margin-top:20px"><button type="button" class="btn" id="d-go"' + (zu ? ' disabled' : '') + '>Code erzeugen</button><button type="button" class="btn sec" id="d-sv">In Sammlung speichern</button><button type="button" class="btn sec" id="d-pv"' + (K.fehler.length ? ' disabled' : '') + '>Vorschau wie Lernende</button></div>' +
+    '<div class="row" style="margin-top:20px"><button type="button" class="btn" id="d-go"' + (zu ? ' disabled' : '') + '>Code erzeugen</button><button type="button" class="btn sec" id="d-sv">' + schloss() + 'In Sammlung speichern</button><button type="button" class="btn sec" id="d-pv"' + (K.fehler.length ? ' disabled' : '') + '>Vorschau wie Lernende</button></div>' +
     (zu ? '<p class="hint">' + (K.fehler.length ? 'Erst die Fehler oben beheben.' : 'Noch zu bestätigen: ' + esc(listJoin(o)) + '.') + '</p>' : '') + '</div>';
   function set() { d.title = $('#d-t').value.trim(); var z = Math.max(0, Math.min(240, rund($('#d-z').value) || 0)); if (d.time !== null || z !== vorgabe) d.time = z; $('#d-zi').innerHTML = zeitInfo(); d.roster = $('#d-r').value; merke(); }
   ['#d-t', '#d-z', '#d-r'].forEach(function (x) { $(x).oninput = set; });
@@ -2595,63 +2665,90 @@ function drawS4() {
     los();
   };
   function los() {
-    var id = uid(10), b = $('#d-go'); b.disabled = true; b.textContent = 'Wird angelegt …'; lsSet('ga_prefs', { idm: d.idm, time: E.v.art === 'kurz' ? pr.time : minuten() });
-    speichere().then(function () { return lk('store', { id: id, title: d.title, minutes: minuten(), arbeit: JSON.stringify(A), opts: { idm: d.idm, art: E.v.art, arbeitTitel: A.textTitel || A.titel } }, 2); }).then(function () {
-      var r = parseRoster(d.roster); if (r.length) lsSet('ga_roster_' + id, { t: Date.now(), l: r }); lsDel('ga_entwurf'); location.hash = 'live=' + id;
+    var id = uid(10), key = uid(32), b = $('#d-go');
+    // Schlüssel vor dem Senden merken: Er darf auch bei schlechter Verbindung nicht verloren gehen
+    if (!merkeZugang(id, key, token()) && !token()) { zeigeFehler('Dieser Browser speichert gerade nichts, der Zugang zum Durchgang ginge verloren. Bitte den privaten Modus beenden.', 'Anlegen hat nicht geklappt'); return; }
+    b.disabled = true; b.textContent = 'Wird angelegt …'; lsSet('ga_prefs', { idm: d.idm, time: E.v.art === 'kurz' ? pr.time : minuten() });
+    // Angemeldete Geräte legen die Arbeit gleich in die Sammlung, alle anderen behalten sie als Entwurf
+    (token() ? speichere().catch(function (e) { if (!e.still) throw e; }) : Promise.resolve()).then(function () { return lk('store', { id: id, key: key, title: d.title, minutes: minuten(), arbeit: JSON.stringify(A), opts: { idm: d.idm, art: E.v.art, arbeitTitel: A.textTitel || A.titel } }, 2); }).then(function () {
+      var r = parseRoster(d.roster); if (r.length) lsSet('ga_roster_' + id, { t: Date.now(), l: r }); merkeZugang(id, key, token());
+      if (E.stand === stand()) lsDel('ga_entwurf'); else { delete E.d; merke(); } location.hash = 'live=' + id;
     }).catch(function (e) { b.disabled = false; b.textContent = 'Code erzeugen'; zeigeFehler(e, 'Anlegen hat nicht geklappt'); });
   }
 }
+function quelleJetzt() { var q = clone(E.q); q.geprueft = Object.assign({}, E.ok, { _text: !!E.textOk }); q.art = E.v.art; delete q.hinweise; return q; }
+function alsDatei(q) { downloadBlob('Grammarbeit ' + (str(q.textTitel) || str(q.titel) || 'Arbeit').replace(/[^A-Za-zÄÖÜäöüß0-9 ._-]+/g, '').trim() + '.json', new Blob([JSON.stringify(q, null, 2)], { type: 'application/json' })); }
+function sichereDatei() { alsDatei(quelleJetzt()); }
 function speichere() {
-  if (!E.id) E.id = uid(10); merke(); var A = K.arbeit, st = stand(), q = clone(E.q); q.geprueft = Object.assign({}, E.ok, { _text: !!E.textOk }); q.art = E.v.art; delete q.hinweise;
+  if (!E.id) E.id = uid(10); merke(); var A = K.arbeit, st = stand(), q = quelleJetzt();
   return lk('sammlung_save', { id: E.id, titel: A.textTitel || A.titel, info: JSON.stringify({ fach: A.fach, klasse: A.klasse, punkte: A.gesamt, titel: A.titel, art: E.v.art, thema: schwerpunktVon(E.q, A), offen: offen().length + K.fehler.length }), quelle: JSON.stringify(q) }, 2).then(function (r) { E.stand = st; merke(); return r; });
 }
 function parseRoster(t) { return String(t || '').split(/[\n,;]+/).map(normKennung).filter(Boolean).slice(0, 60); }
 
 /* ----- Sammlung ----- */
 function drawSammlung(box) {
-  box.innerHTML = '<section class="st"><div class="bd"><h3>Sammlung</h3><p class="hint" style="margin-top:0"><b>Variante:</b> gleicher Aufbau, neues Thema. Gut für Parallelklassen, Nachschreibtermine und Probearbeiten.</p><div id="sl"><p class="muted">Wird geladen …</p></div><div class="row" style="margin-top:14px"><label class="btn sec sm" for="sl-f">Arbeit aus Datei laden</label><input type="file" id="sl-f" class="vis-h" accept=".json,application/json"></div></div></section>';
+  var zu = !token();
+  box.innerHTML = '<section class="st"><div class="bd"><h3>' + schloss() + 'Sammlung</h3><p class="hint" style="margin-top:0">' + (zu ? 'Fertige Arbeiten mit Lösungen, geschützt mit einem Passwort.' : '<b>Variante:</b> gleicher Aufbau, neues Thema. Gut für Parallelklassen, Nachschreibtermine und Probearbeiten.') + '</p><div id="sl"><p class="muted">Wird geladen …</p></div><div class="row" style="margin-top:18px"><label class="btn sec sm" for="sl-f">Arbeit aus Datei laden</label><input type="file" id="sl-f" class="vis-h" accept=".json,application/json"></div></div></section>';
   $('#sl-f').onchange = function () { var f = this.files && this.files[0]; if (!f) return; f.text().then(function (t) { var r = leseJson(t); if (r.fehler) { zeigeFehler(r.fehler, 'Datei nicht lesbar'); return; } frei(function () { delete r.obj.geprueft; E.modus = 'neu'; vorgabenAus(r.obj); uebernimmQuelle(r.obj); }); }); };
-  lk('sammlung').then(function (j) {
+  if (zu) { passwortFeld($('#sl'), function () {}); return; }
+  lk('sammlung', null, 0, true).then(function (j) {
     var el = $('#sl'); if (!el) return;
     el.innerHTML = j.list.length ? '<ul class="list flach">' + j.list.map(function (a) { var i = a.info || {}; return '<li><div class="grow"><b>' + esc(a.titel) + '</b><br><span class="small muted">' + esc([i.fach, 'Klasse ' + i.klasse, i.thema, i.punkte + ' Punkte', ARTEN[i.art] || ARTEN.ka, fmtDate(a.updatedAt * 1000)].filter(Boolean).join(' · ')) + (i.offen ? ' · <span class="s-am">noch nicht fertig geprüft</span>' : '') + '</span></div><button type="button" class="btn sm" data-auf="' + esc(a.id) + '">Öffnen</button><button type="button" class="btn sec sm" data-var="' + esc(a.id) + '">Variante</button><button type="button" class="btn sec sm" data-dat="' + esc(a.id) + '">Als Datei</button><button type="button" class="btn quiet" data-del="' + esc(a.id) + '">Löschen</button></li>'; }).join('') + '</ul>'
       : '<p class="muted">Noch keine Arbeit gespeichert. Erstelle eine mit KI oder aus einer Vorlage.</p>';
     function hol(id) { return lk('sammlung_get', { id: id }); }
     $$('[data-auf]', el).forEach(function (b) { b.onclick = function () { frei(function () { b.disabled = true; hol(b.getAttribute('data-auf')).then(function (r) { var g = r.quelle.geprueft && typeof r.quelle.geprueft === 'object' ? r.quelle.geprueft : {}; delete r.quelle.geprueft; E.modus = 'neu'; vorgabenAus(r.quelle); uebernimmQuelle(r.quelle, r.id, Array.isArray(g) ? {} : g); }).catch(function (e) { b.disabled = false; zeigeFehler(e); }); }); }; });
     $$('[data-var]', el).forEach(function (b) { b.onclick = function () { frei(function () { b.disabled = true; hol(b.getAttribute('data-var')).then(function (r) { delete r.quelle.geprueft; leereArbeit(); vorgabenAus(r.quelle); E.muster = r.quelle; E.wie = true; E.modus = 'variante'; if (E.zu) delete E.zu[1]; merke(); drawNeu(); $('#s1').scrollIntoView({ behavior: 'smooth', block: 'start' }); }).catch(function (e) { b.disabled = false; zeigeFehler(e); }); }); }; });
-    $$('[data-dat]', el).forEach(function (b) { b.onclick = function () { hol(b.getAttribute('data-dat')).then(function (r) { downloadBlob('Grammarbeit ' + (str(r.quelle.textTitel) || str(r.quelle.titel) || 'Arbeit').replace(/[^A-Za-zÄÖÜäöüß0-9 ._-]+/g, '').trim() + '.json', new Blob([JSON.stringify(r.quelle, null, 2)], { type: 'application/json' })); }).catch(zeigeFehler); }; });
+    $$('[data-dat]', el).forEach(function (b) { b.onclick = function () { hol(b.getAttribute('data-dat')).then(function (r) { alsDatei(r.quelle); }).catch(zeigeFehler); }; });
     $$('[data-del]', el).forEach(function (b) { b.onclick = function () { popup({ titel: 'Aus der Sammlung löschen?', html: '<p>Durchgänge und Ergebnisse bleiben erhalten.</p>', knoepfe: [{ text: 'Löschen', art: 'danger', fn: function () { lk('sammlung_delete', { id: b.getAttribute('data-del') }).then(function () { drawSammlung(box); }).catch(zeigeFehler); } }, { text: 'Abbrechen', art: 'sec' }] }); }; });
-  }).catch(function (e) { var el = $('#sl'); if (el && !e.still) el.innerHTML = '<div class="notice err">' + esc(e.message) + '</div>'; });
+  }).catch(function (e) { var el = $('#sl'); if (!el) return; if (e.anmelden) { nachAnmeldung(); return; } el.innerHTML = '<div class="notice err">' + esc(e.message) + '</div>'; });
 }
 
 /* ----- Durchgänge ----- */
 function statusPill(st) { return '<span class="pill ' + esc(st || '') + '">' + ({ waiting: 'wartet auf Start', open: 'läuft', closed: 'beendet' }[st] || '') + '</span>'; }
 function drawTests() {
-  lk('tests').then(function (j) {
+  var z = zugaenge(), mine = Object.keys(z).map(function (id) { return { id: id, key: z[id].k }; });
+  function zeig(liste, hinweis) {
     var el = $('#tests'); if (!el) return;
-    el.innerHTML = (j.list.length ? '<ul class="list">' + j.list.map(function (t) { var o = t.opts || {}; return '<li><div class="grow"><b>' + esc(t.title) + '</b> ' + statusPill(t.status) + '<br><span class="small muted">' + esc([o.arbeitTitel, o.art === 'probe' ? 'Probearbeit' : '', fmtDate(t.createdAt * 1000), 'Code ' + t.code, t.n + ' angemeldet'].filter(Boolean).join(' · ')) + '</span></div><a class="btn sm" href="#live=' + esc(t.id) + '">Öffnen</a><a class="btn sec sm" href="#auswertung=' + esc(t.id) + '">Auswertung</a><button type="button" class="btn quiet" data-td="' + esc(t.id) + '">Löschen</button></li>'; }).join('') + '</ul>' : '<p class="muted">Noch kein Durchgang. Der erste erscheint hier, sobald du einen Code erzeugt hast.</p>') +
-      '<p class="small muted" style="margin-top:14px">Durchgänge und Antworten werden ' + KEEP_DAYS + ' Tage nach dem Anlegen automatisch gelöscht. Deine Sammlung bleibt.</p>';
+    el.innerHTML = hinweis + (liste.length ? '<ul class="list">' + liste.map(function (t) { var o = t.opts || {}; return '<li><div class="grow"><b>' + esc(t.title) + '</b> ' + statusPill(t.status) + '<br><span class="small muted">' + esc([o.arbeitTitel, o.art === 'probe' ? 'Probearbeit' : '', fmtDate(t.createdAt * 1000), 'Code ' + t.code, t.n + ' angemeldet'].filter(Boolean).join(' · ')) + '</span></div><a class="btn sm" href="#live=' + esc(t.id) + '">Öffnen</a><a class="btn sec sm" href="#auswertung=' + esc(t.id) + '">Auswertung</a><button type="button" class="btn quiet" data-td="' + esc(t.id) + '">Löschen</button></li>'; }).join('') + '</ul>' : hinweis ? '' : '<p class="muted">Noch kein Durchgang. Der erste erscheint hier, sobald du einen Code erzeugt hast.</p>') +
+      (token() ? '' : '<p class="small muted" style="margin-top:14px">Hier siehst du nur Durchgänge von diesem Gerät. <button type="button" class="lnk" id="t-anm">Mit Passwort anmelden</button></p>') +
+      '<p class="small muted" style="margin-top:' + (token() ? 14 : 4) + 'px">Durchgänge und Antworten werden ' + KEEP_DAYS + ' Tage nach dem Anlegen automatisch gelöscht.' + (token() ? ' Deine Sammlung bleibt.' : '') + '</p>';
+    var an = $('#t-anm'); if (an) an.onclick = function () { anmelden().catch(function () {}); };
     $$('[data-td]', el).forEach(function (b) { b.onclick = function () { popup({ titel: 'Durchgang löschen?', html: '<p>Alle Antworten werden vom Server gelöscht. Speichere vorher das PDF.</p>', knoepfe: [{ text: 'Löschen', art: 'danger', fn: function () { lk('delete', { testId: b.getAttribute('data-td') }).then(drawTests).catch(zeigeFehler); } }, { text: 'Abbrechen', art: 'sec' }] }); }; });
-  }).catch(function (e) { var el = $('#tests'); if (el && !e.still) el.innerHTML = '<div class="notice err">' + esc(e.message) + '</div>'; });
+  }
+  if (!token() && !mine.length) { zeig([], ''); return; }
+  lk('tests', { mine: mine }, 0, true).then(function (j) {
+    if ('teacher' in j) { if (token() && !j.teacher) { lsDel('ga_token'); nachAnmeldung(); return; } pflegeZugaenge(j.list); }
+    zeig(j.list, '');
+  }).catch(function (e) { if (e.anmelden) { zeig([], ''); return; } zeig([], '<div class="notice err">' + esc(e.message) + '</div>'); });
 }
 
 /* ----- Einrichtung ----- */
 function renderSettings() {
   var ep = activeEp();
-  APP.innerHTML = '<div class="wrap">' + nav('einrichtung') + '<h1 class="page-h">Einrichtung</h1><div class="card"><h2 class="sec-h" style="margin-top:0">Server</h2><p>' + (ep ? 'Adresse: <b>' + esc(epTail(ep)) + '</b>' : '<b>Noch keine Adresse.</b>') + '</p><p id="st-ping" class="small muted" role="status" style="margin-top:6px"></p><div class="row" style="margin-top:10px"><button type="button" class="btn sec sm" id="st-test">Verbindung testen</button></div></div>' +
+  APP.innerHTML = '<div class="wrap">' + nav('einrichtung') + '<h1 class="page-h">Einrichtung</h1><div class="card"><h2 class="sec-h" style="margin-top:0">Server</h2><p>' + (ep ? 'Adresse: <b>' + esc(epTail(ep)).replace(/\//g, '/<wbr>') + '</b>' : '<b>Noch keine Adresse.</b>') + '</p><p id="st-ping" class="small muted" role="status" style="margin-top:6px"></p><div class="row" style="margin-top:10px"><button type="button" class="btn sec sm" id="st-test">Verbindung testen</button></div><div id="st-alt"></div></div>' +
+    (!ep ? '' : '<div class="card"><h2 class="sec-h" style="margin-top:0">Passwort für die Sammlung</h2>' + (token()
+      ? '<p><span class="s-ok">✓ Dieses Gerät ist angemeldet.</span> Es zeigt die Sammlung und die Durchgänge aller angemeldeten Geräte.</p><div class="row" style="margin-top:12px"><button type="button" class="btn sec sm" id="st-out">Abmelden</button></div>' +
+        '<details class="fold"><summary>Passwort ändern</summary><label class="f" for="pw-o">Bisheriges Passwort</label><input type="password" id="pw-o" autocomplete="current-password"><label class="f" for="pw-n">Neues Passwort</label><input type="password" id="pw-n" autocomplete="new-password"><div class="row" style="margin-top:12px"><button type="button" class="btn sm" id="pw-go">Ändern</button></div><p class="small" id="pw-s" role="status"></p></details>'
+      : '<p class="muted">Anlegen, Durchführen und Auswerten geht ohne. Mit Passwort öffnest du die Sammlung und siehst deine Durchgänge auf allen angemeldeten Geräten.</p><div id="st-pw"></div>') +
+      '<details class="fold"><summary>Passwort vergessen</summary><p class="hint">Lösche auf dem Server im Ordner „grammarbeit-daten“ die Datei „passwort.php“. Danach legst du hier ein neues fest. Die Sammlung bleibt erhalten.</p></details></div>') +
     '<details class="card"><summary>Ersteinrichtung (einmalig)</summary><ol class="lst" style="margin-top:12px"><li><b>Server-Datei herunterladen:</b> <a href="grammarbeit-api.php" download>grammarbeit-api.php</a></li>' +
     '<li><b>Hochladen</b> in den Webordner, bei alwaysdata „www“. Am Mac im Finder: Gehe zu, Mit Server verbinden, <code>https://webdav-KONTO.alwaysdata.net</code>.</li><li><b>Adresse testen:</b><input type="url" id="st-ep" style="margin-top:6px" placeholder="https://KONTO.alwaysdata.net/grammarbeit-api.php" value="' + esc(ep) + '"><div class="row" style="margin-top:8px"><button type="button" class="btn sm" id="st-save">Testen und auf diesem Gerät nutzen</button></div></li>' +
-    '<li><b>Für alle Geräte:</b> <button type="button" class="btn sec sm" id="st-json">einstellungen.json erzeugen</button> und im GitHub-Repo neben index.html ersetzen.</li><li><b>Passwort festlegen:</b> Startseite öffnen. Das geht nur einmal, mach es deshalb gleich.</li></ol></details>' +
-    (token() ? '<details class="card"><summary>Passwort ändern</summary><label class="f" for="pw-o">Bisheriges Passwort</label><input type="password" id="pw-o" autocomplete="current-password"><label class="f" for="pw-n">Neues Passwort</label><input type="password" id="pw-n" autocomplete="new-password"><div class="row" style="margin-top:12px"><button type="button" class="btn sm" id="pw-go">Ändern</button></div><p class="small" id="pw-s" role="status"></p><p class="hint">Vergessen? Lösche auf dem Server im Ordner „grammarbeit-daten“ die Datei „passwort.php“. Danach legst du auf der Startseite ein neues fest.</p></details><div class="row" style="margin-top:18px"><button type="button" class="btn sec" id="st-out">Abmelden</button></div>' : '') + '</div>';
+    '<li><b>Für alle Geräte:</b> <button type="button" class="btn sec sm" id="st-json">einstellungen.json erzeugen</button> und im GitHub-Repo neben index.html ersetzen.</li><li><b>Passwort für die Sammlung festlegen:</b> oben auf dieser Seite. Das geht nur einmal, mach es deshalb gleich.</li></ol></details></div>';
   function ping(url) {
     var out = $('#st-ping'); out.className = 'small muted'; out.textContent = 'Teste …';
-    return apiGet(url, {}).then(function (j) { if (j.service !== 'grammarbeit') throw new Error('Unter der Adresse antwortet ein anderer Dienst'); out.className = 'small s-ok'; out.textContent = '✓ Verbunden (Version ' + j.version + ', Löschung nach ' + j.keepDays + ' Tagen' + (j.hasPassword ? '' : ', noch kein Passwort festgelegt') + ').'; return true; })
+    return apiGet(url, {}).then(function (j) { if (j.service !== 'grammarbeit') throw new Error('Unter der Adresse antwortet ein anderer Dienst'); $('#st-alt').innerHTML = j.version < 2 ? '<div class="notice warn" style="margin-bottom:0"><b>Bitte die Server-Datei erneuern:</b> <a href="grammarbeit-api.php" download>grammarbeit-api.php</a> herunterladen und die alte ersetzen. Alle Daten bleiben. Bis dahin geht auch das Anlegen nur mit Passwort.</div>' : ''; out.className = 'small s-ok'; out.textContent = '✓ Verbunden (Version ' + j.version + ', Löschung nach ' + j.keepDays + ' Tagen' + (j.hasPassword ? '' : ', noch kein Passwort festgelegt') + ').'; return true; })
       .catch(function (e) { out.className = 'small s-bad'; out.textContent = '✗ ' + e.message; return false; });
   }
   $('#st-test').onclick = function () { if (activeEp()) ping(activeEp()); };
   $('#st-save').onclick = function () { var u = $('#st-ep').value.trim(); if (!isApiUrl(u)) { $('#st-ping').className = 'small s-bad'; $('#st-ping').textContent = 'Bitte eine https-Adresse eingeben.'; return; } ping(u).then(function (ok) { if (ok) lsSet('ga_endpoint', u); }); };
   $('#st-json').onclick = function () { var u = $('#st-ep').value.trim() || ep; if (!isApiUrl(u)) { zeigeFehler('Bitte zuerst die Adresse eintragen.', 'Adresse fehlt'); return; } downloadBlob('einstellungen.json', new Blob([JSON.stringify({ hinweis: 'Einstellungen von Grammarbeit. Liegt im selben Ordner wie index.html.', endpoint: u }, null, 2) + '\n'], { type: 'application/json' })); };
   var pg = $('#pw-go'); if (pg) pg.onclick = function () { var s = $('#pw-s'); lk('chpw', { old: $('#pw-o').value, password: $('#pw-n').value }).then(function (j) { lsSet('ga_token', j.token); s.className = 'small s-ok'; s.textContent = 'Geändert. Andere Geräte müssen sich neu anmelden.'; $('#pw-o').value = $('#pw-n').value = ''; }).catch(function (e) { if (e.still) return; s.className = 'small s-bad'; s.textContent = e.message; }); };
-  var so = $('#st-out'); if (so) so.onclick = function () { lk('logout').catch(function () {}).then(function () { lsDel('ga_token'); lsDel('ga_entwurf'); location.hash = ''; }); };
+  var so = $('#st-out'); if (so) so.onclick = function () {
+    lk('logout', null, 0, true).catch(function () {}).then(function () { // Was sich mit Passwort wieder öffnen lässt, verschwindet von diesem Gerät
+      var z = zugaenge(); Object.keys(z).forEach(function (id) { if (z[id].pw) delete z[id]; }); lsSet('ga_zugang', z); lsDel('ga_token'); lsDel('ga_entwurf'); location.hash = '';
+    });
+  };
+  var sp = $('#st-pw'); if (sp) passwortFeld(sp, renderSettings, true);
   if (ep) ping(ep);
 }
 
@@ -2671,9 +2768,9 @@ function renderLive(id) {
 }
 function fetchLive() {
   var l = LIVE; if (!l || l.busy) return Promise.resolve(); l.busy = true;
-  return lk('results', { testId: l.id, mitArbeit: !l.arbeit }).then(function (j) {
+  return lk('results', { testId: l.id, mitArbeit: !l.arbeit }, 0, true).then(function (j) {
     l.data = j; l.err = ''; l.fails = 0; l.lastOk = Date.now(); l.offset = j.now * 1000 - Date.now(); if (j.arbeit) l.arbeit = j.arbeit; drawLive();
-  }).catch(function (e) { if (e.still) { stopLive(); return; } l.err = e.message; l.fails++; drawLive(); }).then(function () { l.busy = false; });
+  }).catch(function (e) { if (e.anmelden) { stopLive(); zeigeAnmeldung($('#live'), function () { renderLive(l.id); }); return; } l.err = e.message; l.fails++; drawLive(); }).then(function () { l.busy = false; });
 }
 function stopLive() { if (LIVE) { clearInterval(LIVE.poll); clearInterval(LIVE.tick); } LIVE = null; var b = $('#beamer'); if (b) b.remove(); }
 /* Aktion ausführen, danach sofort neu laden */
@@ -2695,7 +2792,7 @@ function drawLive() {
   var A = l.arbeit, rows = (d.rows || []).slice().sort(kennSort), roster = rosterOf(l.id), known = {}, laeuft = d.status !== 'waiting';
   rows.forEach(function (r) { known[String(r.kennung).toUpperCase()] = 1; });
   var miss = roster.filter(function (k) { return !known[k]; }), finals = rows.filter(function (r) { return r.final; }).length;
-  var html = '<div class="kopf"><div><p class="muted">' + esc(d.opts.arbeitTitel || A.titel) + (d.opts.art === 'probe' ? ' (Probearbeit)' : '') + '</p><h1 class="page-h">' + esc(d.title) + ' ' + statusPill(d.status) + '</h1><p class="small muted">' + (laeuft ? '<b class="restzeit uhr">' + esc(remainingText(d)) + '</b> &nbsp; ' : '') + 'Stand ' + esc(fmtClock(l.lastOk)) + '</p></div><button type="button" class="btn sec" id="lv-beamer">Am Beamer zeigen</button></div>' +
+  var html = '<div class="kopf"><div><p class="muted">' + esc(d.opts.arbeitTitel || A.titel) + (d.opts.art === 'probe' ? ' (Probearbeit)' : '') + '</p><h1 class="page-h">' + esc(d.title) + ' ' + statusPill(d.status) + '</h1><p class="small muted">' + (laeuft ? '<b class="restzeit uhr">' + esc(remainingText(d)) + '</b> &nbsp; ' : '') + 'Stand ' + esc(fmtClock(l.lastOk)) + '</p>' + (!token() && zugang(l.id) ? '<p class="small muted">Nur auf diesem Gerät zu sehen. <button type="button" class="lnk" id="lv-zug">Zugang sichern</button></p>' : '') + '</div><button type="button" class="btn sec" id="lv-beamer">Am Beamer zeigen</button></div>' +
     (l.fails >= 2 ? '<div class="notice err">Gerade keine Verbindung (' + esc(l.err) + '). Antworten gehen dabei nicht verloren.</div>' : '');
   if (d.status !== 'closed') html += '<div class="codebox"><dl class="code-steps"><dt>1. Seite öffnen</dt><dd class="code-addr">' + esc(studentAddr()) + '</dd><dt>2. Code eingeben</dt><dd class="code-big">' + codeHtml(d.code) + '</dd></dl><div class="qr" id="lv-qr"></div></div>';
   if (!laeuft) html += '<div class="card"><p><b>Bereit: ' + rows.length + (roster.length ? ' von ' + roster.length : '') + '</b></p>' + (rows.length ? '<p class="kzs">' + rows.map(function (r) { return '<button type="button" class="kzb" data-row="' + esc(r.subId) + '">' + esc(r.kennung) + '</button>'; }).join('') + '</p>' : '') + (miss.length && rows.length ? '<p class="small muted" style="margin-top:8px">Fehlt noch: ' + miss.map(esc).join(', ') + '</p>' : '') +
@@ -2719,12 +2816,20 @@ function drawLive() {
   if (d.status !== 'closed') qrIn($('#lv-qr'), d.code, 132);
   $('#lv-beamer').onclick = showBeamer; $$('[data-row]', box).forEach(function (b) { b.onclick = function () { zeileMenu(b.getAttribute('data-row')); }; });
   var x;
+  if ((x = $('#lv-zug'))) x.onclick = function () { zugangFenster(l.id); };
   if ((x = $('#lv-schnitt'))) x.addEventListener('toggle', function () { l.schnitt = x.open; });
   if ((x = $('#lv-start'))) x.onclick = function () { this.disabled = true; this.textContent = 'Wird gestartet …'; liveTu('start', null, 'Starten hat nicht geklappt').catch(drawLive); };
   if ((x = $('#lv-close'))) x.onclick = function () { popup({ titel: 'Arbeit jetzt beenden?', html: '<p>Alle iPads geben dann ihren aktuellen Stand endgültig ab.</p>', knoepfe: [{ text: 'Beenden', art: 'danger', fn: function () { liveTu('close').catch(function () {}); } }, { text: 'Abbrechen', art: 'sec' }] }); };
   if ((x = $('#lv-plus'))) x.onclick = function () { zeitFenster('Zeit für alle verlängern', 'Wer nur wegen der Zeit abgegeben hat, kann dann weiterschreiben.', function (m) { liveTu('extend', { minutes: m }).catch(function () {}); }); };
   if ((x = $('#lv-reopen'))) x.onclick = function () { zeitFenster('Arbeit wieder öffnen?', 'Wer beim Beenden oder nach Ablauf der Zeit automatisch abgegeben hat, schreibt weiter. Wer selbst abgegeben hat, bleibt abgegeben.', function (m) { liveTu('close', { open: true, minutes: m }).catch(function () {}); }, 'Mindestens so viel Zeit bleibt dann noch:'); };
   if (l.beamer) drawBeamer();
+}
+/* Ohne Passwort gibt es den Durchgang nur auf diesem Gerät. Der Link öffnet ihn auch auf einem anderen oder nach dem Löschen der Browserdaten. */
+function zugangFenster(id) {
+  var link = baseUrl() + '#zugang=' + id + '.' + zugang(id);
+  popup({ titel: 'Zugang sichern', html: '<p>Mit diesem Link öffnest du den Durchgang auf einem anderen Gerät oder wenn der Browser seine Daten gelöscht hat. Safari macht das nach einer Woche ohne Besuch.</p><p style="margin-top:8px"><b>Nur für dich:</b> Der Link zeigt alle Antworten und Lösungen.</p><div class="qr" id="zg-qr" style="margin-top:16px"></div>', keinFokus: true,
+    knoepfe: [{ text: 'Link kopieren', fn: function (el) { copyText(link, $('[data-pk="0"]', el)); return false; } }, { text: 'Schließen', art: 'sec' }],
+    nach: function (el) { try { new QRCode($('#zg-qr', el), { text: link, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M }); } catch (e) {} } });
 }
 function zeitFenster(titel, text, fn, frage) {
   popup({ titel: titel, html: '<p>' + esc(text) + '</p>' + (frage ? '<p style="margin-top:8px">' + esc(frage) + '</p>' : ''), knoepfe: [5, 10, 15].map(function (m) { return { text: '+ ' + m + ' Min.', art: 'sec', fn: function () { fn(m); } }; }).concat([{ text: 'Abbrechen', art: 'quiet' }]) });
@@ -2751,7 +2856,7 @@ function drawBeamer() {
   if (ov.getAttribute('data-k') !== key) {
     ov.setAttribute('data-k', key);
     ov.innerHTML = '<button type="button" class="btn sec sm beamer-close" id="bm-x">Schließen</button><p class="beamer-title">' + esc(d.title) + '</p>' +
-      (d.status === 'closed' ? '<p class="beamer-gross">Die Arbeit ist beendet.</p>' : '<div class="beamer-main"><dl class="beamer-steps"><dt>1. Seite öffnen</dt><dd class="beamer-addr">' + esc(studentAddr()) + '</dd><dt>2. Code eingeben</dt><dd class="beamer-code">' + codeHtml(d.code) + '</dd></dl><figure class="beamer-qr"><div class="beamer-qr-box" id="bm-qr"></div><figcaption>oder scannen</figcaption></figure></div>') +
+      (d.status === 'closed' ? '<p class="beamer-gross">Die Arbeit ist beendet.</p>' : '<div class="beamer-main"><dl class="beamer-steps"><dt>1. Seite öffnen</dt><dd class="beamer-addr">' + esc(studentAddr()) + '</dd><dt>2. Code eingeben</dt><dd class="beamer-code">' + codeHtml(d.code) + '</dd></dl><figure class="beamer-qr"><div class="beamer-qr-box" id="bm-qr"></div><figcaption>oder mit der Kamera scannen</figcaption></figure></div>') +
       '<p class="beamer-line" id="bm-line"></p>' + (d.status === 'waiting' ? '<button type="button" class="btn" id="bm-start">Arbeitszeit beginnen</button>' : '');
     if (d.status !== 'closed') qrIn($('#bm-qr'), d.code, 320);
     $('#bm-x').onclick = function () { l.beamer = false; try { if (document.fullscreenElement) document.exitFullscreen(); else if (document.webkitFullscreenElement) document.webkitExitFullscreen(); } catch (e) {} ov.remove(); };
@@ -2768,8 +2873,8 @@ function renderAuswertung(id) {
   ladeRev();
 }
 function ladeRev() {
-  return lk('results', { testId: REV.id, mitArbeit: true }, 1).then(function (j) { REV.data = j; j.rows.forEach(function (r) { r.review = reviewVon(r); }); drawRev(); })
-    .catch(function (e) { if (e.still) return; $('#rev').innerHTML = '<div class="notice err">Die Antworten konnten nicht geladen werden: ' + esc(e.message) + '</div><button type="button" class="btn sec" onclick="location.reload()">Erneut versuchen</button>'; });
+  return lk('results', { testId: REV.id, mitArbeit: true }, 1, true).then(function (j) { REV.data = j; j.rows.forEach(function (r) { r.review = reviewVon(r); }); drawRev(); })
+    .catch(function (e) { if (e.anmelden) { zeigeAnmeldung($('#rev'), ladeRev); return; } $('#rev').innerHTML = '<div class="notice err">Die Antworten konnten nicht geladen werden: ' + esc(e.message) + '</div><button type="button" class="btn sec" onclick="location.reload()">Erneut versuchen</button>'; });
 }
 /* Zeilen für Auswertung und PDF – nur Geräte mit Antworten oder endgültiger Abgabe */
 function revRows(d) {
@@ -3019,6 +3124,7 @@ function purgeOld() {
     Object.keys(localStorage).forEach(function (k) {
       var v;
       if (k.indexOf('ga_run_') === 0) { v = lsGet(k, null); if (!v || old(v.joinedAt || 0)) { lsDel(k); lsDel('ga_win_' + k.slice(7)); } }
+      else if (k === 'ga_zugang') { v = zugaenge(); Object.keys(v).forEach(function (id) { if (!v[id] || old(v[id].t || 0)) delete v[id]; }); lsSet(k, v); }
       else if (k.indexOf('ga_done_') === 0 || k.indexOf('ga_roster_') === 0) { v = lsGet(k, null); if (!v || old(v.t || 0)) lsDel(k); }
     });
   } catch (e) {}
@@ -3030,8 +3136,11 @@ function boot() {
   if (h === 'vorschau') { bootPreview(); return; }
   if (h === 'einrichtung') { renderSettings(); return; }
   if (CODE_RE.test(h.toUpperCase())) { bootStudent(h.toUpperCase()); return; }
+  if ((m = /^zugang=([A-Z0-9]{4,16})\.([A-Z0-9]{20,64})$/i.exec(h))) { // Link aus „Zugang sichern“: merken und den Schlüssel gleich aus der Adresszeile nehmen
+    h = 'live=' + m[1].toUpperCase(); if (!zugang(m[1].toUpperCase())) merkeZugang(m[1].toUpperCase(), m[2].toUpperCase()); history.replaceState(null, '', '#' + h);
+  }
   if (h && !/^(live|auswertung)=[A-Z0-9]{4,16}$/i.test(h)) { renderCodeEntry('Dieser Code ist ungültig. Bitte noch einmal genau abschreiben.'); return; }
-  if (!activeEp() || !token()) { renderLogin(); return; }
+  if (!activeEp()) { renderOhneServer(); return; }
   if ((m = /^live=(.+)$/i.exec(h))) { renderLive(m[1]); return; }
   if ((m = /^auswertung=(.+)$/i.exec(h))) { renderAuswertung(m[1]); return; }
   renderHome();

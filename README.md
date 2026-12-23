@@ -23,6 +23,11 @@ Grammatikarbeiten mit iPad-Teil und Heft-Teil. Den iPad-Teil korrigiert das Tool
 
 **Variante:** Aus jeder Arbeit in der Sammlung entsteht eine neue mit gleichem Aufbau und anderem Thema, z. B. für Parallelklassen und Nachschreibtermine.
 
+## Zugang
+
+- **Ohne Passwort:** Arbeiten anlegen, durchführen und auswerten. Ein Durchgang gehört dem Gerät, auf dem er angelegt wurde. „Zugang sichern“ in der Live-Ansicht gibt einen Link, der ihn auch auf einem anderen Gerät öffnet.
+- **Mit Passwort:** die Sammlung und die Durchgänge aller angemeldeten Geräte.
+
 ## Dateien
 
 | Datei | Zweck |
@@ -34,15 +39,17 @@ Grammatikarbeiten mit iPad-Teil und Heft-Teil. Den iPad-Teil korrigiert das Tool
 ## Ersteinrichtung
 
 1. `grammarbeit-api.php` in den Ordner `www` laden.
-2. Die Seite öffnen und sofort das Passwort festlegen. Das geht nur einmal.
+2. Auf der Seite unter „Einrichtung“ sofort das Passwort für die Sammlung festlegen. Das geht nur einmal.
 
-Passwort vergessen? Auf dem Server im Ordner `grammarbeit-daten` die Datei `passwort.php` löschen.
+Neue Fassung der Server-Datei? Einfach die alte ersetzen, alle Daten bleiben.
+
+Passwort vergessen? Auf dem Server im Ordner `grammarbeit-daten` die Datei `passwort.php` löschen und ein neues festlegen.
 
 ## Datenschutz
 
 - Lernende geben nur ein Kürzel ein, keinen Namen.
 - Durchgänge und Antworten werden nach 90 Tagen gelöscht.
-- Texte, Aufgaben und Lösungen liegen nur auf dem Server hinter dem Passwort. In dieses Repo gehören sie nicht.
+- Texte, Aufgaben und Lösungen liegen nur auf dem Server: die Sammlung hinter dem Passwort, ein Durchgang hinter dem Schlüssel des Geräts, das ihn angelegt hat. In dieses Repo gehören sie nicht.
 
 ## Amtliche Grundlage
 

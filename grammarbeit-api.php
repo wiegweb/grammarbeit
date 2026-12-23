@@ -8,10 +8,14 @@
  * neben dem Webordner, also nicht öffentlich abrufbar.
  * Neue Fassung: einfach diese Datei ersetzen. Die Daten bleiben erhalten.
  *
- * Lehrkraft-Passwort: wird beim ersten Öffnen der Seite festgelegt. Vergessen? Im Ordner
- * „grammarbeit-daten“ die Datei „passwort.php“ löschen – dann lässt sich ein neues festlegen.
+ * Passwort: schützt die Sammlung. Es wird auf der Seite unter „Einrichtung“ festgelegt. Vergessen? Im
+ * Ordner „grammarbeit-daten“ die Datei „passwort.php“ löschen – dann lässt sich ein neues festlegen.
  *
- * Lösungen verlassen den Server nur mit gültiger Anmeldung – einzige Ausnahme: In einer Probearbeit
+ * Durchgänge gehen ohne Passwort. Jeder gehört dem Gerät, auf dem er angelegt wurde: Es hat dafür einen
+ * eigenen Schlüssel, der Server kennt nur dessen Prüfsumme. Wer beim Anlegen mit Passwort angemeldet
+ * ist, sieht seine Durchgänge auf allen angemeldeten Geräten.
+ *
+ * Lösungen verlassen den Server nur mit Passwort oder Schlüssel – einzige Ausnahme: In einer Probearbeit
  * bekommen Lernende sie nach ihrer endgültigen Abgabe.
  * Durchgänge und Antworten werden 90 Tage nach dem Anlegen automatisch gelöscht (KEEP_DAYS).
  */
@@ -19,12 +23,13 @@
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
 
-const GA_VERSION = 1;
+const GA_VERSION = 2;
 const KEEP_DAYS = 90;
 const TIDY_EVERY = 3600;
 const LATE_GRACE = 120;           // Sekunden Kulanz nach Zeitende bzw. Beenden, bevor eine Abgabe als verspätet gilt
 const SESSION_DAYS = 90;
 const MAX_FAILS = 25;             // Fehlversuche je Anschluss in 10 Minuten
+const MAX_TESTS_PER_HOUR = 60;    // Durchgänge ohne Passwort, auf dem ganzen Server
 const MAX_ROWS_PER_TEST = 300;
 const MAX_ARBEIT_JSON = 250000;
 const MAX_ANSWERS_JSON = 40000;
@@ -157,7 +162,30 @@ function db()
   $pdo->exec('CREATE TABLE IF NOT EXISTS sessions (h TEXT PRIMARY KEY, until INTEGER NOT NULL)');
   $pdo->exec('CREATE TABLE IF NOT EXISTS fails (ip TEXT NOT NULL, t INTEGER NOT NULL)');
   $pdo->exec('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)');
+  if ((int) $pdo->query('PRAGMA user_version')->fetchColumn() < 2) {
+    db_to_v2($pdo);
+  }
   return $pdo;
+}
+
+/* Ab Version 2: Prüfsumme des Geräteschlüssels und ob der Durchgang mit Passwort angelegt wurde (gilt für alle älteren) */
+function db_to_v2(PDO $pdo)
+{
+  $pdo->exec('BEGIN IMMEDIATE');
+  try {
+    $have = array_column($pdo->query('PRAGMA table_info(tests)')->fetchAll(), 'name');
+    if (!in_array('key_hash', $have, true)) {
+      $pdo->exec("ALTER TABLE tests ADD COLUMN key_hash TEXT NOT NULL DEFAULT ''");
+    }
+    if (!in_array('pw', $have, true)) {
+      $pdo->exec('ALTER TABLE tests ADD COLUMN pw INTEGER NOT NULL DEFAULT 1');
+    }
+    $pdo->exec('PRAGMA user_version = 2');
+    $pdo->exec('COMMIT');
+  } catch (Throwable $e) {
+    $pdo->exec('ROLLBACK');
+    throw $e;
+  }
 }
 
 function one($sql, array $args)
@@ -176,11 +204,11 @@ function run($sql, array $args)
   return $st->rowCount();
 }
 
-function db_too_big()
+function db_too_big($limit = MAX_DB_BYTES)
 {
   $dir = data_dir()[0];
   $file = $dir . DIRECTORY_SEPARATOR . 'grammarbeit.sqlite';
-  return $dir !== '' && is_file($file) && filesize($file) > MAX_DB_BYTES;
+  return $dir !== '' && is_file($file) && filesize($file) > $limit;
 }
 
 /* Löscht Durchgänge samt Antworten KEEP_DAYS Tage nach dem Anlegen (die Sammlung bleibt – sie enthält keine Daten von Lernenden) – höchstens einmal pro Stunde geprüft.
@@ -218,7 +246,7 @@ function tidy()
   }
 }
 
-/* ---------- Anmeldung der Lehrkraft ---------- */
+/* ---------- Zugang der Lehrkraft: Passwort oder Schlüssel des Geräts ---------- */
 
 function pw_file()
 {
@@ -257,13 +285,53 @@ function new_session()
   return $token;
 }
 
-function need_teacher(array $d)
+/* Ist das Gerät mit Passwort angemeldet? Wer das Tool nutzt, bleibt es: Die Frist verlängert sich dabei von selbst. */
+function is_teacher(array $d)
 {
   $t = field($d, 'token');
-  $s = is_string($t) && $t !== '' ? one('SELECT until FROM sessions WHERE h = ?', [hash('sha256', $t)]) : false;
+  if (!is_string($t) || $t === '') {
+    return false;
+  }
+  $h = hash('sha256', $t);
+  $s = one('SELECT until FROM sessions WHERE h = ?', [$h]);
   if (!$s || (int) $s['until'] < time()) {
+    return false;
+  }
+  if ((int) $s['until'] < time() + (SESSION_DAYS - 7) * 86400) {
+    run('UPDATE sessions SET until = ? WHERE h = ?', [time() + SESSION_DAYS * 86400, $h]);
+  }
+  return true;
+}
+
+function need_teacher(array $d)
+{
+  if (!is_teacher($d)) {
     fail('Bitte neu anmelden.');
   }
+}
+
+function clean_key($k)
+{
+  return is_string($k) && preg_match('/^[A-Za-z0-9]{20,64}$/', $k) ? $k : '';
+}
+
+function key_ok(array $test, $key)
+{
+  $key = clean_key($key);
+  return $key !== '' && $test['key_hash'] !== '' && hash_equals($test['key_hash'], hash('sha256', $key));
+}
+
+/* Durchgang für die Lehrkraft: mit dem Schlüssel des Geräts oder, wenn mit Passwort angelegt, mit Anmeldung */
+function my_test(array $d)
+{
+  $test = test_by_id(field($d, 'testId'));
+  if (!key_ok($test, field($d, 'key'))) {
+    if ((int) $test['pw'] !== 1) {
+      fail('Dieser Durchgang lässt sich nur auf dem Gerät öffnen, auf dem er angelegt wurde.');
+    }
+    need_teacher($d);
+  }
+  return $test;
 }
 
 function ip_key()
@@ -574,7 +642,7 @@ function action_save(array $d)
   out(array_merge(['ok' => true, 'final' => true, 'late' => (bool) $late], state_of($test, row_of($test['id'], $sub))));
 }
 
-/* ---------- Aktionen der Lehrkraft (alle mit need_teacher) ---------- */
+/* ---------- Aktionen der Lehrkraft: Sammlung mit need_teacher, Durchgänge mit my_test ---------- */
 
 function action_sammlung()
 {
@@ -611,30 +679,65 @@ function action_sammlung_get(array $d)
   out(['ok' => true, 'id' => $r['id'], 'quelle' => json_decode($r['quelle_json'])]);
 }
 
-function action_tests()
+/* Durchgänge dieses Geräts ('mine': Liste aus id und key), mit Anmeldung dazu die der anderen angemeldeten Geräte.
+   Meldet sich ein Gerät an, kommen seine bisherigen Durchgänge zu den gemeinsamen dazu. */
+function action_tests(array $d)
 {
-  $st = db()->query('SELECT t.id, t.code, t.status, t.title, t.opts_json, t.minutes, t.created_at, (SELECT COUNT(*) FROM rows r WHERE r.test_id = t.id) AS n FROM tests t ORDER BY t.created_at DESC, t.rowid DESC');
+  $teacher = is_teacher($d);
+  $mine = field($d, 'mine');
+  if (!$teacher && !is_array($mine)) {
+    fail('Bitte neu anmelden.');
+  }
+  $own = [];
+  foreach (array_slice(is_array($mine) ? array_values($mine) : [], 0, 300) as $m) {
+    $t = one('SELECT id, key_hash, pw FROM tests WHERE id = ?', [clean_id(field($m, 'id'))]);
+    if ($t && key_ok($t, field($m, 'key'))) {
+      $own[$t['id']] = true;
+      if ($teacher && (int) $t['pw'] !== 1) {
+        run('UPDATE tests SET pw = 1 WHERE id = ?', [$t['id']]);
+      }
+    }
+  }
+  $st = db()->query('SELECT t.id, t.code, t.status, t.title, t.opts_json, t.minutes, t.created_at, t.pw, (SELECT COUNT(*) FROM rows r WHERE r.test_id = t.id) AS n FROM tests t ORDER BY t.created_at DESC, t.rowid DESC');
   $list = [];
   foreach ($st->fetchAll() as $r) {
-    $list[] = ['id' => $r['id'], 'code' => $r['code'], 'status' => $r['status'], 'title' => $r['title'], 'opts' => json_decode($r['opts_json']), 'minutes' => (int) $r['minutes'], 'createdAt' => (int) $r['created_at'], 'n' => (int) $r['n']];
+    if (!isset($own[$r['id']]) && !($teacher && (int) $r['pw'] === 1)) {
+      continue;
+    }
+    $list[] = ['id' => $r['id'], 'code' => $r['code'], 'status' => $r['status'], 'title' => $r['title'], 'opts' => json_decode($r['opts_json']), 'minutes' => (int) $r['minutes'], 'createdAt' => (int) $r['created_at'], 'n' => (int) $r['n'], 'pw' => (int) $r['pw'] === 1];
   }
-  out(['ok' => true, 'list' => $list, 'keepDays' => KEEP_DAYS]);
+  out(['ok' => true, 'list' => $list, 'keepDays' => KEEP_DAYS, 'teacher' => $teacher]);
 }
 
 function action_store(array $d)
 {
+  $teacher = is_teacher($d);
+  $key = clean_key(field($d, 'key'));
+  if (!$teacher && $key === '') {
+    fail('Bitte neu anmelden.');
+  }
   $id = clean_id(field($d, 'id'));
   $arbeit = clean_json(field($d, 'arbeit'), MAX_ARBEIT_JSON);
   $o = field($d, 'opts');
   if ($id === '' || $arbeit === null || !is_array($o)) {
     fail('Die Arbeit ist unvollständig oder zu groß.');
   }
-  $exists = one('SELECT code FROM tests WHERE id = ?', [$id]);
+  $exists = one('SELECT * FROM tests WHERE id = ?', [$id]);
   if ($exists) {
+    if (!key_ok($exists, $key) && !($teacher && (int) $exists['pw'] === 1)) {
+      fail('Das hat nicht geklappt. Bitte noch einmal versuchen.');
+    }
     out(['ok' => true, 'code' => $exists['code']]);
   }
-  if (db_too_big()) {
+  // Ohne Passwort ist bei der Hälfte Schluss: So bleibt für die Sammlung immer Platz.
+  if (db_too_big($teacher ? MAX_DB_BYTES : (int) (MAX_DB_BYTES / 2))) {
     fail('Der Speicher ist voll. Bitte alte Durchgänge löschen.');
+  }
+  if (!$teacher) {
+    $n = one('SELECT COUNT(*) AS n FROM tests WHERE pw = 0 AND created_at > ?', [time() - 3600]);
+    if ((int) $n['n'] >= MAX_TESTS_PER_HOUR) {
+      fail('Gerade wurden sehr viele Durchgänge angelegt. Bitte später noch einmal versuchen oder mit Passwort anmelden.');
+    }
   }
   $title = txt(field($d, 'title'), 80);
   $opts = jenc([
@@ -647,8 +750,8 @@ function action_store(array $d)
     if (one('SELECT 1 AS x FROM tests WHERE code = ?', [$code])) {
       continue;
     }
-    run('INSERT INTO tests (id, code, status, title, opts_json, arbeit_json, minutes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-      [$id, $code, 'waiting', $title !== '' ? $title : 'Grammarbeit', $opts, $arbeit, max(0, min(240, (int) field($d, 'minutes'))), time()]);
+    run('INSERT INTO tests (id, code, status, title, opts_json, arbeit_json, minutes, created_at, key_hash, pw) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [$id, $code, 'waiting', $title !== '' ? $title : 'Grammarbeit', $opts, $arbeit, max(0, min(240, (int) field($d, 'minutes'))), time(), $key !== '' ? hash('sha256', $key) : '', $teacher ? 1 : 0]);
     out(['ok' => true, 'code' => $code]);
   }
   fail('Es wurde kein freier Code gefunden. Bitte erneut versuchen.');
@@ -656,7 +759,7 @@ function action_store(array $d)
 
 function action_results(array $d)
 {
-  $test = test_by_id(field($d, 'testId'));
+  $test = my_test($d);
   $st = db()->prepare('SELECT * FROM rows WHERE test_id = ? ORDER BY joined_at, rowid');
   $st->execute([$test['id']]);
   $list = [];
@@ -679,7 +782,7 @@ function action_results(array $d)
 
 function action_start(array $d)
 {
-  $test = test_by_id(field($d, 'testId'));
+  $test = my_test($d);
   run("UPDATE tests SET status = 'open', opened_at = ? WHERE id = ? AND status = 'waiting'", [time(), $test['id']]);
   out(array_merge(['ok' => true], state_of(test_by_id($test['id']))));
 }
@@ -706,7 +809,7 @@ function release_auto(array $test, array $modes)
 
 function action_extend(array $d)
 {
-  $test = test_by_id(field($d, 'testId'));
+  $test = my_test($d);
   $sec = minutes_in($d) * 60;
   if ($test['status'] !== 'open' || deadline_of($test) === null) {
     fail('Verlängern geht nur, solange die Arbeit mit Zeitlimit läuft.');
@@ -730,7 +833,7 @@ function action_extend(array $d)
 
 function action_close(array $d)
 {
-  $test = test_by_id(field($d, 'testId'));
+  $test = my_test($d);
   if (empty($d['open'])) {
     run("UPDATE tests SET status = 'closed', closed_at = ? WHERE id = ? AND status != 'closed'", [time(), $test['id']]);
     out(array_merge(['ok' => true], state_of(test_by_id($test['id']))));
@@ -749,7 +852,7 @@ function action_close(array $d)
 
 function action_row(array $d)
 {
-  $test = test_by_id(field($d, 'testId'));
+  $test = my_test($d);
   $sub = clean_sub(field($d, 'subId'));
   $mine = row_of($test['id'], $sub);
   if (!$mine) {
@@ -789,7 +892,7 @@ function action_row(array $d)
 /* Antwortdatei eines iPads, das nicht senden konnte */
 function action_import(array $d)
 {
-  $test = test_by_id(field($d, 'testId'));
+  $test = my_test($d);
   $sub = clean_sub(field($d, 'subId'));
   $kennung = clean_kennung(field($d, 'kennung'));
   $answers = field($d, 'answers');
@@ -811,7 +914,7 @@ function action_import(array $d)
 
 function action_delete(array $d)
 {
-  $test = test_by_id(field($d, 'testId'));
+  $test = my_test($d);
   $pdo = db();
   $pdo->beginTransaction();
   run('DELETE FROM rows WHERE test_id = ?', [$test['id']]);
@@ -857,6 +960,16 @@ try {
     case 'setpw': action_setpw($d);
     case 'login': action_login($d);
     case 'chpw': action_chpw($d);
+    // Durchgänge: Den Zugang prüft jede Aktion selbst (my_test)
+    case 'tests': action_tests($d);
+    case 'store': action_store($d);
+    case 'results': action_results($d);
+    case 'start': action_start($d);
+    case 'extend': action_extend($d);
+    case 'close': action_close($d);
+    case 'row': action_row($d);
+    case 'import': action_import($d);
+    case 'delete': action_delete($d);
   }
   need_teacher($d);
   switch ($action) {
@@ -870,15 +983,6 @@ try {
     case 'sammlung_delete':
       run('DELETE FROM sammlung WHERE id = ?', [clean_id(field($d, 'id'))]);
       out(['ok' => true]);
-    case 'tests': action_tests();
-    case 'store': action_store($d);
-    case 'results': action_results($d);
-    case 'start': action_start($d);
-    case 'extend': action_extend($d);
-    case 'close': action_close($d);
-    case 'row': action_row($d);
-    case 'import': action_import($d);
-    case 'delete': action_delete($d);
   }
   fail('Unbekannte Aktion.');
 } catch (Throwable $e) {
