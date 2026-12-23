@@ -47,5 +47,7 @@ Passwort vergessen? Auf dem Server im Ordner `grammarbeit-daten` die Datei `pass
 ## Amtliche Grundlage
 
 - **Kernlehrpläne NRW**, Gymnasium Sek I (2019): Deutsch S. 38 und 40, Englisch S. 41–42, Französisch S. 46–47. Zu jedem Schwerpunkt zeigt das Tool die passende Stelle im Wortlaut.
-- **Beispiel-Lehrpläne** der QUA-LiS NRW (2020): Dauer der Arbeiten, schriftliche Übungen.
+- **Beispiel-Lehrpläne** der QUA-LiS NRW (2020): Dauer der Arbeiten, schriftliche Übungen, in Englisch auch Aufbau, Themen und Schwerpunkte je Klasse.
+- **Empfehlungen der Fachaufsicht NRW** zur Leistungsbewertung in den modernen Fremdsprachen (2020): Bewertung von Inhalt und Sprache.
+- **Aufbau der Englischarbeiten:** ausgewertet an 13 Jahrgangsstufentests des ISB Bayern (Klasse 6, 7 und 10, 2017 bis 2026). Übernommen sind Reihenfolge, Aufgabenformate, geprüfte Regeln und typische Fehler, keine Texte oder Aufgaben.
 - **Vergleichsaufgaben:** VERA-8 (IQB) und Jahrgangsstufentests (ISB Bayern). Das Tool verlinkt sie nur. Fremde Texte und Aufgaben gehören nicht in dieses Repo.
