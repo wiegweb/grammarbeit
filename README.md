@@ -16,8 +16,8 @@ Grammatikarbeiten mit iPad-Teil und Heft-Teil. Den iPad-Teil korrigiert das Tool
 
 | Form | Fach | Wie oft |
 | --- | --- | --- |
-| Text überarbeiten (Typ 5) | Deutsch | in der Regel eine Klassenarbeit je Schuljahr |
-| Sachtext erschließen (Typ 4b) | Deutsch | in der Regel eine Klassenarbeit je Schuljahr |
+| Text überarbeiten (Typ 5) | Deutsch | in der Regel höchstens eine Klassenarbeit je Schuljahr |
+| Sachtext erschließen (Typ 4b) | Deutsch | in der Regel höchstens eine Klassenarbeit je Schuljahr |
 | Klassenarbeit mit Schreibteil | Englisch, Französisch | mehrmals im Schuljahr |
 | Schriftliche Übung, höchstens 20 Minuten | alle | öfter, zählt zu den sonstigen Leistungen |
 | Probearbeit | alle | beliebig, Lösungen erscheinen nach der Abgabe |

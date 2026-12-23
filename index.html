@@ -806,7 +806,7 @@ function infoVorgabenHtml(fach) {
   var link = '<h4>Woran sich Prompt und Didaktik-Check orientieren</h4><p>Am Kernlehrplan, an den Vergleichsarbeiten VERA-8 (IQB) und an den Jahrgangsstufentests für bayerische Gymnasien (ISB). In Schritt 1 findest du zu deinem Schwerpunkt passende Aufgaben zum Vergleichen.</p>' +
     '<p class="small muted" style="margin-top:16px">Quellen: <a href="' + esc(q.u) + '" target="_blank" rel="noopener">' + esc(q.t) + '</a>, <a href="' + esc(b.u) + '" target="_blank" rel="noopener">' + esc(b.t) + '</a>. Fachkonferenzen können weitere Vorgaben beschließen. Die Seite ersetzt keine Rechtsauskunft.</p>';
   if (fach === 'Deutsch') return '<p><b>Reine Grammatikarbeiten sind als Klassenarbeit nicht vorgesehen.</b> Zugelassen sind nur die sechs Aufgabentypen des Kernlehrplans. Für Grammatik passt Typ 5: einen Text überarbeiten und die Änderungen ggf. begründen.</p>' +
-    '<h4>Wie oft im Schuljahr?</h4><ul class="lst"><li><b>Typ 5, Überarbeiten:</b> in der Regel eine Klassenarbeit je Schuljahr.</li><li><b>Typ 4b, Sachtext erschließen:</b> ebenfalls eine. Hier geht es um den Inhalt des Textes, nicht um Grammatik.</li><li><b>Schriftliche Übung:</b> öfter, höchstens 20 Minuten. Sie zählt zu den sonstigen Leistungen, Grammatik darf im Mittelpunkt stehen.</li><li><b>Probearbeit:</b> vor jeder Arbeit, ohne Note.</li><li><b>Variante aus der Sammlung:</b> für Parallelklassen und Nachschreibtermine.</li></ul>' +
+    '<h4>Wie oft im Schuljahr?</h4><ul class="lst"><li><b>Typ 5, Überarbeiten:</b> in der Regel höchstens eine Klassenarbeit je Schuljahr. Der Beispiel-Lehrplan sieht ihn in Klasse 5, 6, 7 und 9 vor.</li><li><b>Typ 4b, Sachtext erschließen:</b> ebenso, im Beispiel-Lehrplan in Klasse 6 und 8. Hier geht es um den Inhalt des Textes, nicht um Grammatik.</li><li><b>Pflicht:</b> Beide Typen müssen in Klasse 5/6, 7/8 und 9/10 jeweils vorkommen.</li><li><b>Schriftliche Übung:</b> öfter, höchstens 20 Minuten. Sie zählt zu den sonstigen Leistungen, Grammatik darf im Mittelpunkt stehen.</li><li><b>Probearbeit:</b> vor jeder Arbeit, ohne Note.</li><li><b>Variante aus der Sammlung:</b> für Parallelklassen und Nachschreibtermine.</li></ul>' +
     '<p class="hint">Erzählen, Berichten, Erörtern und die freie Analyse (Typ 1 bis 4a und 6) sind reine Schreibaufgaben. Dafür bringt das Tool wenig.</p>' +
     '<h4>Typ 5: Grammatik mit Zweck</h4><p>Im Mittelpunkt steht die <b>funktionale Überarbeitung</b>: Die grammatische Veränderung dient einem sprachlichen Zweck.</p>' +
     '<div class="bsp nein"><b>Rein grammatisch</b><p>Überarbeite den Text, indem du die Aktivformulierungen ins Passiv setzt.</p></div>' +
@@ -855,7 +855,7 @@ function formatFuer(typen, fach, lesen) {
     ? 'markieren – kurze Textstellen als Beleg finden:\n{"nr":"1","typ":"markieren","bereich":"lesen","afb":1,"auftrag":"Markiere in Abschnitt 2 die beiden Gründe, die gegen … sprechen.","abschnitt":2,"einheit":"Grund","einheitMehrzahl":"Gründe","punkte":2,"loesungen":[{"name":"Grund 1","woerter":"zu hohen Kosten","pflicht":["Kosten"]},{"name":"Grund 2","woerter":"langer Transport","pflicht":["Transport"]}]}\n- Die Lernenden tippen jedes Wort einzeln an. Gesucht sind deshalb kurze Textstellen, nie ganze Sätze. Sag im Auftrag, dass die wichtigsten Wörter genügen.\n- „woerter“: alles, was mitmarkiert werden darf, genau wie im Text und höchstens der ganze Satz. „pflicht“: die 1 bis 3 entscheidenden Wörter, ohne die die Lösung nicht gilt.'
     : 'markieren – Formen im Text finden:\n{"nr":"1","typ":"markieren","bereich":"grammatik","afb":1,"auftrag":"Markiere in Abschnitt 1 alle Passivformen.","abschnitt":1,"einheit":"Passivform","einheitMehrzahl":"Passivformen","punkte":2,"loesungen":[{"name":"Präteritum Passiv","woerter":"wurde … entwickelt","pflicht":["wurde","entwickelt"]}],"grenzfaelle":[{"woerter":"war … bekannt","hinweis":"kein Passiv, aber leicht zu verwechseln"}],"keineLoesung":[{"woerter":"ließ sich … anfangen","hinweis":"Ersatzform, kein Passiv"}]}\n- „woerter“: genau wie im Text, Auslassung mit … . „pflicht“: die Wörter, ohne die die Lösung nicht gilt.\n- Die Lernenden tippen jedes Wort einzeln an. Bei Nebensätzen und langen Satzgliedern lässt du deshalb nur Anfang und Ende markieren, z. B. Konjunktion und gebeugte Verbform („weil … verlieren“), und sagst das im Auftrag.\n- „grenzfaelle“ und „keineLoesung“ nur, wenn es solche Stellen gibt.');
   var al = typen.ankreuzen === 'lesen';
-  if (typen.ankreuzen) f.push('ankreuzen – mehrere Antworten:\n{"nr":"2","typ":"ankreuzen","bereich":"' + (al ? 'lesen' : 'grammatik') + '","afb":' + (al ? 1 : 2) + ',"auftrag":"' + (!al ? 'Welche Aussagen über … treffen zu?' : de ? 'Welche Aussagen treffen laut Text zu?' : fach === 'Englisch' ? 'Which statements are true according to the text?' : 'Quelles phrases sont vraies d’après le texte ?') + '","punkte":3,"optionen":[{"text":"…","richtig":false},{"text":"…","richtig":true}]}\n- 5 bis 7 Antworten, davon 2 bis 4 richtig. Eine falsche Antwort kostet Punkte. Deshalb müssen falsche Antworten eindeutig falsch sein.');
+  if (typen.ankreuzen) f.push('ankreuzen – mehrere Antworten:\n{"nr":"2","typ":"ankreuzen","bereich":"' + (al ? 'lesen' : 'grammatik') + '","afb":' + (al ? 1 : 2) + ',"auftrag":"' + (!al ? 'Welche Aussagen über … treffen zu?' : de ? 'Welche Aussagen treffen laut Text zu?' : fach === 'Englisch' ? 'Which statements are true according to the text?' : 'Quelles phrases sont vraies d’après le texte ?') + '","punkte":3,"optionen":[{"text":"…","richtig":false},{"text":"…","richtig":true},{"text":"…","richtig":true},{"text":"…","richtig":false},{"text":"…","richtig":true},{"text":"…","richtig":false}]}\n- 5 bis 7 Antworten, davon 2 bis 4 richtig. Eine falsche Antwort kostet Punkte. Deshalb müssen falsche Antworten eindeutig falsch sein.');
   if (typen.anzahl) f.push('anzahl – Formen in einem Abschnitt zählen:\n{"nr":"3","typ":"anzahl","bereich":"grammatik","afb":1,"auftrag":"Wie viele Passivformen stehen in Abschnitt 2?","abschnitt":2,"einheit":"Passivform","einheitMehrzahl":"Passivformen","punkte":4,"anzahl":2,"formen":["wurde … gefunden","werden … geklebt"]}\n- „formen“: jede Form einzeln, genau wie im Text. „anzahl“ muss dazu passen.');
   if (typen.zuordnen) f.push(lesen
     ? 'zuordnen – Textstellen einer Überschrift, Funktion oder Person zuordnen:\n{"nr":"4","typ":"zuordnen","bereich":"lesen","afb":2,"auftrag":"Welche Überschrift passt zu welchem Abschnitt? Eine Überschrift bleibt übrig.","kategorieName":"Überschrift","kategorien":["Aus Alt wird Neu","Ein teurer Weg","Was die Käufer sagen"],"punkte":2,"stellen":[{"abschnitt":1,"text":"erster Satz des Abschnitts, genau wie im Text","form":"Abschnitt 1","loesung":"Aus Alt wird Neu"}]}\n- „text“: zusammenhängende Wörter genau wie im Text, ohne Auslassung. Bei Überschriften nimmst du den ersten Satz des Abschnitts. Kategorien haben höchstens 5 Wörter.'
@@ -903,7 +903,7 @@ function massstab(v, typen) {
   r.push('Jede Aufgabe ist auch dann lösbar, wenn eine frühere falsch ist.');
   r.push('Jeder Auftrag sagt eindeutig, was zu tun ist (z. B. markiere, bestimme, erkläre, begründe), und nennt Abschnitt, Anzahl oder Umfang. Keine Ja/Nein-Fragen ohne Begründung.');
   if (les || (!de && typen.lesen)) r.push('Fragen und Antworten zum Text sind anders formuliert als der Text. Abschreiben oder Allgemeinwissen allein reicht nicht.');
-  if (typen.ankreuzen) r.push('ankreuzen: Falsche Antworten greifen typische Fehler auf und klingen plausibel. Alle Antworten sind etwa gleich lang. Die richtigen stehen verteilt, nicht alle oben.');
+  if (typen.ankreuzen) r.push('ankreuzen: Falsche Antworten greifen typische Fehler auf und klingen plausibel. Alle Antworten sind etwa gleich lang. Die richtigen stehen unregelmäßig verteilt: nicht alle oben und nicht abwechselnd richtig, falsch, richtig, falsch.');
   if (typen.zuordnen) r.push('zuordnen: Mindestens eine Kategorie bleibt übrig oder kommt mehrfach vor, sonst ergibt sich die letzte Lösung von selbst. Das steht auch im Auftrag.');
   if (typen.einsetzen) r.push('einsetzen: Die Sätze ergeben nacheinander einen zusammenhängenden Text. Jede Lücke prüft genau eine Regel, und nur eine Form passt.');
   if (typen.heft) r.push('heft: 2 bis 5 Kriterien je Aufgabe. Jedes beschreibt etwas, das man im Text der Lernenden sehen kann, und lässt andere richtige Lösungen zu. Die Musterlösung hält den verlangten Umfang selbst ein.' + (les ? ' Deutungen zählen, wenn sie mit Textstellen belegt sind.' : ''));
@@ -1282,6 +1282,13 @@ function zitateMitStelle(A, s) {
   return r;
 }
 
+/* Lässt sich die Lösung an der Anordnung erraten? m: 'r' = richtig, 'f' = falsch → Hinweis oder '' */
+function musterText(m) {
+  if (/^r{2,}f+$/.test(m)) return 'Die richtigen Antworten stehen alle oben.';
+  if (/^f+r{2,}$/.test(m)) return 'Die richtigen Antworten stehen alle unten.';
+  return m.length > 4 && /^((rf)+r?|(fr)+f?)$/.test(m) ? 'Richtige und falsche Antworten wechseln sich streng ab. Das lässt sich erraten.' : '';
+}
+
 /* → { hinweise: [{nr, text, misch}], ok: [Text], afb: {1: Punkte, 2: …, 3: …}, ohne: [Nummern ohne AFB], zeit: [von, bis] } */
 function pruefeDidaktik(q, A, art) {
   var T = A.aufgaben, h = [], ok = [], n = { 1: 0, 2: 0, 3: 0 }, ohne = [], zeit = schaetzeZeit(A), dauer = FAECHER[A.fach].dauer[A.klasse] || [1, 2];
@@ -1304,7 +1311,7 @@ function pruefeDidaktik(q, A, art) {
     var r = [], f = [], muster = ''; t.optionen.forEach(function (o) { var x = has(t.loesung.richtig, o.id); (x ? r : f).push(o.text.length); muster += x ? 'r' : 'f'; });
     if (!r.length || !f.length) return '';
     function mittel(l) { return l.reduce(function (s, x) { return s + x; }, 0) / l.length; }
-    if (r.length > 1 && /^(r+f+|f+r+)$/.test(muster)) return { nr: t.nr, text: 'Die richtigen Antworten stehen alle ' + (muster[0] === 'r' ? 'oben' : 'unten') + '.', misch: true };
+    if (musterText(muster)) return { nr: t.nr, text: musterText(muster), misch: true };
     return Math.min.apply(null, r) > Math.max.apply(null, f) && mittel(r) > 1.3 * mittel(f) ? 'Die richtigen Antworten sind alle länger als die falschen. Das verrät die Lösung.' : '';
   });
   je(von('zuordnen'), 'Zuordnen lässt sich nicht durch Ausschließen lösen', function (t) {
@@ -2094,7 +2101,7 @@ function drawS1() {
     (vor ? '<label class="f">Was liegt vor?</label>' + segHtml('v-eh', [['1', 'mit Erwartungshorizont'], ['0', 'ohne Erwartungshorizont']], v.eh ? '1' : '0') +
       '<p class="hint">Lade Fotos oder PDF zusammen mit dem Prompt in deine KI hoch. Nur leere Vorlagen, keine Schülerarbeiten und keine Namen. Bei Verlagsmaterial die Nutzungsrechte beachten.</p>' +
       '<p class="hint">Auch amtliche Aufgaben gehen als Vorlage, z. B. aus den Vergleichsarbeiten <a href="' + IQBS + (v.fach === 'Deutsch' ? 'vera-8-deutsch/' : v.fach === 'Englisch' ? 'vera-8-englisch/' : 'vera-8-franzoesisch/') + '" target="_blank" rel="noopener">VERA-8 ' + esc(v.fach) + '</a>. Die Quelle bitte angeben.</p>'
-      : (v.fach === 'Deutsch' && v.art !== 'kurz' && !va ? '<label class="f">Aufgabentyp</label>' + segHtml('v-at', [['5', 'Text überarbeiten (Typ 5)'], ['4b', 'Sachtext erschließen (Typ 4b)']], les ? '4b' : '5') + '<p class="hint">' + (les ? 'Fragen zu Inhalt und Aussage des Textes, keine Grammatik.' : 'Grammatik mit Zweck: erkennen, erklären, einen Text überarbeiten.') + (v.art === 'ka' ? ' In der Regel eine Klassenarbeit je Schuljahr. <button type="button" class="lnk" data-info="vorgaben">Mehr dazu</button>' : '') + '</p>' : '') +
+      : (v.fach === 'Deutsch' && v.art !== 'kurz' && !va ? '<label class="f">Aufgabentyp</label>' + segHtml('v-at', [['5', 'Text überarbeiten (Typ 5)'], ['4b', 'Sachtext erschließen (Typ 4b)']], les ? '4b' : '5') + '<p class="hint">' + (les ? 'Fragen zu Inhalt und Aussage des Textes, keine Grammatik.' : 'Grammatik mit Zweck: erkennen, erklären, einen Text überarbeiten.') + (v.art === 'ka' ? ' In der Regel höchstens eine Klassenarbeit je Schuljahr. <button type="button" class="lnk" data-info="vorgaben">Mehr dazu</button>' : '') + '</p>' : '') +
       (les ? '' : '<label class="f" for="v-sp">Schwerpunkt</label><select id="v-sp">' + (va ? '<option value="="' + (wie ? ' selected' : '') + '>wie im Original</option>' : '') + F.schwerpunkte.map(function (x) { return '<option' + (!wie && x === v.schwerpunkt ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '<option value="_"' + (eigen ? ' selected' : '') + '>anderer Schwerpunkt …</option></select>' +
       (eigen ? '<input type="text" id="v-sp2" style="margin-top:8px" maxlength="80" placeholder="z. B. Nominalisierungen" value="' + esc(v.schwerpunkt) + '" aria-label="Eigener Schwerpunkt">' : '') + '<p class="hint s-am" id="v-frueh"></p>') +
       '<label class="f" for="v-text">Text oder Thema</label><textarea id="v-text" style="min-height:130px" placeholder="Eigenen Text einfügen (Absätze durch eine Leerzeile trennen) oder nur ein Thema nennen, z. B. Papierherstellung">' + esc(v.text) + '</textarea><p class="hint" id="v-tv"></p>' +
@@ -2332,11 +2339,11 @@ function bindS3() {
   var da = $('[data-dar]', box); if (da) da.onchange = function () { var k = kritZeilen(da.value); q.darstellung = k.length ? { punkte: k.reduce(function (s, x) { return s + x.punkte; }, 0), kriterien: k } : null; merke(); drawS34(); };
   $$('[data-np]', box).forEach(function (f) { f.onchange = function () { var pz = (arr(q.notenProzent).length === 5 ? q.notenProzent : NOTEN_PROZENT).slice(); pz[+f.getAttribute('data-np')] = ganz(f.value) || 0; q.notenProzent = pz; merke(); drawS34(); }; });
 }
-/* Antworten neu anordnen, bis die richtigen nicht mehr alle oben oder unten stehen */
+/* Antworten neu anordnen, bis die Reihenfolge die Lösung nicht mehr verrät */
 function mische(q, nr) {
   var t = q.aufgaben.filter(function (x, i) { return (str(x && x.nr) || String(i + 1)).slice(0, 4) === nr; })[0], o = t.optionen, n = 0;
   do { for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = o[i]; o[i] = o[j]; o[j] = x; } }
-  while (++n < 60 && /^(r+f+|f+r+)$/.test(o.map(function (x) { return x && (x.richtig === true || x.richtig === 'true') ? 'r' : 'f'; }).join('')));
+  while (++n < 60 && musterText(o.map(function (x) { return x && (x.richtig === true || x.richtig === 'true') ? 'r' : 'f'; }).join('')));
 }
 function offen() { var A = K.arbeit, o = []; if (!E.textOk) o.push('Text'); A.aufgaben.forEach(function (t) { if (!E.ok[t.nr]) o.push(t.nr); }); return o; }
 function drawS4() {
