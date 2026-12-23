@@ -6,11 +6,23 @@ Grammatikarbeiten mit iPad-Teil und Heft-Teil. Den iPad-Teil korrigiert das Tool
 
 ## So geht es
 
-1. **Vorgaben wählen** und den Prompt kopieren. Er passt sich an Fach, Klasse, Schwerpunkt und Punkte an.
+1. **Vorgaben wählen** und den Prompt kopieren. Er passt sich an Fach, Klasse, Art der Arbeit, Schwerpunkt und Punkte an und nennt amtliche Vergleichsaufgaben.
 2. **Antwort der KI einfügen.** Alternativ „Aus Vorlage“ für eine vorhandene Klassenarbeit, mit oder ohne Erwartungshorizont.
-3. **Lösungen prüfen.** Das Tool prüft die Form, die Lehrkraft den Inhalt.
+3. **Lösungen prüfen.** Das Tool prüft Form und Aufbau (Didaktik-Check), die Lehrkraft den Inhalt. Auf Wunsch prüft eine andere KI die ganze Arbeit („Zweite Meinung“).
 4. **Code erzeugen**, am Beamer zeigen, für alle gleichzeitig starten.
 5. **Zweifelsfälle entscheiden** und das PDF mit Erwartungshorizont je Person erstellen.
+
+## Öfter nutzen
+
+| Form | Fach | Wie oft |
+| --- | --- | --- |
+| Text überarbeiten (Typ 5) | Deutsch | in der Regel eine Klassenarbeit je Schuljahr |
+| Sachtext erschließen (Typ 4b) | Deutsch | in der Regel eine Klassenarbeit je Schuljahr |
+| Klassenarbeit mit Schreibteil | Englisch, Französisch | mehrmals im Schuljahr |
+| Schriftliche Übung, höchstens 20 Minuten | alle | öfter, zählt zu den sonstigen Leistungen |
+| Probearbeit | alle | beliebig, Lösungen erscheinen nach der Abgabe |
+
+**Variante:** Aus jeder Arbeit in der Sammlung entsteht eine neue mit gleichem Aufbau und anderem Thema, z. B. für Parallelklassen und Nachschreibtermine.
 
 ## Dateien
 
@@ -33,6 +45,8 @@ Passwort vergessen? Auf dem Server im Ordner `grammarbeit-daten` die Datei `pass
 - Durchgänge und Antworten werden nach 90 Tagen gelöscht.
 - Texte, Aufgaben und Lösungen liegen nur auf dem Server hinter dem Passwort. In dieses Repo gehören sie nicht.
 
-## Rechtliche Hinweise im Tool
+## Amtliche Grundlage
 
-Grundlage sind die Kernlehrpläne NRW, Gymnasium Sek I (2019): Deutsch S. 38 und 40, Englisch S. 41–42, Französisch S. 46–47.
+- **Kernlehrpläne NRW**, Gymnasium Sek I (2019): Deutsch S. 38 und 40, Englisch S. 41–42, Französisch S. 46–47. Zu jedem Schwerpunkt zeigt das Tool die passende Stelle im Wortlaut.
+- **Beispiel-Lehrpläne** der QUA-LiS NRW (2020): Dauer der Arbeiten, schriftliche Übungen.
+- **Vergleichsaufgaben:** VERA-8 (IQB) und Jahrgangsstufentests (ISB Bayern). Das Tool verlinkt sie nur. Fremde Texte und Aufgaben gehören nicht in dieses Repo.

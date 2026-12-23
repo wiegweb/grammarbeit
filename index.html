@@ -236,10 +236,10 @@ select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/s
   .task.zwei{display:grid;grid-template-columns:1.25fr 1fr;gap:0 34px}.task.zwei>.q,.task.zwei>.how{grid-column:1/-1}.task.zwei .ans{margin-top:20px}
   .task.zwei .ans .lbl{font-size:1.15rem;min-width:150px}.task.zwei .step .v{font-size:2.4rem;min-width:84px}.task.zwei .step button{font-size:1.9rem;min-width:62px;padding:6px 16px}
 }
-.ltext{margin-top:14px}.ltext>summary{border:1.5px solid var(--edge);border-radius:10px;padding:10px 14px;min-height:44px;color:var(--vio)}
+.ltext{margin-top:14px}.ltext[open]>summary span:first-child,.ltext:not([open])>summary span+span{display:none}.ltext>summary{border:1.5px solid var(--edge);border-radius:10px;padding:10px 14px;min-height:44px;color:var(--vio)}
 @media (orientation:landscape) and (min-width:960px){
   .work .wrap:has(.lese),.work:has(.lese) .top-in{max-width:1180px}
-  .task.lese{display:grid;grid-template-columns:1.2fr 1fr;gap:0 34px}.task.lese>.q,.task.lese>.how,.task.lese>.warnbox{grid-column:1/-1}.task.lese .sp-r{position:sticky;top:120px;align-self:start}
+  .task.lese{display:grid;grid-template-columns:1.2fr 1fr;gap:0 34px}.task.lese>.q,.task.lese>.how,.task.lese>.warnbox{grid-column:1/-1}.task.lese .sp-r{position:sticky;top:104px;align-self:start}.task.lese .opt{padding:9px 14px;margin-top:7px}
 }
 /* ===== Lehrkraft ===== */
 .wrap.breit{max-width:1080px}
@@ -283,7 +283,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .ziele{display:grid;gap:6px;margin-top:10px}.zl{display:grid;grid-template-columns:44px minmax(110px,190px) 1fr;gap:10px;align-items:center;font-size:.92rem;border-radius:10px}.zl.on{background:#f4f0ff}.zl input{padding:.4rem .6rem;font-size:.92rem}
 .zb{width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}.zb i{width:26px;height:26px;border-radius:8px;border:2px solid}.zl.on .zb i{outline:3px solid var(--focus);outline-offset:2px}
 .mini-text.ed span[data-n]{cursor:pointer}
-.ol{display:flex;gap:10px;align-items:center;margin-top:6px}.hkb{width:36px;height:36px;border-radius:10px;cursor:pointer}.hkb.on{background:var(--ok);border-color:var(--ok)}
+.ol{display:flex;gap:10px;align-items:center;margin-top:6px}.ol textarea{min-height:0;resize:none}.hkb{width:36px;height:36px;border-radius:10px;cursor:pointer}.hkb.on{background:var(--ok);border-color:var(--ok)}
 .zuo{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--rule);font-size:.95rem}.zuo>span{flex:1}.zuo select{width:auto;font-size:.92rem}.zuo mark,.so mark{background:#d9ccff;border-radius:5px;padding:1px 5px;color:var(--ink)}
 .ein{padding:8px 0;border-top:1px solid var(--rule)}.ein input{margin-top:6px}
 .nst{display:flex;gap:8px;flex-wrap:wrap}.nst label{display:grid;justify-items:center;gap:3px;font-weight:700}.nst input{width:62px;text-align:center;padding:.4rem}.nst small{color:var(--ink-2);font-weight:500;font-size:.78rem}
@@ -466,8 +466,8 @@ function wordsText(arbeit, ids) {
   var out = '', prev = null;
   list.forEach(function (x) {
     var t = toks(absText(arbeit, x.a))[x.i]; if (!t) return;
-    if (prev) out += (prev.a === x.a && prev.i + 1 === x.i) ? ' ' : ' … ';
-    out += t.w; prev = x;
+    if (prev) out += (prev.a === x.a && prev.i + 1 === x.i) ? (/[,;:]$/.exec(prev.post) || [''])[0] + ' ' : ' … ';
+    out += t.w; prev = x; prev.post = t.post;
   });
   return out;
 }
@@ -608,7 +608,7 @@ var FAECHER = {
   Deutsch: {
     darstellung: 'Darstellungsleistung',
     bereiche: { grammatik: 'Grammatik', ueberarbeiten: 'Funktionale Textüberarbeitung', begruenden: 'Begründen', schreiben: 'Eigene Textproduktion', lesen: 'Informationen ermitteln', deuten: 'Deuten und bewerten' },
-    schwerpunkte: ['Aktiv und Passiv', 'Zeitformen', 'Konjunktiv I und indirekte Rede', 'Konjunktiv II', 'Satzglieder', 'Kasus', 'Wortarten', 'Adverbialsätze', 'Relativsätze', 'Kommasetzung', 'das oder dass'],
+    schwerpunkte: ['Aktiv und Passiv', 'Zeitformen', 'Konjunktiv I und indirekte Rede', 'Konjunktiv II', 'Satzglieder', 'Kasus', 'Wortarten', 'Haupt- und Nebensätze', 'Adverbialsätze', 'Relativsätze', 'Kommasetzung', 'das oder dass'],
     dauer: { 5: [1, 1], 6: [1, 1], 7: [1, 2], 8: [1, 2], 9: [2, 3], 10: [2, 3] },
     quelle: { t: 'Kernlehrplan Deutsch, Gymnasium Sek I (2019), S. 38 und 40', u: NAVI + 'g9_d_klp_3409_2019_06_23.pdf#page=38' },
     beispiel: { t: 'Beispiel-Lehrplan Deutsch (QUA-LiS NRW 2020), S. 57 und 59', u: NAVI + 'g9_d_silp_2020_01_31.pdf#page=57' }
@@ -720,6 +720,8 @@ var AMTLICH = {
     q: [['IQB, VERA-8 2023, S. 66', V23 + 66, 'Kasus von Nomen in einem Sachtext bestimmen'], ['ISB Bayern, Klasse 8 (2026), S. 5', D826 + 5, 'Genus und Kasus bestimmen: typische Fehler']] },
   'Wortarten': { f: 'nach der Bedeutung statt nach Form und Stellung im Satz bestimmen; nominalisierte Verben und Adjektive nicht als Nomen erkennen',
     q: [['IQB, VERA-8 2023, S. 65', V23 + 65, 'Wortarten in einem Sachtext bestimmen'], ['IQB, VERA-8 2023, S. 81', V23 + 81, 'Wortarten im Satzzusammenhang bestimmen'], ['ISB Bayern, Klasse 6 (2018), S. 13', ISBD + '2018/auswertung_deutschtest_2018.pdf#page=13', 'Wortarten in einem Text finden']] },
+  'Haupt- und Nebensätze': { f: 'nur einen Teil des Nebensatzes erkennen; Hauptsätze für Nebensätze halten, z. B. bei zweiteiligem Prädikat; die Kennzeichen des Nebensatzes nicht nennen können',
+    q: [['ISB Bayern, Klasse 6 (2026), S. 3', D626 + 3, 'Nebensätze unterstreichen: typische Fehler'], ['IQB, VERA-8 2023, S. 101', V23 + 101, 'Haupt- und Nebensatz unterscheiden und das Kennzeichen nennen'], ['IQB, VERA-8 2024, S. 123–125', V24 + 123, 'Übungsblatt „Satzreihe oder Satzgefüge?“ mit Lösungen']] },
   'Adverbialsätze': { f: 'nur einen Teil des Nebensatzes erkennen; Konjunktion und Relativpronomen verwechseln; die Art des Nebensatzes nicht benennen',
     q: [['ISB Bayern, Klasse 8 (2022), S. 17', ISBD + '2022/Auswertung_Deutschtest_2022.pdf#page=17', 'Adverbialsätze bilden und bestimmen'], ['ISB Bayern, Klasse 8 (2024), S. 4', D824 + 4, 'Nebensätze markieren und bestimmen: typische Fehler']] },
   'Relativsätze': { f: 'Relativpronomen und Konjunktion verwechseln; Relativsätze übersehen, die nicht direkt hinter dem Nomen stehen; Apposition und Relativsatz verwechseln',
@@ -731,10 +733,12 @@ var AMTLICH = {
 };
 var AMTLICH_LESEN = { f: 'die erstbeste Textstelle nehmen; mit Allgemeinwissen statt mit dem Text antworten; Informationen aus verschiedenen Abschnitten nicht verbinden',
   q: [['IQB, „Upcycling“', IQB + 'upcycling_Aufgabe.pdf', 'Zeitungsartikel mit zehn Teilaufgaben'], ['IQB, „Augen des Pfaus“', IQB + 'augendespfaus_Aufgabe.pdf', 'kurzer Sachtext mit neun Teilaufgaben'], ['IQB, VERA-8 2024, S. 178–187', V24 + 178, 'Sachtext über Hashtags, mit Kommentar zu jeder Teilaufgabe']] };
-/* Schwerpunkt aus freiem Text erkennen, z. B. „Passivumschreibungen“ → „Aktiv und Passiv“ */
+/* Schwerpunkt aus freiem Text erkennen, z. B. „Passivumschreibungen“ → „Aktiv und Passiv“. Der häufigste Treffer zählt. */
 function erkenneSchwerpunkt(s) {
-  var r = [[/passiv/i, 'Aktiv und Passiv'], [/zeitform|tempus|tempora/i, 'Zeitformen'], [/konjunktiv ii/i, 'Konjunktiv II'], [/konjunktiv|indirekte[nr]? rede/i, 'Konjunktiv I und indirekte Rede'], [/satzglied/i, 'Satzglieder'], [/kasus/i, 'Kasus'], [/wortart/i, 'Wortarten'], [/adverbials/i, 'Adverbialsätze'], [/relativs/i, 'Relativsätze'], [/komma/i, 'Kommasetzung'], [/\bdass\b/i, 'das oder dass']].filter(function (x) { return x[0].test(String(s || '')); })[0];
-  return r ? r[1] : '';
+  var best = '', n = 0; s = String(s || '');
+  [[/passiv|genus verbi/gi, 'Aktiv und Passiv'], [/konjunktiv ii/gi, 'Konjunktiv II'], [/konjunktiv(?! ii)|indirekte[nr]? rede/gi, 'Konjunktiv I und indirekte Rede'], [/zeitform|tempus|tempora|präteritum|perfekt|futur/gi, 'Zeitformen'], [/attributs[aä]tz|relativs/gi, 'Relativsätze'], [/adverbials|temporals|kausals|finals[aä]|konditionals|konzessivs/gi, 'Adverbialsätze'], [/satzgefüge|satzreihe|nebens[aä]tz/gi, 'Haupt- und Nebensätze'],
+    [/satzglied|attribut(?!s[aä]tz)|adverbiale? best/gi, 'Satzglieder'], [/kasus|genitiv|dativ|akkusativ/gi, 'Kasus'], [/wortart/gi, 'Wortarten'], [/komma|zeichensetzung/gi, 'Kommasetzung'], [/\bdass\b/gi, 'das oder dass']].forEach(function (x) { var k = (s.match(x[0]) || []).length; if (k > n) { n = k; best = x[1]; } });
+  return best;
 }
 function amtlich(v) {
   if (istTyp4b(v)) return AMTLICH_LESEN;
@@ -756,6 +760,7 @@ var KLP = (function () {
       'Konjunktiv I und indirekte Rede': { 8: [25, 'relevantes sprachliches Wissen (u.a. semantische Beziehungen, direkte und indirekte Rede, Aktiv/Passiv, Mittel zur Textstrukturierung) für das Schreiben eigener Texte einsetzen'] },
       Satzglieder: { 6: [17, 'grundlegende Strukturen von Sätzen (Prädikat; Satzglieder: Subjekt, Objekt, Adverbial; Satzgliedteil: Attribut; …) untersuchen'] },
       Wortarten: { 6: [17, 'Wortarten (Verb, Nomen, Artikel, Pronomen, Adjektiv, Konjunktion, Adverb) unterscheiden'], 8: [25, 'Wortarten (Verb, Nomen, Artikel, Pronomen, Adjektiv, Konjunktion, Adverb, Präposition, Interjektion) unterscheiden'] },
+      'Haupt- und Nebensätze': { 6: [17, 'grundlegende Strukturen von Sätzen (… zusammengesetzte Sätze: Satzreihe, Satzgefüge, Hauptsatz, Nebensatz) untersuchen'], 8: [25, 'komplexe Strukturen von Sätzen (…; verschiedene Formen zusammengesetzter Sätze: Infinitivgruppe, uneingeleiteter Nebensatz) untersuchen und Wirkungen von Satzbau-Varianten beschreiben'] },
       Adverbialsätze: { 8: [25, 'komplexe Strukturen von Sätzen (Nebensatz mit Satzgliedwert: Subjektsatz, Objektsatz, Adverbialsatz; …) untersuchen und Wirkungen von Satzbau-Varianten beschreiben'] },
       Relativsätze: { 8: [25, 'komplexe Strukturen von Sätzen (… Gliedsatz: Attributsatz; …) untersuchen und Wirkungen von Satzbau-Varianten beschreiben'] },
       Kommasetzung: { 6: [18, 'eine normgerechte Zeichensetzung für einfache Satzstrukturen (Haupt- und Nebensatzverknüpfung, Apposition, Aufzählung, wörtliche Rede) realisieren'], 8: [25, 'Satzstrukturen unterscheiden und die Zeichensetzung normgerecht einsetzen (Satzreihe, Satzgefüge, Parenthesen, Infinitiv- und Partizipialgruppen)'], 10: [32, 'eine normgerechte Zeichensetzung realisieren (u.a. beim Zitieren)'] },
@@ -847,13 +852,15 @@ function eigenerText(v) { var t = String(v.text || '').trim(); return t && !istT
 function formatFuer(typen, fach, lesen) {
   var de = fach === 'Deutsch', f = [];
   if (typen.markieren) f.push(lesen
-    ? 'markieren – kurze Textstellen als Beleg finden:\n{"nr":"1","typ":"markieren","bereich":"lesen","afb":1,"auftrag":"Markiere in Abschnitt 2 die beiden Gründe, die gegen … sprechen.","abschnitt":2,"einheit":"Grund","einheitMehrzahl":"Gründe","punkte":2,"loesungen":[{"name":"Grund 1","woerter":"zu hohen Kosten","pflicht":["Kosten"]},{"name":"Grund 2","woerter":"langer Transport","pflicht":["Transport"]}]}\n- Jede Lösung hat 1 bis 6 Wörter, nie einen ganzen Satz: Die Lernenden tippen Wort für Wort an.\n- „woerter“: genau wie im Text, Auslassung mit … . „pflicht“: die Wörter, ohne die die Lösung nicht gilt.'
-    : 'markieren – Formen im Text finden:\n{"nr":"1","typ":"markieren","bereich":"grammatik","afb":1,"auftrag":"Markiere in Abschnitt 1 alle Passivformen.","abschnitt":1,"einheit":"Passivform","einheitMehrzahl":"Passivformen","punkte":2,"loesungen":[{"name":"Präteritum Passiv","woerter":"wurde … entwickelt","pflicht":["wurde","entwickelt"]}],"grenzfaelle":[{"woerter":"war … bekannt","hinweis":"kein Passiv, aber leicht zu verwechseln"}],"keineLoesung":[{"woerter":"ließ sich … anfangen","hinweis":"Ersatzform, kein Passiv"}]}\n- „woerter“: genau wie im Text, Auslassung mit … . „pflicht“: die Wörter, ohne die die Lösung nicht gilt.\n- „grenzfaelle“ und „keineLoesung“ nur, wenn es solche Stellen gibt.');
+    ? 'markieren – kurze Textstellen als Beleg finden:\n{"nr":"1","typ":"markieren","bereich":"lesen","afb":1,"auftrag":"Markiere in Abschnitt 2 die beiden Gründe, die gegen … sprechen.","abschnitt":2,"einheit":"Grund","einheitMehrzahl":"Gründe","punkte":2,"loesungen":[{"name":"Grund 1","woerter":"zu hohen Kosten","pflicht":["Kosten"]},{"name":"Grund 2","woerter":"langer Transport","pflicht":["Transport"]}]}\n- Die Lernenden tippen jedes Wort einzeln an. Gesucht sind deshalb kurze Textstellen, nie ganze Sätze. Sag im Auftrag, dass die wichtigsten Wörter genügen.\n- „woerter“: alles, was mitmarkiert werden darf, genau wie im Text und höchstens der ganze Satz. „pflicht“: die 1 bis 3 entscheidenden Wörter, ohne die die Lösung nicht gilt.'
+    : 'markieren – Formen im Text finden:\n{"nr":"1","typ":"markieren","bereich":"grammatik","afb":1,"auftrag":"Markiere in Abschnitt 1 alle Passivformen.","abschnitt":1,"einheit":"Passivform","einheitMehrzahl":"Passivformen","punkte":2,"loesungen":[{"name":"Präteritum Passiv","woerter":"wurde … entwickelt","pflicht":["wurde","entwickelt"]}],"grenzfaelle":[{"woerter":"war … bekannt","hinweis":"kein Passiv, aber leicht zu verwechseln"}],"keineLoesung":[{"woerter":"ließ sich … anfangen","hinweis":"Ersatzform, kein Passiv"}]}\n- „woerter“: genau wie im Text, Auslassung mit … . „pflicht“: die Wörter, ohne die die Lösung nicht gilt.\n- Die Lernenden tippen jedes Wort einzeln an. Bei Nebensätzen und langen Satzgliedern lässt du deshalb nur Anfang und Ende markieren, z. B. Konjunktion und gebeugte Verbform („weil … verlieren“), und sagst das im Auftrag.\n- „grenzfaelle“ und „keineLoesung“ nur, wenn es solche Stellen gibt.');
   var al = typen.ankreuzen === 'lesen';
   if (typen.ankreuzen) f.push('ankreuzen – mehrere Antworten:\n{"nr":"2","typ":"ankreuzen","bereich":"' + (al ? 'lesen' : 'grammatik') + '","afb":' + (al ? 1 : 2) + ',"auftrag":"' + (!al ? 'Welche Aussagen über … treffen zu?' : de ? 'Welche Aussagen treffen laut Text zu?' : fach === 'Englisch' ? 'Which statements are true according to the text?' : 'Quelles phrases sont vraies d’après le texte ?') + '","punkte":3,"optionen":[{"text":"…","richtig":false},{"text":"…","richtig":true}]}\n- 5 bis 7 Antworten, davon 2 bis 4 richtig. Eine falsche Antwort kostet Punkte. Deshalb müssen falsche Antworten eindeutig falsch sein.');
   if (typen.anzahl) f.push('anzahl – Formen in einem Abschnitt zählen:\n{"nr":"3","typ":"anzahl","bereich":"grammatik","afb":1,"auftrag":"Wie viele Passivformen stehen in Abschnitt 2?","abschnitt":2,"einheit":"Passivform","einheitMehrzahl":"Passivformen","punkte":4,"anzahl":2,"formen":["wurde … gefunden","werden … geklebt"]}\n- „formen“: jede Form einzeln, genau wie im Text. „anzahl“ muss dazu passen.');
   if (typen.zuordnen) f.push(lesen
     ? 'zuordnen – Textstellen einer Überschrift, Funktion oder Person zuordnen:\n{"nr":"4","typ":"zuordnen","bereich":"lesen","afb":2,"auftrag":"Welche Überschrift passt zu welchem Abschnitt? Eine Überschrift bleibt übrig.","kategorieName":"Überschrift","kategorien":["Aus Alt wird Neu","Ein teurer Weg","Was die Käufer sagen"],"punkte":2,"stellen":[{"abschnitt":1,"text":"erster Satz des Abschnitts, genau wie im Text","form":"Abschnitt 1","loesung":"Aus Alt wird Neu"}]}\n- „text“: zusammenhängende Wörter genau wie im Text, ohne Auslassung. Bei Überschriften nimmst du den ersten Satz des Abschnitts. Kategorien haben höchstens 5 Wörter.'
+    : !de ? 'zuordnen – markierte Textstellen bestimmen:\n' + (fach === 'Englisch' ? '{"nr":"4","typ":"zuordnen","bereich":"grammatik","afb":2,"auftrag":"What does each marked part express? You can use an answer twice. One answer is not needed.","kategorieName":"Meaning","kategorien":["finished action","action in progress","habit","plan"],"punkte":4,"stellen":[{"abschnitt":2,"text":"while we were waiting for the bus","form":"were waiting","loesung":"action in progress"}]}'
+      : '{"nr":"4","typ":"zuordnen","bereich":"grammatik","afb":2,"auftrag":"Qu’est-ce que chaque passage exprime ? Une réponse peut servir deux fois. Une réponse est de trop.","kategorieName":"Sens","kategorien":["action passée","action en cours","projet","habitude"],"punkte":4,"stellen":[{"abschnitt":2,"text":"nous allons visiter le musée","form":"allons visiter","loesung":"projet"}]}') + '\n- „text“: zusammenhängende Wörter genau wie im Text (Satz oder Teilsatz), ohne Auslassung. Die Stellen dürfen sich nicht überschneiden.'
     : 'zuordnen – markierte Textstellen bestimmen:\n{"nr":"4","typ":"zuordnen","bereich":"grammatik","afb":2,"auftrag":"Bestimme die Zeitform der Passivformen. Nicht alle Zeitformen kommen vor.","kategorieName":"Zeitform","kategorien":["Präsens","Präteritum","Perfekt","Plusquamperfekt"],"punkte":4,"stellen":[{"abschnitt":2,"text":"Erst Jahre später wurde eine Verwendung gefunden","form":"wurde … gefunden","loesung":"Präteritum"}]}\n- „text“: zusammenhängende Wörter genau wie im Text (Satz oder Teilsatz), ohne Auslassung. Die Stellen dürfen sich nicht überschneiden.');
   if (typen.einsetzen) f.push('einsetzen – Wort oder Form in Lücken tippen:\n' + (de ? '{"nr":"5","typ":"einsetzen","bereich":"grammatik","afb":1,"auftrag":"Setze das Verb im Passiv Präteritum ein.","punkte":2,"saetze":[{"text":"Der Kleber ___ 1968 ___. (entwickeln)","luecken":[["wurde"],["entwickelt"]]}]}' : fach === 'Englisch' ? '{"nr":"5","typ":"einsetzen","bereich":"grammatik","afb":1,"auftrag":"Complete Sam’s diary entry. Use the correct form of the verb.","punkte":1,"saetze":[{"text":"Yesterday we ___ (visit) the Tower.","luecken":[["visited"]]}]}' : '{"nr":"5","typ":"einsetzen","bereich":"grammatik","afb":1,"auftrag":"Complète le message de Léa. Mets le verbe à la bonne forme.","punkte":1,"saetze":[{"text":"Hier, nous ___ (visiter) Paris.","luecken":[["avons visité"]]}]}') + '\n- Jede Lücke sind drei Unterstriche. „luecken“: je Lücke eine Liste mit allen richtigen Schreibweisen' + (fach === 'Englisch' ? ' (auch Kurzformen wie didn’t und didn\'t)' : '') + '.');
   if (typen.heft) f.push('heft – schriftlich auf Papier, die Lehrkraft korrigiert:\n' + (lesen
@@ -970,8 +977,8 @@ function baueProm(v) {
   var dar = v.wahl.darstellung || (vorlage ? 12 : 0);
   s.push('# Format\n{"fach":"' + v.fach + '","klasse":' + v.klasse + ',"titel":"' + titel + '","untertitel":"…",' + (vorlage || les ? '' : '"schwerpunkt":' + JSON.stringify(v.schwerpunkt || '…') + ',') + '"einleitung":"","textTitel":"…","quelle":"…","abschnitte":["erster Absatz","zweiter Absatz"],"aufgaben":[…],"darstellung":' + (dar ? '{"punkte":' + dar + ',"kriterien":[{"text":"…","punkte":2}]}' : 'null') + ',' + (vorlage ? '' : '"orientierung":[{"titel":"…","link":"https://…","uebernommen":"Aufbau, Anspruch oder Bewertung"}],') + '"hinweise":[]}' +
     (vorlage ? '\n„darstellung“ nur, wenn die Vorlage dafür Punkte vergibt, sonst null.' : '') + '\n„einleitung“ steht nur vor der ersten Aufgabe. Lass sie leer, wenn der Auftrag genügt.\n\nSo sieht eine Aufgabe je Typ aus (Beispiele, nicht übernehmen):\n\n' + formatFuer(typen, v.fach, les));
-  s.push('# Regeln für die Lösungen\n- Jede genannte Form steht wirklich im angegebenen Abschnitt, Wort für Wort.\n- Es fehlt keine Form. Gehe jeden Abschnitt Satz für Satz durch und zähle nach.\n- Wo man streiten kann, setzt du bei der Lösung "unsicher": true und erklärst es in "hinweis".\n- Eine Aufgabe darf die Lösung einer anderen nicht verraten.' + (typen.zuordnen && (typen.markieren || typen.anzahl) ? ' Deshalb liegen die Stellen zum Zuordnen in anderen Abschnitten als die Aufgaben zum Markieren und Zählen.' : ''));
-  s.push('# Vor dem Absenden prüfen\n- Löse jede Aufgabe einmal selbst, ohne in die Lösung zu sehen. Kommt dasselbe heraus?\n' + (vorlage ? '' : '- Ist jeder Punkt des Qualitätsmaßstabs erfüllt? Bessere nach, bevor du antwortest.\n') + '- Ist das JSON gültig? In Texten nur „diese“ Anführungszeichen, keine geraden. Keine Zeilenumbrüche in Texten, stattdessen \\n. Keine Quellenmarken im JSON.\n- Stimmen Punkte, Anzahlen und Abschnittsnummern?\n- Ist jeder Auftrag für Klasse ' + v.klasse + ' verständlich?');
+  s.push('# Regeln für die Lösungen\n- Jede genannte Form steht wirklich im angegebenen Abschnitt, Wort für Wort.\n- Es fehlt keine Form. Gehe jeden Abschnitt Satz für Satz durch und zähle nach.\n- Wo man streiten kann, setzt du bei der Lösung "unsicher": true und erklärst es in "hinweis".\n- Eine Aufgabe darf die Lösung einer anderen nicht verraten.' + (!les && (typen.markieren || typen.anzahl) ? (typen.zuordnen ? ' Deshalb liegen die Stellen zum Zuordnen in anderen Abschnitten als die Aufgaben zum Markieren und Zählen.' : '') + ' Kein Auftrag und keine Antwort zitiert eine Form, die an anderer Stelle gesucht wird.' : ''));
+  s.push('# Vor dem Absenden prüfen\n- Löse jede Aufgabe einmal selbst, ohne in die Lösung zu sehen. Kommt dasselbe heraus?\n' + (vorlage ? '' : '- Ist jeder Punkt des Qualitätsmaßstabs erfüllt? Bessere nach, bevor du antwortest.\n') + '- Ist das JSON gültig? In Texten nur ' + (v.fach === 'Englisch' ? '“diese”' : v.fach === 'Französisch' ? '« diese »' : '„diese“') + ' Anführungszeichen, keine geraden. Keine Zeilenumbrüche in Texten, stattdessen \\n. Keine Quellenmarken im JSON.\n- Stimmen Punkte, Anzahlen und Abschnittsnummern?\n- Ist jeder Auftrag für Klasse ' + v.klasse + ' verständlich?');
   return s.join('\n\n');
 }
 function korrekturPrompt(fehler) {
@@ -1026,7 +1033,7 @@ function leseJson(text) {
   for (var i = a; i >= 0;) {
     var n = objektEnde(t, i), s = n ? t.slice(i, n) : '', o = s.indexOf('"aufgaben"') > 0 ? lies(s) : null;
     if (o && Array.isArray(o.aufgaben)) gut = { obj: o, davor: t.slice(0, i) };
-    i = t.indexOf('{', n || i + 1);
+    i = t.indexOf('{', gut && gut.obj === o ? n : i + 1);
   }
   if (gut) return gut;
   e = null; var ganzes = lies(t.slice(a, b + 1));
@@ -1258,7 +1265,7 @@ function pruefeDidaktik(q, A, art) {
     if (art === 'kurz' ? fehlt.length > 1 : fehlt.length) h.push({ nr: '', text: art === 'kurz' ? 'Alle Aufgaben liegen im Anforderungsbereich ' + da[0] + '. Amtliche Aufgaben mischen mindestens zwei.' : 'Anforderungsbereich ' + listJoin(fehlt.map(function (a) { return ROEM[a]; })) + ' fehlt: ' + (fehlt.indexOf(3) >= 0 ? 'Die Lernenden müssen nichts begründen, deuten oder beurteilen.' : fehlt.indexOf(2) >= 0 ? 'Die Lernenden müssen keine Zusammenhänge herstellen.' : 'Es gibt keine Aufgabe zum Erkennen oder Anwenden.') });
     else ok.push('Anforderungsbereiche ' + listJoin(da) + ' kommen vor');
   }
-  var frueh = zuFruehText(vorgabenVon(q, A, art)); if (frueh) h.push({ nr: '', text: frueh }); else if (klpStellen(vorgabenVon(q, A, art)).length) ok.push('Der Schwerpunkt passt zur Klassenstufe im Kernlehrplan');
+  var frueh = zuFruehText(vorgabenVon(q, A, art)); if (frueh) h.push({ nr: '', text: frueh }); else if (klpStellen(vorgabenVon(q, A, art)).length) ok.push('Der Kernlehrplan sieht den Inhalt für diese Klassenstufe vor');
   if (T.length > 1) je([T[0]], 'Leichter Einstieg', function (t) { var a = afbVon(q, t.nr); return a === 3 || (!a && t.typ === 'heft' && t.max >= 10) ? 'Die Arbeit beginnt gleich mit einer schweren Aufgabe. Ein leichter Einstieg hilft allen.' : ''; });
   je(von('ankreuzen'), 'Beim Ankreuzen verrät weder Länge noch Reihenfolge die Lösung', function (t) {
     var r = [], f = [], muster = ''; t.optionen.forEach(function (o) { var x = has(t.loesung.richtig, o.id); (x ? r : f).push(o.text.length); muster += x ? 'r' : 'f'; });
@@ -1279,12 +1286,15 @@ function pruefeDidaktik(q, A, art) {
   je(heft(/^(schreiben|mittlung|begruenden|deuten)$/), 'Der erwartete Umfang steht im Auftrag', function (t) { return UMFANG.test(t.auftrag) ? '' : 'Im Auftrag fehlt der Umfang, z. B. „in zwei bis drei Sätzen“ oder eine Wortzahl.'; });
   je(T.filter(function (t) { return t.typ === 'heft' && t.max >= 6; }), 'Heftaufgaben haben mehrere Kriterien', function (t) { var k = t.loesung.kriterien.length; return k > 1 ? '' : k ? 'Nur ein Kriterium für ' + t.max + ' Punkte. Mehrere machen die Bewertung nachvollziehbar.' : 'Es fehlen Kriterien für die Bewertung.'; });
   function gram(t) { return t.bereich === 'grammatik'; }
-  var such = von('markieren').concat(von('anzahl')).filter(gram); if (such.length) je(von('zuordnen').filter(gram), 'Keine Aufgabe zeigt Lösungen einer anderen', function (z) {
-    var v = such.filter(function (m) {
+  var such = von('markieren').concat(von('anzahl')).filter(gram); if (such.length && T.length > 1) je(T, 'Keine Aufgabe zeigt Lösungen einer anderen', function (z) {
+    var zitate = [z.auftrag].concat((z.optionen || []).map(function (o) { return o.text; })).join('\n').match(/[„“«][^„“”«»\n]+[“”»]/g) || [], v = such.filter(function (m) {
+      if (m === z) return false;
       var tk = toks(absText(A, m.abschnitt)), los = m.typ === 'markieren' ? m.loesung.ziele.map(function (x) { return x.kern.map(function (w) { return widParts(w).i; }); }) : m.loesung.formen.map(function (f) { return findeStellen(tk, f)[0] || []; });
-      return z.stellen.some(function (s) { return s.a === m.abschnitt && los.some(function (l) { return l.length && l.every(function (i) { return i >= s.von && i <= s.bis; }); }); });
+      var offen = (z.typ === 'zuordnen' ? z.stellen : []).filter(function (s) { return s.a === m.abschnitt; }).map(function (s) { return [s.von, s.bis]; });
+      zitate.forEach(function (s) { findeStellen(tk, s).forEach(function (x) { offen.push([x[0], x[x.length - 1]]); }); });
+      return offen.some(function (s) { return los.some(function (l) { return l.length && l.every(function (i) { return i >= s[0] && i <= s[1]; }); }); });
     }).map(function (m) { return m.nr; });
-    return v.length ? 'Die grauen Stellen zeigen Lösungen von Aufgabe ' + listJoin(v) + '. Nimm Stellen aus einem anderen Abschnitt.' : '';
+    return !v.length ? '' : z.typ === 'zuordnen' ? 'Die grauen Stellen zeigen Lösungen von Aufgabe ' + listJoin(v) + '. Nimm Stellen aus einem anderen Abschnitt.' : 'Hier wird eine Lösung von Aufgabe ' + listJoin(v) + ' zitiert.';
   });
   var max = art === 'kurz' ? 20 : dauer[1] * 45, zt = 'Geschätzt ' + zeit[0] + ' bis ' + zeit[1] + ' Minuten';
   if (T.length) { if (zeit[0] > max || (art === 'kurz' && zeit[0] === 20)) h.push({ nr: '', text: zt + ', vorgesehen sind höchstens ' + max + '. Kürze den Text oder streiche eine Aufgabe.' }); else if (art === 'ka' && zeit[1] <= 25) h.push({ nr: '', text: zt + '. Das ist für eine Klassenarbeit kurz.' }); else ok.push('Umfang passt zur Zeit'); }
@@ -1638,14 +1648,14 @@ function heftInhalt(A, t) { return absHtml(A, t.abschnitte) + (t.material ? '<di
 /* ----- Aufgaben ----- */
 /* Fragen zum Inhalt brauchen den ganzen Text: im Querformat daneben, sonst zum Ausklappen */
 function zumInhalt(t) { return t.bereich === 'lesen' || t.bereich === 'deuten'; }
-function ltextHtml(A, offen) { return '<details class="ltext"' + (offen ? ' open' : '') + '><summary>Text anzeigen</summary><div class="readtext">' + textHtml(A) + '</div></details>'; }
+function ltextHtml(A, offen) { return '<details class="ltext"' + (offen ? ' open' : '') + '><summary><span>Text anzeigen</span><span>Text ausblenden</span></summary><div class="readtext">' + textHtml(A) + '</div></details>'; }
 function taskHtml(t) {
   S.run.last = t.nr;
   var head = '<div class="q' + (t.auftrag.length > 220 ? ' lang' : '') + '"><span class="nr">' + esc(t.nr) + '</span>' + zeilen(t.auftrag) + '</div>';
   if (t.typ === 'heft') return '<div class="task"><span class="heftbadge">✎ Im Heft bearbeiten</span>' + head + heftInhalt(S.arbeit, t) + (zumInhalt(t) && !(t.abschnitte || []).length ? ltextHtml(S.arbeit, true) : '') + '</div>';
   if (t.typ === 'markieren' || t.typ === 'anzahl') {
     var how = t.typ === 'markieren'
-      ? '<div class="how"><p>Eine Lösung besteht oft aus <b>mehreren Wörtern</b>, die auseinanderstehen können.</p><ol><li>Tippe <b>alle Wörter</b> einer Lösung an.</li><li>Dann <b>„' + esc(naechste(t)) + '“</b> – du bekommst einen neuen Stift.</li></ol><p class="muted small">Falsch markiert? Wort noch einmal antippen.</p></div>'
+      ? '<div class="how"><p>' + (zumInhalt(t) ? 'Markiere die <b>wichtigsten Wörter</b>, nicht den ganzen Satz.' : 'Eine Lösung besteht oft aus <b>mehreren Wörtern</b>, die auseinanderstehen können.') + '</p><ol><li>Tippe <b>' + (zumInhalt(t) ? 'die Wörter' : 'alle Wörter') + '</b> einer Lösung an.</li><li>Dann <b>„' + esc(naechste(t)) + '“</b> – du bekommst einen neuen Stift.</li></ol><p class="muted small">Falsch markiert? Wort noch einmal antippen.</p></div>'
       : '<div class="how"><p>Markiere die ' + esc(t.einheitMehrzahl) + ' im Text, auch wenn sie aus <b>mehreren Teilen</b> bestehen. Trage dann die Anzahl ein.</p><p class="muted small">Falsch markiert? Wort noch einmal antippen.</p></div>';
     return '<div class="task' + (t.typ === 'anzahl' ? ' zwei' : '') + '">' + head + how + '<div class="sp-l"><div class="abs">Abschnitt ' + t.abschnitt + '</div><div class="text" id="mtext">' + markText(t) + '</div></div>' +
       '<div class="sp-r">' + (t.typ === 'anzahl' ? countHtml(t) : '') + '<div id="tray">' + trayHtml(t) + '</div>' + '</div></div>';
@@ -2061,7 +2071,7 @@ function drawS1() {
   textArt(); amt();
   var fa = $('#v-fach'); if (fa) fa.onchange = function () { v.fach = this.value; neu(); };
   $('#v-kl').onchange = function () { v.klasse = +this.value; merke(); if (!va) drawBalken(); amt(); };
-  $$('#v-art button').forEach(function (b) { b.onclick = function () { v.art = b.getAttribute('data-a'); neu(); warnePopup(); }; });
+  $$('#v-art button').forEach(function (b) { b.onclick = function () { v.art = b.getAttribute('data-a'); neu(); if (E.q) drawS34(); warnePopup(); }; });
   $$('#v-at button').forEach(function (b) { b.onclick = function () { v.at = b.getAttribute('data-a'); neu(); }; });
   $$('#v-eh button').forEach(function (b) { b.onclick = function () { v.eh = b.getAttribute('data-a') === '1'; neu(); }; });
   var wg = $('#v-weg'); if (wg) wg.onclick = function () { E.modus = 'sammlung'; merke(); drawNeu(); };
@@ -2172,7 +2182,7 @@ function orientierungHtml(q, v) {
 /* Zweite Meinung: Prüf-Prompt kopieren, Antwort einfügen, nur Geändertes neu bestätigen */
 function meinungHtml() {
   var m = E.meinung; if (!m) return '';
-  return '<div class="notice"><b>Zweite Meinung</b>' + (m.text ? '<div class="small" style="white-space:pre-line;margin-top:6px">' + esc(m.text) + '</div>' : '') + '<p class="small" style="margin-top:8px">' + (m.neu.length ? 'Geändert: ' + esc(listJoin(m.neu)) + '. Bitte neu bestätigen.' : 'An der Arbeit wurde nichts geändert.') + '</p><div class="row" style="margin-top:10px">' + (E.alt ? '<button type="button" class="btn sec sm" id="zm-zur">Rückgängig machen</button>' : '') + '<button type="button" class="btn quiet" id="zm-weg">Ausblenden</button></div></div>';
+  return '<div class="notice"><b>Zweite Meinung</b>' + (m.text ? '<div class="small" style="white-space:pre-line;margin-top:6px">' + esc(m.text) + '</div>' : '') + '<p class="small" style="margin-top:8px">' + (m.neu.length ? 'Geändert: ' + esc(listJoin(m.neu)) + '. Geänderten Text und geänderte Aufgaben bitte neu bestätigen.' : 'An der Arbeit wurde nichts geändert.') + '</p><div class="row" style="margin-top:10px">' + (E.alt ? '<button type="button" class="btn sec sm" id="zm-zur">Rückgängig machen</button>' : '') + '<button type="button" class="btn quiet" id="zm-weg">Ausblenden</button></div></div>';
 }
 function meinungFenster() {
   var D = pruefeDidaktik(E.q, K.arbeit, E.v.art);
@@ -2187,13 +2197,14 @@ function nimmMeinung(text) {
   if (r.fehler) { if (!/keine\s+m(ä|ae)ngel/i.test(text)) return r.fehler; E.meinung = { text: 'Keine Mängel gefunden.', neu: [] }; E.alt = null; merke(); drawS34(); return ''; }
   if (!arr(q.aufgaben).length || !arr(q.abschnitte).length) return 'In der Antwort fehlen Text oder Aufgaben.';
   Object.keys(E.q).forEach(function (k) { if (q[k] === undefined && k !== 'hinweise') q[k] = E.q[k]; });
+  arr(q.aufgaben).forEach(function (t, i) { if (t && t.afb === undefined) { var a = afbVon(E.q, (str(t.nr) || String(i + 1)).slice(0, 4)); if (a) t.afb = a; } });
   function fass(A, t) { return t ? JSON.stringify([t, (t.bereich === 'lesen' || t.bereich === 'deuten' ? A.abschnitte.map(function (_, i) { return i + 1; }) : [t.abschnitt || 0].concat(t.abschnitte || [])).map(function (a) { return absText(A, a); })]) : ''; }
   function kopf(A) { return JSON.stringify([A.titel, A.untertitel, A.textTitel, A.quelle, A.einleitung, A.abschnitte]); }
-  var A = kompiliere(q).arbeit, neu = A.aufgaben.filter(function (t) { return fass(A, t) !== fass(alt, taskByNr(alt, t.nr)); }).map(function (t) { return t.nr; }), weg = alt.aufgaben.filter(function (t) { return !taskByNr(A, t.nr); }), text0 = kopf(A) !== kopf(alt), ok = {};
+  var A = kompiliere(q).arbeit, neu = A.aufgaben.filter(function (t) { return fass(A, t) !== fass(alt, taskByNr(alt, t.nr)); }).map(function (t) { return t.nr; }), weg = alt.aufgaben.filter(function (t) { return !taskByNr(A, t.nr); }), text0 = kopf(A) !== kopf(alt), dar = JSON.stringify(A.darstellung || null) !== JSON.stringify(alt.darstellung || null), ok = {};
   Object.keys(E.ok).forEach(function (n) { if (n !== '_text' && neu.indexOf(n) < 0) ok[n] = E.ok[n]; });
-  E.alt = { q: E.q, ok: E.ok, textOk: !!E.textOk }; E.q = q; E.ok = ok; if (text0) E.textOk = false; E.aktiv = null;
-  E.meinung = { text: r.davor.replace(/```\w*\s*$/, '').replace(/(^|\n)\s*(json|code|code kopieren|copy code|kopieren)\s*$/i, '').replace(/\*\*|^#+\s*/gm, '').trim().slice(-2500), neu: (text0 ? ['Text'] : []).concat(neu.map(function (n) { return 'Aufgabe ' + n; }), weg.map(function (t) { return 'Aufgabe ' + t.nr + ' fehlt jetzt'; })) };
-  merke(); drawS34(); return '';
+  var vor = { q: E.q, ok: E.ok, textOk: !!E.textOk }; E.q = q; E.ok = ok; if (text0) E.textOk = false; E.aktiv = null;
+  E.meinung = { text: r.davor.replace(/```\w*\s*$/, '').replace(/(^|\n)\s*(json|code|code kopieren|copy code|kopieren)\s*$/i, '').replace(/\*\*|^#+\s*/gm, '').trim().slice(-2500), neu: (text0 ? ['Text'] : []).concat(neu.map(function (n) { return 'Aufgabe ' + n; }), dar ? [FAECHER[A.fach].darstellung] : [], weg.map(function (t) { return 'Aufgabe ' + t.nr + ' fehlt jetzt'; })) };
+  vor.stand = stand(); E.alt = vor; merke(); drawS34(); return '';
 }
 /* Textfelder zeigen immer ihren ganzen Inhalt */
 function passeHoehe(f) { function a() { if (!f.offsetParent) return; f.style.height = 'auto'; f.style.height = f.scrollHeight + 4 + 'px'; } a(); f.addEventListener('input', a); var d = f.closest('details'); if (d) d.addEventListener('toggle', a); }
@@ -2223,7 +2234,7 @@ function loesungsEditor(A, t, q, i) {
       '<p class="hint">Farbig = muss markiert sein, unterstrichen = darf dabei sein. Zum Ändern links die Farbe antippen, dann Wörter im Text.</p>' +
       (L.grenz.length ? '<p class="hint">Grenzfall, den du später entscheidest: ' + L.grenz.map(function (g) { return '„' + esc(wordsText(A, g.ids)) + '“'; }).join(', ') + '</p>' : '');
   }
-  if (t.typ === 'ankreuzen') return (q.optionen || []).map(function (o, k) { var r = has(L.richtig, 'o' + (k + 1)); return '<div class="ol"><button type="button" class="hkb' + (r ? ' on' : '') + '" data-or="' + k + '" aria-pressed="' + r + '" aria-label="richtig">' + (r ? '✓' : '') + '</button><input type="text" value="' + esc(str(o && o.text !== undefined ? o.text : o)) + '" data-ot="' + k + '" aria-label="Antwort"></div>'; }).join('') + '<p class="hint">Häkchen = richtige Antwort.</p>';
+  if (t.typ === 'ankreuzen') return (q.optionen || []).map(function (o, k) { var r = has(L.richtig, 'o' + (k + 1)); return '<div class="ol"><button type="button" class="hkb' + (r ? ' on' : '') + '" data-or="' + k + '" aria-pressed="' + r + '" aria-label="richtig">' + (r ? '✓' : '') + '</button><textarea rows="1" data-ot="' + k + '" aria-label="Antwort">' + esc(str(o && o.text !== undefined ? o.text : o)) + '</textarea></div>'; }).join('') + '<p class="hint">Häkchen = richtige Antwort.</p>';
   if (t.typ === 'anzahl') return '<p><b>' + L.anzahl + '</b> ' + esc(L.anzahl === 1 ? t.einheit : t.einheitMehrzahl) + ' in Abschnitt ' + t.abschnitt + '</p><div class="mini-text">' + esc(absText(A, t.abschnitt)) + '</div><label class="f">Formen, eine je Zeile</label><textarea data-formen style="min-height:0">' + esc(L.formen.join('\n')) + '</textarea>';
   if (t.typ === 'zuordnen') return (q.stellen || []).map(function (s, k) { var id = 's' + (k + 1); return '<div class="zuo"><span>' + esc(str(s && (s.text || s.satz))) + (str(s && s.form) ? '<br><mark>' + esc(str(s.form)) + '</mark>' : '') + '</span><select data-zu="' + k + '" aria-label="Lösung">' + t.kategorien.map(function (c) { return '<option' + (c === L.werte[id] ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></div>'; }).join('');
   if (t.typ === 'einsetzen') return (q.saetze || []).map(function (s, k) { return '<div class="ein"><p>' + esc(str(s && s.text)) + '</p>' + arr(s && s.luecken).map(function (l, j) { return '<input type="text" data-ei="' + k + '.' + j + '" value="' + esc(Array.isArray(l) ? l.join(' / ') : str(l)) + '" aria-label="Lösung Lücke ' + (j + 1) + '">'; }).join('') + '</div>'; }).join('') + '<p class="hint">Mehrere richtige Schreibweisen mit / trennen.</p>';
@@ -2249,7 +2260,10 @@ function bindS3() {
   $$('[data-zur]', box).forEach(function (b) { b.onclick = function () { var k = $$('.ak[data-nr]', box).filter(function (x) { return x.getAttribute('data-nr') === b.getAttribute('data-zur'); })[0]; if (k) k.scrollIntoView({ behavior: 'smooth', block: 'center' }); }; });
   $$('[data-misch]', box).forEach(function (b) { b.onclick = function () { mische(q, b.getAttribute('data-misch')); merke(); drawS34(); }; });
   var zg = $('#zm-go'); if (zg) zg.onclick = meinungFenster;
-  var zz = $('#zm-zur'); if (zz) zz.onclick = function () { E.q = E.alt.q; E.ok = E.alt.ok; E.textOk = E.alt.textOk; E.alt = E.meinung = E.aktiv = null; merke(); drawS34(); };
+  var zz = $('#zm-zur'); if (zz) zz.onclick = function () {
+    function los() { E.q = E.alt.q; E.ok = E.alt.ok; E.textOk = E.alt.textOk; E.alt = E.meinung = E.aktiv = null; merke(); drawS34(); }
+    if (E.alt.stand === stand()) los(); else popup({ titel: 'Rückgängig machen?', html: '<p>Auch deine Änderungen und Bestätigungen seit der zweiten Meinung gehen verloren.</p>', knoepfe: [{ text: 'Rückgängig machen', art: 'danger', fn: los }, { text: 'Abbrechen', art: 'sec' }] });
+  };
   var zw = $('#zm-weg'); if (zw) zw.onclick = function () { E.alt = E.meinung = null; merke(); drawS34(); };
   $$('[data-weg]', box).forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-weg'); popup({ titel: 'Aufgabe entfernen?', html: '<p>Aufgabe ' + esc(str(q.aufgaben[i] && q.aufgaben[i].nr) || i + 1) + ' wird aus dieser Arbeit gelöscht.</p>', knoepfe: [{ text: 'Entfernen', art: 'danger', fn: function () { q.aufgaben.splice(i, 1); merke(); drawS34(); } }, { text: 'Abbrechen', art: 'sec' }] }); }; });
   $$('.ak[data-i]', box).forEach(function (el) {
@@ -2258,7 +2272,7 @@ function bindS3() {
     $('[data-afb]', el).onchange = function () { if (this.value) t.afb = +this.value; else delete t.afb; merke(); drawS34(); };
     on('[data-pu]', function (f) { t.punkte = Math.max(1, rund(f.value) || 1); }); on('[data-auf]', function (f) { t.auftrag = f.value.trim(); });
     on('[data-zn]', function (f) { var z = t.loesungen[+f.getAttribute('data-zn')]; if (typeof z !== 'object') z = t.loesungen[+f.getAttribute('data-zn')] = { woerter: z }; z.name = f.value.trim(); });
-    on('[data-ot]', function (f) { var k = +f.getAttribute('data-ot'), o = t.optionen[k]; if (typeof o !== 'object') o = t.optionen[k] = { text: o }; o.text = f.value.trim(); });
+    on('[data-ot]', function (f) { var k = +f.getAttribute('data-ot'), o = t.optionen[k]; if (typeof o !== 'object') o = t.optionen[k] = { text: o }; o.text = f.value.replace(/\s+/g, ' ').trim(); });
     $$('[data-or]', el).forEach(function (b) { b.onclick = function () { var k = +b.getAttribute('data-or'), o = t.optionen[k]; if (typeof o !== 'object') o = t.optionen[k] = { text: o }; o.richtig = !(o.richtig === true || o.richtig === 'true'); neu(i); }; });
     on('[data-formen]', function (f) { t.formen = f.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean); delete t.anzahl; });
     on('[data-zu]', function (f) { t.stellen[+f.getAttribute('data-zu')].loesung = f.value; });
@@ -2298,7 +2312,7 @@ function drawS4() {
   function set() { d.title = $('#d-t').value.trim(); var z = Math.max(0, Math.min(240, rund($('#d-z').value) || 0)); if (d.time !== null || z !== vorgabe) d.time = z; $('#d-zi').innerHTML = zeitInfo(); d.roster = $('#d-r').value; merke(); }
   ['#d-t', '#d-z', '#d-r'].forEach(function (x) { $(x).oninput = set; });
   $$('#d-i button').forEach(function (b) { b.onclick = function () { set(); d.idm = b.getAttribute('data-i'); merke(); drawS4(); }; });
-  $$('#d-art button').forEach(function (b) { b.onclick = function () { set(); E.v.art = b.getAttribute('data-a'); merke(); drawS1(); drawS4(); }; });
+  $$('#d-art button').forEach(function (b) { b.onclick = function () { set(); E.v.art = b.getAttribute('data-a'); merke(); drawS1(); drawS34(); }; });
   $('#d-pv').onclick = function () { lsSet('ga_vorschau', A); window.open(baseUrl() + '#vorschau', '_blank'); };
   $('#d-sv').onclick = function () { var b = this; b.disabled = true; speichere().then(function () { b.disabled = false; toast('Gespeichert', 'Die Arbeit liegt jetzt in der Sammlung.'); }).catch(function (e) { b.disabled = false; zeigeFehler(e, 'Speichern hat nicht geklappt'); }); };
   $('#d-go').onclick = function () {
