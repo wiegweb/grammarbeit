@@ -260,7 +260,9 @@ select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/s
 .mwi .info{margin-left:-8px}
 #tip{position:fixed;z-index:80;max-width:290px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:.92rem;line-height:1.4;box-shadow:0 10px 30px rgba(30,27,69,.3);pointer-events:none}
 .st{display:flex;gap:18px;background:#fff;border:1px solid var(--rule);border-radius:18px;padding:22px 24px 24px;margin-top:16px}
-.st h3{margin:4px 0 10px;font-size:1.2rem;font-weight:800;letter-spacing:-.02em}.st .bd{flex:1;min-width:0}
+.st h3{margin:4px 0 10px;font-size:1.2rem;font-weight:800;letter-spacing:-.02em}.st .no{cursor:pointer}
+.stk{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;margin:-9px 0;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}.stk:after{content:"";flex:none;width:9px;height:9px;margin:0 6px;border:solid var(--vio);border-width:0 2.5px 2.5px 0;transform:translateY(2px) rotate(-135deg);transition:transform .15s}
+.st.zu .stk:after{transform:translateY(-2px) rotate(45deg)}.st.zu .bd>:not(h3){display:none}.st.zu{padding-bottom:18px}.st.zu h3{margin-bottom:4px}.st .bd{flex:1;min-width:0}
 .no{flex:none;width:36px;height:36px;border-radius:18px;background:linear-gradient(120deg,#6b3fd4,#3b74d6);color:#fff;display:flex;align-items:center;justify-content:center}
 .fold{margin-top:18px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.fold>summary{font-weight:700}.fold+.fold{margin-top:0;border-top:0}
 .baus{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
@@ -319,7 +321,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .beamer-qr{margin:0;text-align:center}.beamer-qr-box{background:#fff;padding:14px;border-radius:14px;line-height:0}.beamer-qr-box img,.beamer-qr-box canvas{width:min(32vh,320px)!important;height:auto!important;image-rendering:pixelated}.beamer-qr figcaption{color:var(--ink-2);font-size:clamp(.9rem,1.6vw,1.2rem);margin-top:.6rem}
 .beamer-line{display:flex;gap:6vw;justify-content:center;font-size:clamp(1.4rem,3vw,2.6rem);font-variant-numeric:tabular-nums}
 .beamer-gross{font-size:clamp(2rem,6vw,4.5rem);font-weight:800;text-align:center}
-@media (max-width:640px){.student-note b{display:block}.student-note i{display:none}.wrap{padding:18px 14px 60px}.st{flex-direction:column;gap:8px;padding:18px 16px}.brand-logo{width:60px;height:60px;border-radius:16px}.modes{display:flex}.modes button{padding:9px 11px;font-size:.95rem}.zl{grid-template-columns:44px 1fr}.zl>span{grid-column:2}.zuo{flex-direction:column;align-items:stretch}.zuo select{width:100%}.dlg{padding:12px}.dlg .box{padding:20px 18px}.top-in,.dock-in,.traymsg{padding-left:14px;padding-right:14px}.task{padding:18px 16px 20px}.q{font-size:1.4rem}.q.lang{font-size:1.08rem}}
+@media (max-width:640px){.student-note b{display:block}.student-note i{display:none}.wrap{padding:18px 14px 60px}.st{flex-direction:column;gap:8px;padding:18px 16px}.st.zu{flex-direction:row;gap:14px;padding:14px 16px}.brand-logo{width:60px;height:60px;border-radius:16px}.modes{display:flex}.modes button{padding:9px 11px;font-size:.95rem}.zl{grid-template-columns:44px 1fr}.zl>span{grid-column:2}.zuo{flex-direction:column;align-items:stretch}.zuo select{width:100%}.dlg{padding:12px}.dlg .box{padding:20px 18px}.top-in,.dock-in,.traymsg{padding-left:14px;padding-right:14px}.task{padding:18px 16px 20px}.q{font-size:1.4rem}.q.lang{font-size:1.08rem}}
 @media (max-width:520px){.bar{gap:7px}.bar .btn,.dock .btn{padding:9px 12px;font-size:.95rem}.early{font-size:.8rem;padding:6px 9px}}
 @media print{.noprint{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -2286,7 +2288,7 @@ function renderHome() {
     '<h2 class="sec-h">Neue Arbeit</h2><div class="modes" role="group" aria-label="Weg wählen">' +
     '<button type="button" data-m="neu">Mit KI erstellen</button><span class="mwi"><button type="button" data-m="vorlage">Aus Vorlage</button>' + infoKreis('i-vorlage', INFO_VORLAGE) + '</span><button type="button" data-m="sammlung">Aus Sammlung</button></div>' +
     '<div id="neu"></div><h2 class="sec-h" style="margin-top:40px">Meine Durchgänge</h2><div id="tests"><p class="muted">Wird geladen …</p></div></div>';
-  $$('.modes [data-m]').forEach(function (b) { b.addEventListener('click', function () { E.modus = b.getAttribute('data-m'); merke(); drawNeu(); }); });
+  $$('.modes [data-m]').forEach(function (b) { b.addEventListener('click', function () { E.modus = b.getAttribute('data-m'); if (E.zu) delete E.zu[1]; merke(); drawNeu(); }); });
   drawNeu(); drawTests();
 }
 function drawNeu() {
@@ -2294,9 +2296,15 @@ function drawNeu() {
   var box = $('#neu'); if (!box) return;
   if (E.modus === 'sammlung') { drawSammlung(box); return; }
   box.innerHTML = '<section class="st" id="s1"></section><section class="st" id="s2"></section><section class="st" id="s3" hidden></section><section class="st" id="s4" hidden></section>';
+  $$('.st', box).forEach(function (st) { st.classList.toggle('zu', !!(E.zu && E.zu[+st.id.slice(1)])); st.onclick = function (e) { if (e.target.closest('.stk, .no')) klappe(st); }; });
   drawS1(); drawS2(); drawS34();
 }
-function stKopf(n, t) { return '<b class="no" aria-hidden="true">' + n + '</b><div class="bd"><h3>' + t + '</h3>'; }
+/* Schritte lassen sich einklappen. E.zu merkt sich die zugeklappten, z. B. { 1: true } */
+function stKopf(n, t) { return '<b class="no" aria-hidden="true">' + n + '</b><div class="bd"><h3><button type="button" class="stk" aria-expanded="' + !(E.zu && E.zu[n]) + '">' + t + '</button></h3>'; }
+function klappe(st) {
+  var n = +st.id.slice(1), zu = !st.classList.contains('zu'); E.zu = E.zu || {}; if (zu) E.zu[n] = true; else delete E.zu[n]; merke();
+  st.classList.toggle('zu', zu); $('.stk', st).setAttribute('aria-expanded', !zu); if (!zu && n === 3) $$('textarea', st).forEach(passeHoehe);
+}
 
 /* Schritt 1: Vorgaben und Prompt */
 function punkteWahl(v) { var p = { darstellung: v.wahl.darstellung || 0 }; bausteine(v).forEach(function (b) { if (v.wahl[b.id]) p[b.bereich] = (p[b.bereich] || 0) + v.wahl[b.id]; }); return p; }
@@ -2400,7 +2408,7 @@ function leereArbeit() { E.q = null; E.ok = {}; E.textOk = false; E.id = null; E
 function uebernimmQuelle(obj, id, geprueft) {
   leereArbeit(); if (!FAECHER[str(obj.fach)]) obj.fach = E.v.fach; if (!obj.klasse) obj.klasse = E.v.klasse;
   E.q = obj; E.ok = geprueft || {}; E.textOk = !!(geprueft && geprueft._text); E.id = id || null; E.v.fach = str(obj.fach); E.v.klasse = klasseVon(obj); if (id) E.stand = stand();
-  merke(); drawNeu(); var s = $('#s3'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (E.zu) { delete E.zu[3]; delete E.zu[4]; } merke(); drawNeu(); var s = $('#s3'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function klasseVon(q) { return Math.max(5, Math.min(10, rund(ganz(q.klasse)) || 7)); }
 /* Vorgaben an eine Arbeit aus der Sammlung oder aus einer Datei anpassen */
@@ -2609,7 +2617,7 @@ function drawSammlung(box) {
       : '<p class="muted">Noch keine Arbeit gespeichert. Erstelle eine mit KI oder aus einer Vorlage.</p>';
     function hol(id) { return lk('sammlung_get', { id: id }); }
     $$('[data-auf]', el).forEach(function (b) { b.onclick = function () { frei(function () { b.disabled = true; hol(b.getAttribute('data-auf')).then(function (r) { var g = r.quelle.geprueft && typeof r.quelle.geprueft === 'object' ? r.quelle.geprueft : {}; delete r.quelle.geprueft; E.modus = 'neu'; vorgabenAus(r.quelle); uebernimmQuelle(r.quelle, r.id, Array.isArray(g) ? {} : g); }).catch(function (e) { b.disabled = false; zeigeFehler(e); }); }); }; });
-    $$('[data-var]', el).forEach(function (b) { b.onclick = function () { frei(function () { b.disabled = true; hol(b.getAttribute('data-var')).then(function (r) { delete r.quelle.geprueft; leereArbeit(); vorgabenAus(r.quelle); E.muster = r.quelle; E.wie = true; E.modus = 'variante'; merke(); drawNeu(); $('#s1').scrollIntoView({ behavior: 'smooth', block: 'start' }); }).catch(function (e) { b.disabled = false; zeigeFehler(e); }); }); }; });
+    $$('[data-var]', el).forEach(function (b) { b.onclick = function () { frei(function () { b.disabled = true; hol(b.getAttribute('data-var')).then(function (r) { delete r.quelle.geprueft; leereArbeit(); vorgabenAus(r.quelle); E.muster = r.quelle; E.wie = true; E.modus = 'variante'; if (E.zu) delete E.zu[1]; merke(); drawNeu(); $('#s1').scrollIntoView({ behavior: 'smooth', block: 'start' }); }).catch(function (e) { b.disabled = false; zeigeFehler(e); }); }); }; });
     $$('[data-dat]', el).forEach(function (b) { b.onclick = function () { hol(b.getAttribute('data-dat')).then(function (r) { downloadBlob('Grammarbeit ' + (str(r.quelle.textTitel) || str(r.quelle.titel) || 'Arbeit').replace(/[^A-Za-zÄÖÜäöüß0-9 ._-]+/g, '').trim() + '.json', new Blob([JSON.stringify(r.quelle, null, 2)], { type: 'application/json' })); }).catch(zeigeFehler); }; });
     $$('[data-del]', el).forEach(function (b) { b.onclick = function () { popup({ titel: 'Aus der Sammlung löschen?', html: '<p>Durchgänge und Ergebnisse bleiben erhalten.</p>', knoepfe: [{ text: 'Löschen', art: 'danger', fn: function () { lk('sammlung_delete', { id: b.getAttribute('data-del') }).then(function () { drawSammlung(box); }).catch(zeigeFehler); } }, { text: 'Abbrechen', art: 'sec' }] }); }; });
   }).catch(function (e) { var el = $('#sl'); if (el && !e.still) el.innerHTML = '<div class="notice err">' + esc(e.message) + '</div>'; });
