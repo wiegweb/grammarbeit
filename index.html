@@ -240,8 +240,9 @@ select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/s
 .ltext{margin-top:14px}.ltext[open]>summary span:first-child,.ltext:not([open])>summary span+span{display:none}.ltext>summary{border:1.5px solid var(--edge);border-radius:10px;padding:10px 14px;min-height:44px;color:var(--vio)}
 @media (orientation:landscape) and (min-width:960px){
   .work .wrap:has(.lese),.work:has(.lese) .top-in{max-width:1180px}
-  .task.lese{display:grid;grid-template-columns:1.2fr 1fr;gap:0 34px}.task.lese>.q,.task.lese>.how,.task.lese>.warnbox{grid-column:1/-1}.task.lese .sp-r{position:sticky;top:104px;align-self:start}.task.lese .opt{padding:9px 14px;margin-top:7px}
+  .task.lese{display:grid;grid-template-columns:1.2fr 1fr;gap:0 34px}.task.lese>.q,.task.lese>.how,.task.lese>.warnbox{grid-column:1/-1}.task.lese .sp-l,.task.lese .sp-r{position:sticky;top:104px;align-self:start}.task.lese .opt{padding:9px 14px;margin-top:7px}
 }
+.aus .luecken{line-height:1.45}.aus .luecken li{padding:0 0 10px 4px}.aus .luecken li+li{border-top:1px solid var(--rule);padding-top:12px}.aus .wg{display:block;margin:4px 0 0 -3px}
 /* ===== Lehrkraft ===== */
 .wrap.breit{max-width:1080px}
 .nav{display:flex;align-items:center;gap:6px 14px;margin-bottom:28px;flex-wrap:wrap}
@@ -648,7 +649,7 @@ function bausteine(v) {
     he('umformen', 'grammatik', 'Sätze umformen', 'rein grammatisch, ohne Zweck')]);
   /* Die drei Lückenformate stammen aus den bayerischen Jahrgangsstufentests */
   gr[3].info = 'z. B. Zeitform oder Bedeutung bestimmen'; gr[4].info = 'Wort in der richtigen Form in die Lücke tippen';
-  return [ip('lesen', 'ankreuzen', 'lesen', 'Leseverstehen', 'Fragen zum Text, Antworten ankreuzen')].concat(gr, [
+  return [ip('lesen', 'einsetzen', 'lesen', 'Leseverstehen', 'Aussagen prüfen: richtig, falsch, nicht im Text')].concat(gr, [
     ip('auswahl', 'einsetzen', 'grammatik', 'Auswählen', 'drei Möglichkeiten je Lücke, eine passt'),
     ip('fehler', 'einsetzen', 'grammatik', 'Fehler verbessern', 'falsche Formen in einem Text berichtigen'),
     he('schreiben', 'schreiben', 'Eigene Textproduktion', 'z. B. E-Mail, Bericht, Dialog'),
@@ -662,7 +663,7 @@ function startAuswahl(v) {
   var de = v.fach === 'Deutsch';
   if (v.art === 'kurz') return de ? { markieren: 4, zuordnen: 6, ankreuzen: 4, begruenden: 6, darstellung: 0 } : { einsetzen: 10, auswahl: 4, schreiben: 6, darstellung: 0 };
   return de ? { markieren: 6, ankreuzen: 4, zuordnen: 6, ueberarbeiten: 24, begruenden: 8, darstellung: 12 }
-    : v.klasse <= 6 ? { lesen: 8, einsetzen: 12, auswahl: 8, schreiben: 12, darstellung: 20 }
+    : v.klasse <= 6 ? { lesen: 8, einsetzen: 10, auswahl: 8, schreiben: 14, darstellung: 20 }
     : v.klasse <= 8 ? { lesen: 8, einsetzen: 10, auswahl: 6, schreiben: 14, darstellung: 22 }
     : { lesen: 8, einsetzen: 8, schreiben: 18, darstellung: 26 };
 }
@@ -791,7 +792,10 @@ function grundlageHtml(v) {
  * ENGLISCH: Was amtliche Tests je Schwerpunkt prüfen. Nur Verweise und eigene Zusammenfassungen, keine fremden Aufgaben.
  * Ausgewertet am 23.12.2026:
  *   ISB: Jahrgangsstufentests für bayerische Gymnasien, Klasse 6 (2017–2019), 7 (2021–2026) und 10 (2017–2026, dort sind nur die Lösungen veröffentlicht)
+ *   Ganze Klassenarbeiten: ISB, Muster-Schulaufgabe für Klasse 5 oder 6 (2017) · LISUM Berlin-Brandenburg, Klassenarbeit für Klasse 8 (2012)
+ *   Zentrale Prüfung Klasse 10 in NRW: Vorgaben für das Gymnasium (2027) und Informationen (2026) · Berlin: Fachbrief Moderne Fremdsprachen Nr. 13 (2023), S. 6–11
  *   QUA-LiS NRW: Beispiel-Lehrplan Englisch (2020), S. 9–33 und 36–41 · Fachaufsicht NRW: Empfehlungen zur Leistungsbewertung in den modernen Fremdsprachen (2020)
+ * Lückendichte: 15 amtliche Lückentexte aus 2017 bis 2026 haben etwa 11 bis 18 Wörter je Lücke.
  * l: Fälle für die Lücken (ein Text oder je Stufe) · f: typische Fehler · a: Schreibanlass, der die Form von selbst verlangt
  * u: Unterrichtsvorhaben im Beispiel-Lehrplan [Klasse, Seite, Thema] · q: Fundstellen [Test, Seite, was dort zu sehen ist]
  * ===================================================================== */
@@ -866,6 +870,12 @@ var ETHEMA = { 5: 'getting to know each other, my week, my new school, free time
   9: 'digital media, life in Australia, youth literature, migration', 10: 'learning abroad, advertising, taking action, English around the globe' };
 /* Umfang der Schreibaufgabe in Wörtern: Erfahrungswerte, NRW nennt keine Zahlen. Zum Vergleich verlangen die Tests des ISB zu Beginn von Klasse 6 etwa 100, von Klasse 7 etwa 140 und von Klasse 10 etwa 170 Wörter. */
 var EWORTE = { 5: [60, 80], 6: [80, 100], 7: [100, 120], 8: [120, 140], 9: [150, 180], 10: [200, 250] };
+/* Ganze Klassenarbeiten und Prüfungsvorgaben zum Vergleichen */
+var EGANZ = {
+  5: ['ISB Bayern, ganze Klassenarbeit für Klasse 5 oder 6 (2017), S. 3–5', 'https://www.lehrplanplus.bayern.de/sixcms/media.php/71/GYM_E_5_Leistungsmessung.pdf#page=3', 'ein Dialog mit 15 Lücken, Sprachmittlung, Lösungen und Bewertung'],
+  7: ['LISUM Berlin-Brandenburg, ganze Klassenarbeit für Klasse 8 (2012), S. 2–5', 'https://bildungsserver.berlin-brandenburg.de/fileadmin/bbb/unterricht/unterrichtsentwicklung/Individualisierung_des_Lernens/Diff.Klassenarbeit_E_Modell_1_20.03.12.pdf#page=2', 'zehn Aussagen zum Text, E-Mail beantworten, Bewertung'],
+  9: ['Zentrale Prüfung Klasse 10 in NRW, Vorgaben für das Gymnasium (2027), S. 2–3', 'https://www.standardsicherung.schulministerium.nrw.de/system/files/media/document/file/vorgaben_e27_gym.pdf#page=2', 'Aufgabenformate, die auch in Klassenarbeiten der 9 und 10 vorkommen sollen']
+};
 function jeStufe(x, klasse) { if (!x || typeof x === 'string') return x || ''; var k = Object.keys(x).map(Number).sort(function (a, b) { return a - b; }), da = k.filter(function (n) { return n <= stufe(klasse); }); return x[da.length ? da[da.length - 1] : k[0]]; }
 /* Angaben zum Schwerpunkt, passend zur Klasse; bei unbekanntem Schwerpunkt leer */
 function englisch(v) {
@@ -874,13 +884,13 @@ function englisch(v) {
 }
 function isbTest(x) { var t = x[0].split('-'); return ['ISB Bayern, Klasse ' + t[0] + ' (20' + t[1] + '), ' + (t[0] === '10' ? 'Lösungen S. ' : 'S. ') + x[1], ISBE + ETEST[x[0]] + '.pdf#page=' + parseInt(x[1], 10), x[2]]; }
 function englischQuellen(v) {
-  var x = englisch(v), r = x.u ? [['Beispiel-Lehrplan NRW, S. ' + x.u[1], NAVI + 'g9_e_silp_2020_01_31.pdf#page=' + x.u[1], 'der Schwerpunkt im Unterricht von Klasse ' + x.u[0] + ', Thema „' + x.u[2] + '“']] : [];
+  var x = englisch(v), r = [EGANZ[v.klasse <= 6 ? 5 : v.klasse <= 8 ? 7 : 9]].concat(x.u ? [['Beispiel-Lehrplan NRW, S. ' + x.u[1], NAVI + 'g9_e_silp_2020_01_31.pdf#page=' + x.u[1], 'der Schwerpunkt im Unterricht von Klasse ' + x.u[0] + ', Thema „' + x.u[2] + '“']] : []);
   r = r.concat((x.q || [['7-26', '5–6', 'Grundwort in die richtige Form bringen, danach drei Möglichkeiten je Lücke'], ['7-25', '4', 'Fehler im Text verbessern']]).filter(function (y) { return v.klasse < 9 || y[0] !== '10-26'; }).map(isbTest));
   return r.concat([v.klasse >= 9 ? ['ISB Bayern, Klasse 10 (2026), S. 5', ISBE + '2026/2311_2026_10_E_AUFGABEN.pdf#page=5', 'Sprachmittlung: Artikel mit etwa 170 Wörtern'] : isbTest(['7-26', '7', 'E-Mail mit drei Inhaltspunkten, etwa 140 Wörter']),
-    ['Lösungen dazu, S. 3–' + (v.klasse >= 9 ? 6 : 5), ISBE + '2026/2311_2026_' + (v.klasse >= 9 ? 10 : 7) + '_E_LOESUNG.pdf#page=3', 'geprüfte Regel je Lücke, Bewertung nach Inhalt und Sprache'], ['IQB, Aufgaben aus VERA-8 Englisch', IQBS + 'vera-8-englisch/', 'Lesen und Hören, mit Lösungen']]);
+    ['Lösungen dazu, S. 3–' + (v.klasse >= 9 ? 6 : 5), ISBE + '2026/2311_2026_' + (v.klasse >= 9 ? 10 : 7) + '_E_LOESUNG.pdf#page=3', 'geprüfte Regel je Lücke, Bewertung nach Inhalt und Sprache']]);
 }
 /* Nur Adressen von Ministerien und Landesinstituten gelten als amtlich */
-var AMTSSEITEN = ['iqb.hu-berlin.de', 'isb.bayern.de', 'km.bayern.de', 'qua-lis.nrw.de', 'schulministerium.nrw', 'schulministerium.nrw.de', 'schulentwicklung.nrw.de', 'lehrplannavigator.nrw.de', 'kmk.org', 'nibis.de', 'mk.niedersachsen.de', 'schule-bw.de', 'lehrerfortbildung-bw.de', 'ibbw-bw.de', 'km-bw.de', 'bildung-lsa.de', 'berlin-brandenburg.de', 'brandenburg.de', 'berlin.de', 'hessen.de', 'hamburg.de', 'bremen.de', 'rlp.de', 'saarland.de', 'sachsen.de', 'schleswig-holstein.de', 'bildung-mv.de', 'regierung-mv.de', 'schulportal-thueringen.de', 'thueringen.de', 'sachsen-anhalt.de'];
+var AMTSSEITEN = ['iqb.hu-berlin.de', 'isb.bayern.de', 'lehrplanplus.bayern.de', 'km.bayern.de', 'qua-lis.nrw.de', 'schulministerium.nrw', 'schulministerium.nrw.de', 'schulentwicklung.nrw.de', 'lehrplannavigator.nrw.de', 'kmk.org', 'nibis.de', 'mk.niedersachsen.de', 'schule-bw.de', 'lehrerfortbildung-bw.de', 'ibbw-bw.de', 'km-bw.de', 'bildung-lsa.de', 'berlin-brandenburg.de', 'brandenburg.de', 'berlin.de', 'hessen.de', 'hamburg.de', 'bremen.de', 'rlp.de', 'saarland.de', 'sachsen.de', 'schleswig-holstein.de', 'bildung-mv.de', 'regierung-mv.de', 'schulportal-thueringen.de', 'thueringen.de', 'sachsen-anhalt.de'];
 function istAmtlich(link) { var m = /^https?:\/\/([^\/?#:]+)/i.exec(String(link || '')), h = m ? m[1].toLowerCase() : ''; return !!h && AMTSSEITEN.some(function (d) { return h === d || h.slice(-d.length - 1) === '.' + d; }); }
 
 /* ----- Info-Fenster ----- */
@@ -902,8 +912,9 @@ function infoVorgabenHtml(fach) {
     '<ul class="lst"><li><b>' + (F ? 'Klasse 5 bis 8' : 'Klasse 7 und 8') + ':</b> Schreiben und dazu eine weitere Teilkompetenz oder Grammatik (oder beides).</li><li><b>Klasse 9 und 10:</b> Schreiben und dazu mindestens eine weitere Teilkompetenz. Grammatik nur zusätzlich.</li></ul>' +
     '<p style="margin-top:8px">Weitere Teilkompetenzen sind Leseverstehen, Hörverstehen, Sprachmittlung und Sprechen.' + (F ? '' : ' Für Französisch als dritte Fremdsprache gilt dasselbe wie in Klasse 9 und 10.') + '</p>' +
     '<p style="margin-top:8px">Beim Schreiben wiegt die sprachliche Leistung mehr als die inhaltliche. Deshalb gibt es dafür eigene Punkte.</p>' +
-    (F ? '<h4>So sind amtliche Arbeiten aufgebaut</h4><ul class="lst"><li><b>Klasse 5 bis 8, eine Stunde:</b> meist drei Teile: Lesen oder Sprachmittlung, Grammatik, Schreiben.</li><li><b>Klasse 9 und 10, bis zu zwei Stunden:</b> zwei Teile, z. B. Lesen und eine Stellungnahme. Das Schreiben zählt am meisten.</li>' +
-      '<li><b>Grammatik im Zusammenhang:</b> immer ein ganzer Text, nie lose Sätze. Jede Lücke zählt einen Punkt und prüft eine andere Regel. In den bayerischen Tests wechseln drei Formate: Form einsetzen, aus drei Möglichkeiten wählen, Fehler verbessern. Alle drei findest du in Schritt 1.</li>' +
+    (F ? '<h4>So sind amtliche Arbeiten aufgebaut</h4><ul class="lst"><li><b>Klasse 5 bis 8, eine Stunde:</b> meist drei Teile: Lesen oder Sprachmittlung, Grammatik, Schreiben.</li><li><b>Klasse 9 und 10, bis zu zwei Stunden:</b> zwei Teile, z. B. Lesen und Schreiben. Das Schreiben zählt am meisten. Wie in der Zentralen Prüfung (ZP 10) geht es vom Text aus: Inhalt sichern, Text untersuchen, Stellung nehmen oder gestalten.</li>' +
+      '<li><b>Lesen mit eindeutigen Lösungen:</b> Aussagen zum Text sind <i>right</i>, <i>wrong</i> oder <i>not in the text</i>. „Wrong“ gilt nur, wenn der Text etwas anderes sagt.</li>' +
+      '<li><b>Grammatik im Zusammenhang:</b> immer ein ganzer Text, nie lose Sätze. Auf etwa 11 bis 18 Wörter kommt eine Lücke. Jede zählt einen Punkt und prüft eine andere Regel. In den bayerischen Tests wechseln drei Formate: Form einsetzen, aus drei Möglichkeiten wählen, Fehler verbessern. Alle drei findest du in Schritt 1.</li>' +
       '<li><b>Schreiben mit Anlass:</b> meist eine E-Mail an eine bestimmte Person. Zwei bis drei Inhaltspunkte verlangen verschiedene Zeitformen von selbst, z. B. ein Erlebnis vom letzten Jahr und ein Plan für nächste Woche.</li></ul>' : '') +
     '<h4>Wie oft im Schuljahr?</h4><ul class="lst"><li><b>Klassenarbeit:</b> ' + (F ? 'In Klasse 5 bis 8 passt der Aufbau zu fast jeder Arbeit.' : 'Mit Schreiben, Leseverstehen und sprachlichen Mitteln passt der Aufbau zu vielen Arbeiten.') + '</li><li><b>Schriftliche Übung:</b> kurz und öfter. Sie zählt zu den sonstigen Leistungen und darf allein Grammatik und Wortschatz prüfen.</li><li><b>Probearbeit:</b> vor jeder Arbeit, ohne Note.</li><li><b>Variante aus der Sammlung:</b> für Parallelklassen und Nachschreibtermine.</li></ul>' +
     (F ? '<div class="bsp nein"><b>Rein grammatisch</b><p>Put the verbs into the simple past.</p></div><div class="bsp ja"><b>Funktional eingebettet</b><p>You are back from your class trip to London. Write an e-mail to your friend Sam (about 120 words). Tell him what you did, describe one thing that went wrong and explain how it ended.</p></div>'
@@ -934,22 +945,25 @@ function wortzahl(s) { s = String(s || '').trim(); return s ? s.split(/\s+/).len
 function istThema(t) { t = String(t || '').trim(); return !!t && t.indexOf('\n') < 0 && wortzahl(t) <= 15; }
 function eigenerText(v) { var t = String(v.text || '').trim(); return t && !istThema(t) ? t : ''; }
 
-/* Fremdsprachen: ein Beispiel je Lückenformat */
+/* Fremdsprachen: ein Beispiel je Format am iPad */
 var LBSP = {
   Englisch: {
-    einsetzen: '{"nr":"5","typ":"einsetzen","bereich":"grammatik","afb":1,"auftrag":"Complete Sam’s diary entry. Put the words in brackets into the correct form.","punkte":2,"saetze":[{"text":"Yesterday we ___ (visit) the Tower, but we ___ (not see) any ravens.","luecken":[["visited"],["didn’t see","did not see"]],"prueft":["regelmäßige Form","Verneinung mit did"]}]}',
-    auswahl: '{"nr":"6","typ":"einsetzen","bereich":"grammatik","afb":1,"auftrag":"Complete Mia’s answer. Choose the right words.","punkte":1,"saetze":[{"text":"I ___ (never was / have never been / never have been) to London.","luecken":[["have never been"]],"prueft":["present perfect mit never, Wortstellung"]}]}',
-    fehler: '{"nr":"7","typ":"einsetzen","bereich":"grammatik","afb":2,"auftrag":"All the words in brackets are wrong. Write them correctly.","punkte":1,"saetze":[{"text":"Last year my cousin ___ (has moved) to Leeds.","luecken":[["moved"]],"prueft":["simple past nach last year"]}]}'
+    lesen: '{"nr":"1","typ":"einsetzen","bereich":"lesen","afb":1,"auftrag":"Are these statements right, wrong or not in the text?","punkte":2,"saetze":[{"text":"Nobody thought that Ben could win. ___ (right / wrong / not in the text)","luecken":[["right"]],"prueft":["Abschnitt 2: “no one gave him a chance”"]},{"text":"Ben trained with his sister. ___ (right / wrong / not in the text)","luecken":[["not in the text"]],"prueft":["Der Text nennt nur Bens Trainer."]}]}',
+    einsetzen: '{"nr":"5","typ":"einsetzen","bereich":"grammatik","afb":1,"auftrag":"Complete Sam’s diary entry. Put the words in brackets into the correct form.","punkte":2,"saetze":[{"text":"Yesterday was our second day in London. In the morning we ___ (visit) the Tower, but we ___ (not see) any ravens because it was raining.","luecken":[["visited"],["didn’t see","did not see"]],"prueft":["regelmäßige Form","Verneinung mit did"]}]}',
+    auswahl: '{"nr":"6","typ":"einsetzen","bereich":"grammatik","afb":1,"auftrag":"Complete Mia’s answer. Choose the right words.","punkte":1,"saetze":[{"text":"Your trip sounds great! I ___ (never was / have never been / never have been) to London, but my sister goes there every summer.","luecken":[["have never been"]],"prueft":["present perfect mit never, Wortstellung"]}]}',
+    fehler: '{"nr":"7","typ":"einsetzen","bereich":"grammatik","afb":2,"auftrag":"All the words in brackets are wrong. Write them correctly.","punkte":1,"saetze":[{"text":"Not everyone in my family lives in Manchester now. Last year my cousin ___ (has moved) to Leeds because of her new job.","luecken":[["moved"]],"prueft":["simple past nach last year"]}]}'
   },
   Französisch: {
-    einsetzen: '{"nr":"5","typ":"einsetzen","bereich":"grammatik","afb":1,"auftrag":"Complète le message de Léa. Mets les mots entre parenthèses à la bonne forme.","punkte":2,"saetze":[{"text":"Hier, nous ___ (visiter) le Louvre, mais nous ___ (ne pas voir) la Joconde.","luecken":[["avons visité"],["n’avons pas vu"]],"prueft":["passé composé mit avoir","Stellung der Verneinung"]}]}',
-    auswahl: '{"nr":"6","typ":"einsetzen","bereich":"grammatik","afb":1,"auftrag":"Complète la réponse de Tom. Choisis la bonne solution.","punkte":1,"saetze":[{"text":"Samedi, je ___ (suis allé / ai allé / vais allé) au cinéma.","luecken":[["suis allé"]],"prueft":["aller mit être"]}]}',
-    fehler: '{"nr":"7","typ":"einsetzen","bereich":"grammatik","afb":2,"auftrag":"Les mots entre parenthèses sont faux. Écris la bonne forme.","punkte":1,"saetze":[{"text":"Hier, mes copines ___ (sont allé) à la piscine.","luecken":[["sont allées"]],"prueft":["Angleichung mit être"]}]}'
+    lesen: '{"nr":"1","typ":"einsetzen","bereich":"lesen","afb":1,"auftrag":"Vrai, faux ou pas dans le texte ? Choisis la bonne réponse.","punkte":2,"saetze":[{"text":"Personne ne croit que Ben va gagner. ___ (vrai / faux / pas dans le texte)","luecken":[["vrai"]],"prueft":["Abschnitt 2: « il n’a aucune chance »"]},{"text":"Ben s’entraîne avec sa sœur. ___ (vrai / faux / pas dans le texte)","luecken":[["pas dans le texte"]],"prueft":["Der Text nennt nur Bens Trainer."]}]}',
+    einsetzen: '{"nr":"5","typ":"einsetzen","bereich":"grammatik","afb":1,"auftrag":"Complète le message de Léa. Mets les mots entre parenthèses à la bonne forme.","punkte":2,"saetze":[{"text":"Hier, c’était notre deuxième jour à Paris. Le matin, nous ___ (visiter) le Louvre, mais nous ___ (ne pas voir) la Joconde parce qu’il y avait trop de monde.","luecken":[["avons visité"],["n’avons pas vu"]],"prueft":["passé composé mit avoir","Stellung der Verneinung"]}]}',
+    auswahl: '{"nr":"6","typ":"einsetzen","bereich":"grammatik","afb":1,"auftrag":"Complète la réponse de Tom. Choisis la bonne solution.","punkte":1,"saetze":[{"text":"Quelle bonne idée ! Samedi dernier, je ___ (suis allé / ai allé / vais allé) au cinéma avec mon petit frère.","luecken":[["suis allé"]],"prueft":["aller mit être"]}]}',
+    fehler: '{"nr":"7","typ":"einsetzen","bereich":"grammatik","afb":2,"auftrag":"Les mots entre parenthèses sont faux. Écris la bonne forme.","punkte":1,"saetze":[{"text":"Il a fait très chaud à Lyon cette semaine. Hier, mes copines ___ (sont allé) à la piscine avec leur mère.","luecken":[["sont allées"]],"prueft":["Angleichung mit être"]}]}'
   }
 };
 /* Beispiele für das Format. „afb“ = Anforderungsbereich, nur für die Lehrkraft */
 function formatFuer(typen, fach) {
   var de = fach === 'Deutsch', f = [];
+  if (typen.aussagen && !de) f.push('einsetzen mit dem Bereich „lesen“ – Aussagen zum Text prüfen:\n' + LBSP[fach].lesen + '\n- Jede Aussage endet mit der Lücke und denselben drei Möglichkeiten. Die Lernenden tippen eine an. „prueft“ nennt den Beleg mit Abschnitt. Er erscheint nur bei den Lösungen.');
   if (typen.markieren) f.push('markieren – Formen im Text finden:\n{"nr":"1","typ":"markieren","bereich":"grammatik","afb":1,"auftrag":"Markiere in Abschnitt 1 alle Passivformen.","abschnitt":1,"einheit":"Passivform","einheitMehrzahl":"Passivformen","punkte":2,"loesungen":[{"name":"Präteritum Passiv","woerter":"wurde … entwickelt","pflicht":["wurde","entwickelt"]}],"grenzfaelle":[{"woerter":"war … bekannt","hinweis":"kein Passiv, aber leicht zu verwechseln"}],"keineLoesung":[{"woerter":"ließ sich … anfangen","hinweis":"Ersatzform, kein Passiv"}]}\n- „woerter“: genau wie im Text, Auslassung mit … . „pflicht“: die Wörter, ohne die die Lösung nicht gilt.\n- Die Lernenden tippen jedes Wort einzeln an. Bei Nebensätzen und langen Satzgliedern lässt du deshalb nur Anfang und Ende markieren, z. B. Konjunktion und gebeugte Verbform („weil … verlieren“), und sagst das im Auftrag.\n- „grenzfaelle“ und „keineLoesung“ nur, wenn es solche Stellen gibt.');
   var al = typen.ankreuzen === 'lesen';
   if (typen.ankreuzen) f.push('ankreuzen – mehrere Antworten:\n{"nr":"2","typ":"ankreuzen","bereich":"' + (al ? 'lesen' : 'grammatik') + '","afb":' + (al ? 1 : 2) + ',"auftrag":"' + (!al ? 'Welche Aussagen über … treffen zu?' : fach === 'Englisch' ? 'Which statements are true according to the text?' : 'Quelles phrases sont vraies d’après le texte ?') + '","punkte":3,"optionen":[{"text":"…","richtig":false},{"text":"…","richtig":true},{"text":"…","richtig":true},{"text":"…","richtig":false},{"text":"…","richtig":true},{"text":"…","richtig":false}]}\n- 5 bis 7 Antworten, davon 2 bis 4 richtig. Eine falsche Antwort kostet Punkte. Deshalb müssen falsche Antworten eindeutig falsch sein.');
@@ -958,11 +972,11 @@ function formatFuer(typen, fach) {
       : '{"nr":"4","typ":"zuordnen","bereich":"grammatik","afb":2,"auftrag":"Qu’est-ce que chaque passage exprime ? Une réponse peut servir deux fois. Une réponse est de trop.","kategorieName":"Sens","kategorien":["action passée","action en cours","projet","habitude"],"punkte":4,"stellen":[{"abschnitt":2,"text":"nous allons visiter le musée","form":"allons visiter","loesung":"projet"}]}') + '\n- „text“: zusammenhängende Wörter genau wie im Text (Satz oder Teilsatz), ohne Auslassung. Die Stellen dürfen sich nicht überschneiden.'
     : 'zuordnen – markierte Textstellen bestimmen:\n{"nr":"4","typ":"zuordnen","bereich":"grammatik","afb":2,"auftrag":"Bestimme die Zeitform der Passivformen. Nicht alle Zeitformen kommen vor.","kategorieName":"Zeitform","kategorien":["Präsens","Präteritum","Perfekt","Plusquamperfekt"],"punkte":4,"stellen":[{"abschnitt":2,"text":"Erst Jahre später wurde eine Verwendung gefunden","form":"wurde … gefunden","loesung":"Präteritum"}]}\n- „text“: zusammenhängende Wörter genau wie im Text (Satz oder Teilsatz), ohne Auslassung. Die Stellen dürfen sich nicht überschneiden.');
   if (typen.einsetzen && de) f.push('einsetzen – Wort oder Form in Lücken tippen:\n{"nr":"5","typ":"einsetzen","bereich":"grammatik","afb":1,"auftrag":"Setze das Verb im Passiv Präteritum ein.","punkte":2,"saetze":[{"text":"Der Kleber ___ 1968 ___. (entwickeln)","luecken":[["wurde"],["entwickelt"]]}]}\n- Jede Lücke sind drei Unterstriche. „luecken“: je Lücke eine Liste mit allen richtigen Schreibweisen.');
-  if (typen.einsetzen && !de) f.push('einsetzen – Lücken in einem zusammenhängenden Text. Die Vorgabe steht in Klammern direkt hinter der Lücke:\n' + ['einsetzen', 'auswahl', 'fehler'].filter(function (k) { return typen[k === 'einsetzen' ? 'form' : k]; }).map(function (k) { return LBSP[fach][k]; }).join('\n') +
+  if (typen.einsetzen && !de) f.push('einsetzen mit dem Bereich „grammatik“ – Lücken in einem zusammenhängenden Text. Die Vorgabe steht in Klammern direkt hinter der Lücke:\n' + ['einsetzen', 'auswahl', 'fehler'].filter(function (k) { return typen[k === 'einsetzen' ? 'form' : k]; }).map(function (k) { return LBSP[fach][k]; }).join('\n') +
     '\n- Jede Lücke sind drei Unterstriche. „luecken“: je Lücke eine Liste mit allen richtigen Schreibweisen' + (fach === 'Englisch' ? ' (auch Kurzformen wie didn’t und did not)' : '') + '. „prueft“: je Lücke die geprüfte Regel in wenigen Worten auf Deutsch. Sie erscheint nur bei den Lösungen.' +
     (typen.auswahl ? '\n- Auswählen: drei Möglichkeiten je Lücke, getrennt durch Schrägstriche. „luecken“ wiederholt die richtige Wort für Wort.' : '') + (typen.fehler ? '\n- Fehler verbessern: In der Klammer steht eine falsche Form, wie Lernende sie wirklich schreiben. Der Auftrag sagt, dass alle Formen in Klammern falsch sind.' : ''));
   if (typen.heft) f.push('heft – schriftlich auf Papier, die Lehrkraft korrigiert:\n' + (de ? '{"nr":"6","typ":"heft","bereich":"ueberarbeiten","afb":3,"auftrag":"…","abschnitte":[3],"material":"","punkte":8,"loesung":"vollständige Musterlösung","kriterien":[{"text":"stellt den Vorgang in den Mittelpunkt","punkte":4},{"text":"…","punkte":4}]}\n- „bereich“: ueberarbeiten (für einen Zweck), schreiben (eigener Text), begruenden (Wirkung oder Änderung erklären) oder grammatik (Umformen ohne Zweck).'
-    : '{"nr":"8","typ":"heft","bereich":"schreiben","afb":3,"auftrag":"…","abschnitte":[],"material":"","punkte":8,"loesung":"vollständige Musterlösung","kriterien":[{"text":"…","punkte":4},{"text":"…","punkte":4}]}\n- „bereich“: schreiben, mittlung, hoeren, lesen, sprechen oder grammatik.') + '\n- „abschnitte“: Abschnitte, die dabei angezeigt werden (leer = keine). „material“: Zusatztext, z. B. eine Fassung zum Überarbeiten oder ein Ausgangstext.\n- Die Punkte der Kriterien ergeben zusammen die Punkte der Aufgabe.');
+    : '{"nr":"8","typ":"heft","bereich":"schreiben","afb":3,"auftrag":"…","abschnitte":[],"material":"","punkte":8,"loesung":"vollständige Musterlösung","kriterien":[{"text":"…","punkte":4},{"text":"…","punkte":4}]}\n- „bereich“: schreiben, mittlung, hoeren, lesen, sprechen oder grammatik.') + '\n- „abschnitte“: Abschnitte, die dabei angezeigt werden (leer = keine). „material“: Zusatztext, z. B. ' + (de ? 'eine Fassung zum Überarbeiten oder ein Ausgangstext' : 'eine Nachricht zum Beantworten, ein deutscher Ausgangstext oder eine Schreibhilfe') + '.\n- Die Punkte der Kriterien ergeben zusammen die Punkte der Aufgabe.');
   return f.join('\n\n');
 }
 /* Was der Kernlehrplan für diese Klassenstufe verlangt */
@@ -978,12 +992,14 @@ function funktionalText(v, typen) {
     '\n- Nicht so (rein grammatisch): „Überarbeite den Text, indem du die Aktivformulierungen ins Passiv setzt.“\n- Sondern so (funktional): „Überarbeite den Text so, dass die beschriebenen Vorgänge und nicht die handelnden Personen im Mittelpunkt stehen. Formuliere dazu die entsprechenden Aktivsätze ins Passiv um.“\n- Oder mit eigener Entscheidung: „Überarbeite den Text für ein Schülerlexikon. Entscheide, an welchen Stellen Aktiv und an welchen Passiv sinnvoll ist. Achte auf eine sachliche, verständliche und abwechslungsreiche Darstellung. Begründe anschließend drei deiner Entscheidungen.“\nAufgaben mit dem Bereich „begruenden“ verlangen, einzelne Änderungen mit ihrer Wirkung und mit Fachbegriffen zu erklären.' +
     '\nDer Text zum Überarbeiten behandelt dasselbe Thema und schließt inhaltlich an den Sachtext an. Seine Schwächen passen zum Schwerpunkt und sind echte Schwächen für den genannten Zweck. ' + (v.modus !== 'neu' ? '' : 'Er steht unter „material“ und hat ' + (klasse <= 6 ? '60 bis 100' : klasse <= 8 ? '90 bis 140' : '120 bis 180') + ' Wörter. ' + (eigenerText(v) ? 'Hat ein Abschnitt des vorgegebenen Textes passende Schwächen, nimm stattdessen diesen. ' : '')) +
     (klasse <= 6 ? 'In Klasse 5 und 6 nennst du die Kriterien für die Überarbeitung im Auftrag.' : klasse <= 8 ? 'In Klasse 7 und 8 gibst du Ziel und Adressat vor. Einen Teil der Entscheidungen treffen die Lernenden selbst.' : 'In Klasse 9 und 10 untersuchen die Lernenden erst die sprachlichen Schwächen, überarbeiten dann und begründen ihre Änderungen.');
-  var E = fach === 'Englisch', ns = stufe(klasse), nv = FAECHER[fach].niveau[ns], anlass = englisch(v).a, w = kurzA ? (klasse <= 6 ? [20, 30] : [30, 50]) : E ? EWORTE[klasse] : null, mittlung = typen && typen.mittlung;
+  var E = fach === 'Englisch', ns = stufe(klasse), nv = FAECHER[fach].niveau[ns], anlass = englisch(v).a, zp = E && !kurzA && klasse >= 9, w = kurzA ? (klasse <= 6 ? [20, 30] : [30, 50]) : E ? EWORTE[klasse] : null, mittlung = typen && typen.mittlung;
   return (ka ? 'Laut Kernlehrplan ' + fach + ' (Gymnasium NRW) gehört Schreiben in jede Klassenarbeit. ' + (klasse >= 9 ? 'In Klasse 9 und 10 kommt mindestens eine weitere Teilkompetenz dazu, Grammatik ist nur zusätzlich möglich. ' : 'Dazu kommt eine weitere Teilkompetenz oder die Überprüfung sprachlicher Mittel. ') : kurzA ? 'Eine schriftliche Übung zählt zu den sonstigen Leistungen und dauert höchstens 20 Minuten. Grammatik und Wortschatz dürfen im Mittelpunkt stehen. Sie werden aber in einer sinnvollen Situation gebraucht, nicht in losen Einzelsätzen abgefragt. ' : '') +
-    'Alle Aufgaben stehen unter einem gemeinsamen thematischen Dach, das zum Text passt. Text, Lücken und Schreibaufgabe gehören zur selben Situation, erzählen aber jeweils etwas Neues. So hilft Abschreiben nicht.\nDie Schreibaufgabe nennt Situation, Adressat, Textsorte und Wortzahl' + (w ? ' (' + w[0] + ' bis ' + w[1] + ' Wörter)' : '') + (kurzA ? '' : ' und gibt drei Inhaltspunkte vor. Jeder Punkt beginnt mit einem Verb (z. B. ' + (E ? 'tell, describe, explain' : 'raconte, décris, explique') + ') und lässt Raum für eigene Ideen') +
-    '. Der Schwerpunkt wird darin gebraucht, aber nicht abgefragt' + (kurzA ? '.' : ': Die Inhaltspunkte verlangen ihn von selbst.') + (anlass && !kurzA ? ' Passender Anlass: ' + anlass + '.' : '') +
-    (!E || kurzA ? '' : klasse <= 6 ? ' In Klasse 5 und 6 steht unter „material“ eine Hilfe, z. B. Stichworte oder der erste Satz.' : klasse >= 9 ? ' In Klasse 9 und 10 passt auch eine Stellungnahme oder ein Text in anderer Form, z. B. eine Szene als Tagebucheintrag.' : '') + '\n- Nicht so: ' + (E ? '„Put the verbs into the simple past.“' : '„Mets les verbes au passé composé.“') + '\n- Sondern so: ' + (E ? '„You are back from your class trip to London. Write an e-mail to your friend Sam (about ' + w[1] + ' words). Tell him what you did' + (kurzA ? ' and what went wrong' : ', describe one thing that went wrong and explain how it ended') + '.“' : '„Tu rentres de vacances. Écris un e-mail à ton corres (' + (w ? w[1] : 100) + ' mots environ). Raconte ce que tu as fait' + (kurzA ? ' et ce qui n’a pas marché' : ', décris un moment drôle et explique ce qui n’a pas marché') + '.“') +
-    (mittlung ? '\nSprachmittlung: Unter „material“ steht ein deutscher Text, z. B. ein Flyer, eine Einladung oder ein Zeitungsbericht. Er hat ' + (klasse <= 6 ? '60 bis 100' : klasse <= 8 ? '80 bis 130' : '150 bis 250') + ' Wörter und enthält mehr, als gebraucht wird. Der Auftrag nennt Situation, Adressat, Textsorte und Wortzahl. Die Lernenden geben nur weiter, was der Adressat braucht. Sie übersetzen nicht Wort für Wort und erklären, was er nicht kennen kann.' : '') +
+    'Alle Aufgaben stehen unter einem gemeinsamen thematischen Dach, das zum Text passt. Text, Lücken und Schreibaufgabe gehören zur selben Situation, erzählen aber jeweils etwas Neues. So hilft Abschreiben nicht.\n' +
+    (zp ? 'Die Schreibaufgabe geht vom Text aus und hat drei Teile wie in der Zentralen Prüfung am Ende der Klasse 10: a) den Inhalt zu einer Frage knapp zusammenfassen, b) etwas am Text untersuchen, z. B. wie eine Figur sich fühlt oder wie jemand überzeugen will, c) Stellung nehmen oder einen eigenen Text dazu schreiben, z. B. Tagebucheintrag, E-Mail oder anderes Ende. Jeder Teil nennt den Umfang (zusammen ' + w[0] + ' bis ' + w[1] + ' Wörter), Teil c) auch Textsorte und Adressat. Die Lückentexte bereiten thematisch und sprachlich darauf vor'
+      : 'Die Schreibaufgabe nennt Situation, Adressat, Textsorte und Wortzahl' + (w ? ' (' + w[0] + ' bis ' + w[1] + ' Wörter)' : '') + (kurzA ? '' : ' und gibt drei Inhaltspunkte vor. Jeder Punkt beginnt mit einem Verb (z. B. ' + (E ? 'tell, describe, explain' : 'raconte, décris, explique') + ') und lässt Raum für eigene Ideen')) +
+    '. Der Schwerpunkt wird darin gebraucht, aber nicht abgefragt' + (kurzA || zp ? '.' : ': Die Inhaltspunkte verlangen ihn von selbst.') + (anlass && !kurzA ? ' Passender Anlass' + (zp ? ' für Teil c)' : '') + ': ' + anlass + '.' : '') +
+    (!E || kurzA || zp ? '' : ' Passend ist auch, eine kurze Nachricht mit drei Fragen zu beantworten. Die Nachricht steht dann unter „material“.' + (klasse <= 6 ? ' In Klasse 5 und 6 steht dort eine Hilfe, z. B. Stichworte oder der erste Satz.' : '')) + '\n- Nicht so: ' + (E ? '„Put the verbs into the simple past.“' : '„Mets les verbes au passé composé.“') + '\n- Sondern so: ' + (zp ? '„a) Outline what happens to Zoe on her first day (about ' + (klasse === 9 ? 40 : 50) + ' words). b) Explain how the text shows that she feels left out (about ' + (klasse === 9 ? 60 : 80) + ' words). c) That evening Zoe writes in her diary. She thinks about the day and about what she wants to change. Write her diary entry (about ' + (klasse === 9 ? 70 : 100) + ' words).“' : E ? '„You are back from your class trip to London. Write an e-mail to your friend Sam (about ' + w[1] + ' words). Tell him what you did' + (kurzA ? ' and what went wrong' : ', describe one thing that went wrong and explain how it ended') + '.“' : '„Tu rentres de vacances. Écris un e-mail à ton corres (' + (w ? w[1] : 100) + ' mots environ). Raconte ce que tu as fait' + (kurzA ? ' et ce qui n’a pas marché' : ', décris un moment drôle et explique ce qui n’a pas marché') + '.“') +
+    (mittlung ? '\nSprachmittlung: Unter „material“ steht ein deutscher Text, z. B. ein Flyer, eine Einladung oder ein Zeitungsbericht. Er hat ' + (klasse <= 6 ? '60 bis 100' : klasse <= 8 ? '80 bis 130' : '150 bis 250') + ' Wörter und enthält mehr, als gebraucht wird. Der Adressat versteht kein Deutsch und hat bestimmte Wünsche, z. B. wenig Geld, nur am Wochenende Zeit oder Höhenangst. Deshalb passt nur ein Teil der Informationen. Der Auftrag nennt Situation, Adressat, Textsorte und Wortzahl. Die Lernenden wählen aus, geben den Inhalt sinngemäß wieder und erklären, was der Adressat nicht kennen kann. Sie übersetzen nicht Wort für Wort.' : '') +
     (v.wahl && !v.wahl.darstellung ? '' : '\nDie Punkte der Schreibaufgabe' + (mittlung ? ' und der Sprachmittlung' : '') + ' bewerten nur den Inhalt. Die Sprache wird unter „darstellung“ bewertet und wiegt mehr als der Inhalt. „darstellung“ hat drei Kriterien: kommunikative Textgestaltung, Ausdruck und sprachliche Mittel, Sprachrichtigkeit.') + '\nSchreibe alle Aufträge, Antworten und Musterlösungen auf ' + (E ? 'Englisch (britische Schreibweise)' : 'Französisch') + ', passend zum Lernstand von Klasse ' + klasse + (nv ? ' (Kernlehrplan: Niveau ' + nv + ' am Ende von Klasse ' + ns + ')' : '') + '. „titel“, „untertitel“, „kriterien“ und „hinweise“ bleiben deutsch. Grammatische Kategorien nennst du so, wie sie im Unterricht heißen.';
 }
 function dauerText(v) {
@@ -1001,10 +1017,11 @@ function massstab(v, typen) {
   r.push('Jede Aufgabe ist auch dann lösbar, wenn eine frühere falsch ist.');
   r.push('Jeder Auftrag sagt eindeutig, was zu tun ist (z. B. markiere, bestimme, erkläre, begründe), und nennt Abschnitt, Anzahl oder Umfang. Keine Ja/Nein-Fragen ohne Begründung.');
   if (!de && typen.lesen) r.push('Fragen und Antworten zum Text sind anders formuliert als der Text. Abschreiben oder Allgemeinwissen allein reicht nicht.');
+  if (!de && typen.aussagen) r.push('Aussagen zum Text: Jede zählt einen Punkt und enthält nur eine Information. Sie stehen in der Reihenfolge des Textes. ' + (v.fach === 'Englisch' ? '„wrong“ gilt nur, wenn der Text etwas anderes sagt, „not in the text“' : '„faux“ gilt nur, wenn der Text etwas anderes sagt, „pas dans le texte“') + ' nur, wenn er dazu schweigt. Alle drei Antworten kommen in unregelmäßiger Folge vor.' + (v.klasse >= 9 ? ' Mindestens ein Drittel der Aussagen verlangt, etwas zu erschließen, z. B. einen Grund, eine Haltung oder eine Absicht.' : ''));
   if (typen.ankreuzen) r.push('ankreuzen: Falsche Antworten greifen typische Fehler auf und klingen plausibel. Alle Antworten sind etwa gleich lang. Die richtigen stehen unregelmäßig verteilt: nicht alle oben und nicht abwechselnd richtig, falsch, richtig, falsch.');
   if (typen.zuordnen) r.push('zuordnen: Mindestens eine Kategorie bleibt übrig oder kommt mehrfach vor, sonst ergibt sich die letzte Lösung von selbst. Das steht auch im Auftrag.');
   if (typen.einsetzen) r.push(de ? 'einsetzen: Die Sätze ergeben nacheinander einen zusammenhängenden Text. Jede Lücke prüft genau eine Regel, und nur eine Form passt.'
-    : 'einsetzen: Jede Aufgabe ist ein eigener zusammenhängender Text zum gemeinsamen Thema, z. B. ein Tagebucheintrag, eine Nachricht oder ein Dialog. Jede Lücke zählt einen Punkt und prüft genau eine Regel. Nur eine Form passt.' + (englisch(v).l ? ' Verteile die Lücken auf diese Fälle: ' + englisch(v).l + '.' : '') + ' Höchstens jede vierte Lücke verlangt eine andere, schon bekannte Form. So müssen die Lernenden entscheiden und setzen nicht mechanisch ein.');
+    : 'einsetzen: Jede Aufgabe ist ein eigener zusammenhängender Text zum gemeinsamen Thema, z. B. ein Tagebucheintrag, eine Nachricht oder ein Dialog. Auf etwa 12 bis 15 Wörter kommt eine Lücke, ein Eintrag in „saetze“ darf dafür auch Sätze ohne Lücke enthalten. Jede Lücke zählt einen Punkt und prüft genau eine Regel. Nur eine Form passt.' + (englisch(v).l ? ' Verteile die Lücken auf diese Fälle: ' + englisch(v).l + '.' : '') + ' Höchstens jede vierte Lücke verlangt eine andere, schon bekannte Form. So müssen die Lernenden entscheiden und setzen nicht mechanisch ein.');
   if (typen.heft) r.push('heft: 2 bis 5 Kriterien je Aufgabe. Jedes beschreibt etwas, das man im Text der Lernenden sehen kann, und lässt andere richtige Lösungen zu. Die Musterlösung hält den verlangten Umfang selbst ein.');
   r.push(dauerText(v));
   if (f) r.push('Typische Fehler laut amtlichen ' + (de ? 'Auswertungen: ' : 'Tests: ') + f + '. Nutze sie für falsche Antworten und ' + (de ? 'Grenzfälle.' : 'Lücken.'));
@@ -1018,11 +1035,13 @@ function vorbilder(v) {
     '- Übernimm nur Aufbau, Anspruch und Art der Bewertung. Schreibe weder Texte noch Aufgaben ab.\n' +
     '- Trage unter „orientierung“ nur Quellen ein, die du wirklich geöffnet hast. Kannst du nichts öffnen, bleibt die Liste leer. Erfinde keine Quelle.';
 }
-/* Welche Aufgabentypen kommen vor? → { typ: Bereich }, dazu lesen, mittlung und die Lückenformate form, auswahl, fehler */
+/* Welche Aufgabentypen kommen vor? → { typ: Bereich }, dazu lesen, mittlung, aussagen (zum Text) und die Lückenformate form, auswahl, fehler */
 function typenVon(A) {
   var r = {};
   A.aufgaben.forEach(function (t) {
-    r[t.typ] = r[t.typ] || t.bereich; if (t.bereich === 'lesen' || t.bereich === 'mittlung') r[t.bereich] = 1;
+    if (t.bereich === 'lesen' || t.bereich === 'mittlung') r[t.bereich] = 1;
+    if (t.typ === 'einsetzen' && t.bereich === 'lesen') { r.aussagen = 1; return; }
+    r[t.typ] = r[t.typ] || t.bereich;
     if (t.typ === 'einsetzen') r[t.saetze.some(function (s) { return s.wahl; }) ? 'auswahl' : /\b(wrong|mistakes?|errors?|faute?s?|faux|fausses?|erreurs?|corrige|falsch|fehler)/i.test(t.auftrag) ? 'fehler' : 'form'] = 1;
   });
   return r;
@@ -1037,7 +1056,8 @@ function bauplan(q, A) {
     if (t.typ === 'anzahl') z += ', Abschnitt ' + t.abschnitt + ', ' + L.anzahl + ' Formen';
     if (t.typ === 'ankreuzen') z += ', ' + t.optionen.length + ' Antworten, davon ' + L.richtig.length + ' richtig';
     if (t.typ === 'zuordnen') z += ', ' + t.stellen.length + ' Stellen in Abschnitt ' + listJoin(t.abschnitte.map(String)) + ', Kategorien: ' + t.kategorien.join(', ');
-    if (t.typ === 'einsetzen') z += ', ' + t.saetze.length + ' Sätze mit zusammen ' + t.saetze.reduce(function (n, x) { return n + x.teile.length - 1; }, 0) + ' Lücken' + (t.saetze.some(function (x) { return x.wahl; }) ? ', Möglichkeiten in Klammern' : '');
+    if (t.typ === 'einsetzen' && t.bereich === 'lesen') z += ', ' + t.saetze.length + ' Aussagen zum Text' + (gemeinsameWahl(t) ? ', Möglichkeiten: ' + gemeinsameWahl(t).join(' / ') : '');
+    else if (t.typ === 'einsetzen') z += ', ' + (A.fach === 'Deutsch' ? '' : 'Text mit ' + lueckenWoerter(t) + ' Wörtern, ') + t.saetze.length + ' Sätze mit zusammen ' + t.saetze.reduce(function (n, x) { return n + x.teile.length - 1; }, 0) + ' Lücken' + (t.saetze.some(function (x) { return x.wahl; }) ? ', Möglichkeiten in Klammern' : '');
     z += '\n  Auftrag: „' + t.auftrag.replace(/\n+/g, ' ') + '“';
     if (t.typ === 'ankreuzen') z += '\n  Antworten: ' + t.optionen.map(function (o) { return '„' + o.text + '“ (' + (has(L.richtig, o.id) ? 'richtig' : 'falsch') + ')'; }).join(', ');
     if (t.typ === 'heft') z += (t.abschnitte.length ? '\n  Angezeigt wird Abschnitt ' + listJoin(t.abschnitte.map(String)) + '.' : '') + (t.material ? '\n  Zusatztext mit ' + wortzahl(t.material) + ' Wörtern.' : '') + (L.muster ? '\n  Musterlösung mit ' + wortzahl(L.muster) + ' Wörtern.' : '') + '\n  Kriterien: ' + L.kriterien.map(function (k) { return k.text + ' (' + k.max + ')'; }).join('; ');
@@ -1052,9 +1072,9 @@ function baueProm(v) {
   if (M) v = Object.assign({}, v, { schwerpunkt: wechsel || schwerpunktVon(v.muster, M), wahl: { darstellung: M.darstellung ? M.darstellung.max : 0 } });
   var F = FAECHER[v.fach], art = v.art === 'probe' ? 'Probearbeit (zum Üben, ohne Note)' : v.art === 'kurz' ? 'schriftliche Übung (höchstens 20 Minuten)' : 'Klassenarbeit', typen = {}, liste = [], summe = 0;
   if (M) { typen = typenVon(M); summe = M.gesamt; }
-  else (v.fach === 'Deutsch' ? bausteine(v) : bausteine(v).sort(function (a, b) { return (RANG[a.id] || 0) - (RANG[b.id] || 0); })).forEach(function (b) { var p = v.wahl[b.id]; if (!p) return; typen[b.typ] = typen[b.typ] || b.bereich; if (b.bereich === 'lesen' || b.bereich === 'mittlung') typen[b.bereich] = 1; if (b.typ === 'einsetzen') typen[b.id === 'einsetzen' ? 'form' : b.id] = 1; summe += p; liste.push('- typ „' + b.typ + '“, bereich „' + b.bereich + '“: ' + b.name + ' (' + b.info + '), ' + p + ' Punkte'); });
+  else (v.fach === 'Deutsch' ? bausteine(v) : bausteine(v).sort(function (a, b) { return (RANG[a.id] || 0) - (RANG[b.id] || 0); })).forEach(function (b) { var p = v.wahl[b.id]; if (!p) return; if (b.bereich === 'lesen' || b.bereich === 'mittlung') typen[b.bereich] = 1; if (b.id === 'lesen') typen.aussagen = 1; else { typen[b.typ] = typen[b.typ] || b.bereich; if (b.typ === 'einsetzen') typen[b.id === 'einsetzen' ? 'form' : b.id] = 1; } summe += p; liste.push('- typ „' + b.typ + '“, bereich „' + b.bereich + '“: ' + b.name + ' (' + b.info + '), ' + p + ' Punkte'); });
   if (!M && v.wahl.darstellung) { summe += v.wahl.darstellung; liste.push('- „darstellung“: ' + F.darstellung + ', ' + v.wahl.darstellung + ' Punkte'); }
-  if (vorlage) Object.keys(TYP).concat('form', 'auswahl', 'fehler').forEach(function (t) { typen[t] = 1; });
+  if (vorlage) Object.keys(TYP).concat('aussagen', 'form', 'auswahl', 'fehler').forEach(function (t) { typen[t] = 1; });
   var s = [], worum = v.schwerpunkt ? ' mit dem Schwerpunkt „' + v.schwerpunkt + '“' : '';
   s.push('Du bist eine erfahrene Lehrkraft für ' + v.fach + ' an einem Gymnasium in Nordrhein-Westfalen. ' + (vorlage ? 'Du überträgst eine vorhandene ' + art + ' für Klasse ' + v.klasse + ' in ein festes Format.' : variante ? 'Du erstellst eine Variante einer bewährten Arbeit: ' + art + ' für Klasse ' + v.klasse + worum + '.' : 'Du erstellst eine ' + art + ' für Klasse ' + v.klasse + worum + '.'));
   s.push('Ein Programm liest deine Antwort ein. Antworte nur mit einem einzigen JSON-Objekt in einem Codeblock. Schreibe keinen Text davor oder danach.');
@@ -1063,7 +1083,7 @@ function baueProm(v) {
       '- Übernimm Text, Aufträge, Reihenfolge und Punkte wörtlich. Verbessere nichts. Melde Tippfehler unter „hinweise“.\n' +
       '- Wähle zu jeder Aufgabe den passenden Typ. Eindeutig prüfbare Aufgaben gehen am iPad (markieren, ankreuzen, anzahl, zuordnen, einsetzen). Alles Umformen, Überarbeiten und freie Schreiben ist „heft“.\n' +
       '- Verlangt eine Aufgabe das Benennen von Begriffen, mache daraus „ankreuzen“ und ergänze eindeutig falsche Antworten.\n' +
-      (v.fach === 'Deutsch' ? '' : '- Ein Text mit unterstrichenen Fehlern wird zu „einsetzen“: An der Stelle des Fehlers steht die Lücke, die falsche Form folgt in Klammern.\n') +
+      (v.fach === 'Deutsch' ? '' : '- Ein Text mit unterstrichenen Fehlern wird zu „einsetzen“: An der Stelle des Fehlers steht die Lücke, die falsche Form folgt in Klammern.\n- Aussagen, die richtig oder falsch sind, werden ebenfalls zu „einsetzen“: Jede endet mit einer Lücke, die Möglichkeiten folgen in Klammern.\n') +
       '- Ordne jeder Aufgabe den richtigen „bereich“ zu. ' + (v.fach === 'Deutsch' ? 'Umformen ohne Zweck ist „grammatik“, auch wenn im Auftrag „überarbeite“ steht. „ueberarbeiten“ gilt nur, wenn Situation, Adressat oder Wirkung genannt sind.' : 'Einzelsätze umformen oder ergänzen ist „grammatik“. „schreiben“ gilt nur für einen eigenen zusammenhängenden Text.') + '\n' +
       '- Gib zu jeder Aufgabe den Anforderungsbereich „afb“ an: ' + AFB + '.\n' +
       (v.art === 'ka' ? '- ' + (v.fach === 'Deutsch' ? 'Eine reine Grammatikarbeit ist als Klassenarbeit in Nordrhein-Westfalen nicht zulässig. Besteht die Arbeit überwiegend aus Grammatikaufgaben' : 'In Nordrhein-Westfalen gehört Schreiben in jede Klassenarbeit' + (v.klasse >= 9 ? ', in Klasse 9 und 10 dazu eine weitere Teilkompetenz' : '') + '. Fehlt etwas davon') + ', ändere nichts, sondern formuliere unter „hinweise“ einen passenden Auftrag als Vorschlag.\n' : '') +
@@ -1407,9 +1427,27 @@ function musterText(m) {
 
 /* Merkmale amtlicher Fremdsprachen-Arbeiten: vielseitige Lücken, Schreibaufgabe mit Textsorte, Adressat und passendem Umfang */
 function lueckenzahl(t) { return t.saetze.reduce(function (n, s) { return n + s.teile.length - 1; }, 0); }
+/* Satz ohne die Klammern hinter den Lücken, z steht in jeder Lücke */
+function satzMit(s, z) { return s.teile.map(function (x, i) { return i ? x.replace(/^\s*\([^()]*\)/, '') : x; }).join(z).replace(/\s+/g, ' ').trim(); }
+/* Länge des fertigen Lückentextes: jede Lücke zählt als ein Wort */
+function lueckenWoerter(t) { return wortzahl(t.saetze.map(function (s) { return satzMit(s, 'x'); }).join(' ')); }
+/* Lassen sich die Antworten auf Aussagen zum Text erraten? w: Lösungen der Reihe nach, m: Möglichkeiten → Hinweis oder '' */
+function folgeText(w, m) {
+  var n = m.map(function (x) { return w.filter(function (y) { return y === x; }).length; }), nie = m.filter(function (x, i) { return !n[i]; }), max = Math.max.apply(null, n), wechsel = w.filter(function (x, i) { return i && x !== w[i - 1]; }).length;
+  if (nie.length) return 'Die Antwort „' + nie[0] + '“ stimmt nie. Alle Antworten sollen vorkommen.';
+  if (max * 3 > w.length * 2) return 'Bei ' + max + ' von ' + w.length + ' Aussagen stimmt „' + m[n.indexOf(max)] + '“. Das lässt sich erraten.';
+  if (w.length > 4 && wechsel === m.length - 1) return 'Gleiche Antworten stehen direkt hintereinander. Das lässt sich erraten.';
+  return w.length > m.length + 2 && w.every(function (x, i) { return i < m.length || x === w[i - m.length]; }) ? 'Die Antworten wiederholen sich in fester Reihenfolge. Das lässt sich erraten.' : '';
+}
 function fremdspracheCheck(A, v, je, von, heft) {
-  var L = von('einsetzen'), n = L.reduce(function (s, t) { return s + lueckenzahl(t); }, 0), nein = false, frage = false, en = A.fach === 'Englisch';
-  je(L, 'Punkte und Lücken passen zusammen', function (t) { var z = lueckenzahl(t); return t.max % z && z % t.max ? t.max + ' Punkte für ' + z + ' Lücken gehen nicht glatt auf. Üblich ist ein Punkt je Lücke.' : ''; });
+  var AU = von('einsetzen').filter(function (t) { return t.bereich === 'lesen' && t.saetze.length > 3 && gemeinsameWahl(t); }), L = von('einsetzen').filter(function (t) { return t.bereich !== 'lesen'; }), n = L.reduce(function (s, t) { return s + lueckenzahl(t); }, 0), nein = false, frage = false, en = A.fach === 'Englisch';
+  je(AU, 'Aussagen zum Text: Die Antworten lassen sich nicht erraten', function (t) {
+    return folgeText(t.saetze.map(function (s) { return kleinApo(t.loesung.luecken[s.id][0][0]); }), gemeinsameWahl(t).map(kleinApo));
+  });
+  je(L.filter(function (t) { return lueckenzahl(t) >= 6; }), 'Die Lücken stehen in einem ausreichend langen Text', function (t) {
+    var z = lueckenzahl(t), w = lueckenWoerter(t); return w < 8 * z ? z + ' Lücken in einem Text mit nur ' + w + ' Wörtern. In amtlichen Tests sind es etwa 11 bis 18 Wörter je Lücke. So bleibt der Zusammenhang erkennbar.' : '';
+  });
+  je(von('einsetzen'), 'Punkte und Lücken passen zusammen', function (t) { var z = lueckenzahl(t); return t.max % z && z % t.max ? t.max + ' Punkte für ' + z + ' Lücken gehen nicht glatt auf. Üblich ist ein Punkt je Lücke.' : ''; });
   je(L.filter(function (t) { return t.loesung.regeln && lueckenzahl(t) >= 6; }), 'Die Lücken prüfen verschiedene Regeln', function (t) {
     var R = []; Object.keys(t.loesung.regeln).forEach(function (id) { t.loesung.regeln[id].forEach(function (x) { if (x) R.push(x.toLowerCase()); }); });
     var w = R.filter(function (x, i) { return R.indexOf(x) === i; }).length; return w * 3 < R.length ? R.length + ' Lücken prüfen nur ' + (w === 1 ? 'eine Regel' : w + ' verschiedene Regeln') + '. In amtlichen Tests wechselt die Regel von Lücke zu Lücke.' : '';
@@ -1474,7 +1512,10 @@ function pruefeDidaktik(q, A, art) {
     return n >= u.min && n <= u.max ? '' : 'Verlangt ' + (/^\d* ?Satz$|^1 Satz/.test(u.text) ? 'ist ' : 'sind ') + u.text + ', die Musterlösung hat ' + n + '.';
   });
   if (A.fach !== 'Deutsch') fremdspracheCheck(A, vorgabenVon(q, A, art), je, von, heft);
-  function zit(t) { return zitateMitStelle(A, t.auftrag).concat(t.typ === 'heft' ? zitateMitStelle(A, t.loesung.muster) : []); }
+  function zit(t) {
+    var R = t.typ === 'einsetzen' && t.loesung.regeln || {}, z = zitateMitStelle(A, t.auftrag).concat(t.typ === 'heft' ? zitateMitStelle(A, t.loesung.muster) : []);
+    Object.keys(R).forEach(function (id) { R[id].forEach(function (x) { z = z.concat(zitateMitStelle(A, x)); }); }); return z;
+  }
   je(T.filter(function (t) { return zit(t).length; }), 'Zitate stehen wörtlich im genannten Abschnitt', function (t) {
     var f = zit(t).filter(function (x) { return !x.ok; })[0]; return f ? 'Das Zitat „' + kurz(f.text, 80) + '“ steht so nicht in Abschnitt ' + f.a + '.' : '';
   });
@@ -1569,7 +1610,7 @@ function bewerteZuordnen(A, t, ans) {
 function apo(v) { return String(v).replace(/[’‘´`ʼ]/g, "'"); }
 function abstandEins(a, b) { if (Math.abs(a.length - b.length) > 1 || a === b) return false; var i = 0; while (i < a.length && a[i] === b[i]) i++; return a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1); }
 function bewerteEinsetzen(A, t, ans, dec) {
-  var good = 0, all = 0, deine = [], loes = [], grenz = [];
+  var good = 0, all = 0, deine = [], loes = [], grenz = [], aus = t.bereich === 'lesen' && gemeinsameWahl(t);
   t.saetze.forEach(function (x, k) {
     var mine = lueckenOf(ans, x), L = t.loesung.luecken[x.id], teile = [];
     mine.forEach(function (v, j) {
@@ -1584,7 +1625,9 @@ function bewerteEinsetzen(A, t, ans, dec) {
       teile.push(v + (d === 1 ? ' ✓' : d === 0 || (dec && dec.__final) ? ' ✗' : ' ?'));
     });
     var R = (t.loesung.regeln || {})[x.id] || [];
-    deine.push((k + 1) + ': ' + teile.join(' | ')); loes.push((k + 1) + ': ' + L.map(function (a, j) { return a.join(' / ') + (R[j] ? ' (' + R[j] + ')' : ''); }).join(' | '));
+    /* Aussagen zum Text: Antwort in Anführungszeichen („wrong“ – richtig), in der Lösung steht auch die Aussage */
+    if (aus) teile = teile.map(function (y) { return y.replace(/^(.*?)( [✓✗?])$/, '„$1“$2'); });
+    deine.push((k + 1) + ': ' + teile.join(' | ')); loes.push((k + 1) + ': ' + L.map(function (a, j) { return a.join(' / ') + (aus ? ' – ' + kurz(satzMit(x, ''), 160) : '') + (R[j] ? ' (' + R[j] + ')' : ''); }).join(' | '));
   });
   return { p: all ? good * t.max / all : 0, grenz: grenz, deine: deine, loesung: loes };
 }
@@ -1845,6 +1888,7 @@ function heftInhalt(A, t) { return absHtml(A, t.abschnitte) + (t.material ? '<di
 /* Fragen zum Inhalt brauchen den ganzen Text: im Querformat daneben, sonst zum Ausklappen */
 function zumInhalt(t) { return t.bereich === 'lesen'; }
 function ltextHtml(A, offen) { return '<details class="ltext"' + (offen ? ' open' : '') + '><summary><span>Text anzeigen</span><span>Text ausblenden</span></summary><div class="readtext">' + textHtml(A) + '</div></details>'; }
+function mitText(t, inhalt) { return zumInhalt(t) ? '<div class="sp-l">' + ltextHtml(S.arbeit, window.matchMedia('(orientation:landscape) and (min-width:960px)').matches) + '</div><div class="sp-r">' + inhalt + '</div>' : inhalt; }
 function taskHtml(t) {
   S.run.last = t.nr;
   var head = '<div class="q' + (t.auftrag.length > 220 ? ' lang' : '') + '"><span class="nr">' + esc(t.nr) + '</span>' + zeilen(t.auftrag) + '</div>';
@@ -1857,31 +1901,37 @@ function taskHtml(t) {
       '<div class="sp-r">' + (t.typ === 'anzahl' ? countHtml(t) : '') + '<div id="tray">' + trayHtml(t) + '</div>' + '</div></div>';
   }
   if (t.typ === 'ankreuzen') {
-    var x = ticksOf(ans(t.nr)), lese = zumInhalt(t);
-    return '<div class="task' + (lese ? ' lese' : '') + '">' + head + (t.mehrere !== false ? '<div class="how"><p><b>Mehrere Antworten</b> sind richtig.</p></div>' : '') +
-      (t.abzug !== false ? '<div class="warnbox"><b>Achtung – nicht einfach alles ankreuzen:</b> Eine falsche Antwort kostet Punkte.</div>' : '') +
-      (lese ? '<div class="sp-l">' + ltextHtml(S.arbeit, window.matchMedia('(orientation:landscape) and (min-width:960px)').matches) + '</div><div class="sp-r">' : '') +
-      (t.optionen || []).map(function (o) { var on = has(x, o.id); return '<button type="button" class="opt" data-opt="' + esc(o.id) + '" aria-pressed="' + on + '"><span class="box">' + (on ? '✓' : '') + '</span>' + esc(o.text) + '</button>'; }).join('') + (lese ? '</div>' : '') + '</div>';
+    var x = ticksOf(ans(t.nr));
+    return '<div class="task' + (zumInhalt(t) ? ' lese' : '') + '">' + head + (t.mehrere !== false ? '<div class="how"><p><b>Mehrere Antworten</b> sind richtig.</p></div>' : '') +
+      (t.abzug !== false ? '<div class="warnbox"><b>Achtung – nicht einfach alles ankreuzen:</b> Eine falsche Antwort kostet Punkte.</div>' : '') + mitText(t,
+      (t.optionen || []).map(function (o) { var on = has(x, o.id); return '<button type="button" class="opt" data-opt="' + esc(o.id) + '" aria-pressed="' + on + '"><span class="box">' + (on ? '✓' : '') + '</span>' + esc(o.text) + '</button>'; }).join('')) + '</div>';
   }
   if (t.typ === 'zuordnen') return '<div class="task">' + head + '<div class="how"><p>Wähle zu jeder <b>grau hinterlegten</b> Stelle aus: <b>' + esc(t.kategorieName) + '</b>.</p></div><div id="z4">' + zuordnenHtml(t) + '</div></div>';
   if (t.typ === 'einsetzen') {
-    var a = ans(t.nr);
-    return '<div class="task">' + head + '<ol class="luecken">' + (t.saetze || []).map(function (s) {
+    var a = ans(t.nr), fest = gemeinsameWahl(t);
+    return '<div class="task' + (zumInhalt(t) ? ' lese aus' : '') + '">' + head + mitText(t, '<ol class="luecken">' + (t.saetze || []).map(function (s) {
       var v = lueckenOf(a, s);
       return '<li>' + s.teile.map(function (p, i) {
         var war = i && moeglich(s, i - 1), m = i ? /^([.,;:!?]*)([\s\S]*)$/.exec(war ? p.replace(/^\s*\([^()]*\)/, '') : p) : ['', '', p];
-        return (i ? esc(m[1]) + (war ? '</span></span>' : '</span>') : '') + esc(m[2]) + (i < s.teile.length - 1 ? lueckeHtml(s, i, v[i]) : '');
+        return (i ? esc(m[1]) + (war ? '</span></span>' : '</span>') : '') + esc(m[2]) + (i < s.teile.length - 1 ? lueckeHtml(s, i, v[i], fest) : '');
       }).join('') + '</li>';
-    }).join('') + '</ol></div>';
+    }).join('') + '</ol>') + '</div>';
   }
   return '';
 }
 function moeglich(s, k) { var w = s.wahl && s.wahl[k]; return Array.isArray(w) && w.length > 1 ? w : null; }
-/* Eine Lücke: zum Tippen oder mit Möglichkeiten zum Antippen. Alphabetisch, damit die Reihenfolge nichts verrät. Der Aufrufer schließt nach dem Satzzeichen. */
-function lueckeHtml(s, k, wert) {
+function kleinApo(x) { return apo(x).toLowerCase(); }
+/* Haben alle Lücken dieselben Möglichkeiten, z. B. right / wrong / not in the text? → Möglichkeiten in der Reihenfolge des ersten Satzes, sonst null */
+function gemeinsameWahl(t) {
+  var S = t.saetze || [], w = S[0] && moeglich(S[0], 0); function satz(l) { return l.map(kleinApo).sort().join('|'); }
+  return w && S.every(function (s) { return s.teile.slice(1).every(function (_, k) { var m = moeglich(s, k); return m && satz(m) === satz(w); }); }) ? w : null;
+}
+/* Eine Lücke: zum Tippen oder mit Möglichkeiten zum Antippen. Alphabetisch, damit die Reihenfolge nichts verrät. Sind sie überall gleich (fest), bleibt die Reihenfolge. Der Aufrufer schließt nach dem Satzzeichen. */
+function lueckeHtml(s, k, wert, fest) {
   var ort = ' data-satz="' + esc(s.id) + '" data-k="' + k + '"', was = 'Satz ' + esc(String(s.id).slice(1)) + ', Lücke ' + (k + 1), w = moeglich(s, k);
+  function platz(x) { return fest.map(kleinApo).indexOf(kleinApo(x)); }
   if (!w) return '<span class="lw"><input type="text" class="luecke"' + ort + ' value="' + esc(wert) + '" maxlength="80" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="' + was + '">';
-  return '<span class="wg" role="group" aria-label="' + was + '">' + w.map(String).sort(function (a, b) { return a.localeCompare(b); }).map(function (x, i) { return (i === w.length - 1 ? '<span class="lw">' : '') + '<button type="button" class="wb"' + ort + ' data-w="' + esc(x) + '" aria-pressed="' + (x === wert) + '">' + esc(x) + '</button>'; }).join('');
+  return '<span class="wg" role="group" aria-label="' + was + '">' + w.map(String).sort(function (a, b) { return fest ? platz(a) - platz(b) : a.localeCompare(b); }).map(function (x, i) { return (i === w.length - 1 ? '<span class="lw">' : '') + '<button type="button" class="wb"' + ort + ' data-w="' + esc(x) + '" aria-pressed="' + (x === wert) + '">' + esc(x) + '</button>'; }).join('');
 }
 function setzeLuecke(t, el, wert) {
   var a = ans(t.nr), s = el.getAttribute('data-satz'), n = +el.getAttribute('data-k'); if (!a.l || typeof a.l !== 'object' || Array.isArray(a.l)) a.l = {}; if (!Array.isArray(a.l[s])) a.l[s] = [];
@@ -1957,7 +2007,7 @@ function summaryOf(t) {
   if (t.typ === 'ankreuzen') { k = ticksOf(a).length; return k ? k + ' Antwort' + (k === 1 ? '' : 'en') + ' angekreuzt' : 'noch nichts angekreuzt'; }
   if (t.typ === 'anzahl') { k = countOf(a); return k === null ? 'noch keine Anzahl eingetragen' : 'Anzahl: ' + k; }
   if (t.typ === 'zuordnen') { var s = werteOf(a); return t.stellen.filter(function (q) { return !!s[q.id]; }).length + ' von ' + t.stellen.length + ' zugeordnet'; }
-  var voll = 0, alle = 0; t.saetze.forEach(function (q) { lueckenOf(a, q).forEach(function (v) { alle++; if (v.trim()) voll++; }); }); return voll + ' von ' + alle + ' Lücken gefüllt';
+  var voll = 0, alle = 0; t.saetze.forEach(function (q) { lueckenOf(a, q).forEach(function (v) { alle++; if (v.trim()) voll++; }); }); return voll + ' von ' + alle + (zumInhalt(t) && gemeinsameWahl(t) ? ' Aussagen beantwortet' : ' Lücken gefüllt');
 }
 function missing() { return iPadTasks(S.arbeit).filter(function (t) { return !isDone(t, S.run.answers[t.nr]); }).map(function (t) { return t.nr; }); }
 function abgabeHtml() {
@@ -2849,8 +2899,8 @@ function pdfZelle(z, size, bold, w) {
   (Array.isArray(z) ? z : [{ t: z, b: bold }]).forEach(function (p) { pdfWrapMulti(p.t, size, !!p.b, w).forEach(function (ln) { out.push({ t: ln, b: !!p.b, g: p.g || 0 }); }); });
   return out;
 }
-/* seite(): beginnt eine neue Seite und gibt die obere Kante zurück; limit: untere Kante */
-function pdfTabelle(doc, top, cols, rows, size, limit, seite) {
+/* seite(): beginnt eine neue Seite und gibt die obere Kante zurück; limit: untere Kante; titel steht nie ohne die erste Zeile */
+function pdfTabelle(doc, top, cols, rows, size, limit, seite, titel) {
   var x0 = PDF_M, cw = PDF_W - 2 * PDF_M, lh = size * 1.3, pad = size * 0.42, hs = Math.max(7.5, size * 0.85), kopf = hs * 1.3 + 3;
   function header() {
     var cx = x0; cols.forEach(function (c) { var w = c.f * cw; if (c.t) doc.text(c.c ? cx + w / 2 : cx, top, c.t, hs, { bold: true, gray: 0.3, align: c.c ? 'center' : 'left' }); cx += w; });
@@ -2858,11 +2908,13 @@ function pdfTabelle(doc, top, cols, rows, size, limit, seite) {
   }
   var alle = rows.map(function (r) { var cells = r.z.map(function (z, i) { return pdfZelle(z, size, cols[i].b, cols[i].f * cw - 8 - (i === 1 && r.ein ? 10 : 0)); }); return { r: r, cells: cells, n: Math.max.apply(null, cells.map(function (c) { return c.length; })) }; });
   function hoehe(a) { return a.n * lh + 2 * pad; }
-  if (alle.length && top + kopf + Math.min(hoehe(alle[0]), 90) > limit) top = seite();
+  /* Bleibt Zeile ri auf der Seite, wenn sie bei y beginnt? Nur sehr lange Zeilen brechen um */
+  function passt(ri, y) { var a = alle[ri], n = alle[ri + 1], h = hoehe(a); return y + h + (n && n.r.ein && !a.r.ein ? Math.min(60, hoehe(n)) : 0) <= limit || (h >= (limit - PDF_M) * 0.45 && limit - y >= 6 * lh); }
+  if (alle.length && !passt(0, top + (titel ? 17 : 0) + kopf)) top = seite();
+  if (titel) { doc.text(x0, top, titel, 11, { bold: true }); top += 17; }
   header();
   alle.forEach(function (a, ri) {
-    var ab = 0, h = hoehe(a), mit = h + (alle[ri + 1] && alle[ri + 1].r.ein && !a.r.ein ? Math.min(60, hoehe(alle[ri + 1])) : 0);
-    if (top + mit > limit && (h < (limit - PDF_M) * 0.45 || limit - top < 6 * lh)) { top = seite(); header(); }
+    var ab = 0; if (ri && !passt(ri, top)) { top = seite(); header(); }
     while (true) {
       var platz = Math.max(1, Math.floor((limit - top - 2 * pad) / lh + 0.001)), bis = Math.min(a.n, ab + platz), cx = x0;
       a.cells.forEach(function (c, i) { var w = cols[i].f * cw; c.slice(ab, bis).forEach(function (ln, k) { doc.text(cols[i].c ? cx + w / 2 : cx + (i === 1 && a.r.ein ? 10 : 0), top + pad + k * lh, ln.t, size, { bold: ln.b, gray: ln.g, align: cols[i].c ? 'center' : 'left' }); }); cx += w; });
@@ -2898,28 +2950,25 @@ function pdfReport(d, rows) {
   rows.forEach(function (x, xi) {
     var f = fin[xi], von = doc.pages.length, wer = (d.opts.idm === 'nr' ? 'Nummer ' : '') + x.r.kennung, t = neu('sheet', wer);
     function weiter() { var y = neu('sheet', wer); doc.text(L, y, wer, 9.5, { bold: true }); doc.text(R, y, d.title + ', ' + date, 9, { gray: 0.35, align: 'right' }); return y + 20; }
-    function ueber(txt) { if (t + 60 > LIMIT) t = weiter(); doc.text(L, t, txt, 11, { bold: true }); t += 17; }
     pdfWrap(A.titel, 15, true, CW).forEach(function (ln) { doc.text(L, t, ln, 15, { bold: true }); t += 19; });
     if (A.untertitel) pdfWrap(A.untertitel, 9.5, false, CW).forEach(function (ln) { doc.text(L, t, ln, 9.5, { gray: 0.35 }); t += 12; });
     t += 8; doc.text(L, t, (d.opts.idm === 'nr' ? 'Nummer ' : 'Kürzel: ') + x.r.kennung, 12.5, { bold: true }); doc.text(R, t + 2, d.title + ', ' + date, 9.5, { gray: 0.35, align: 'right' }); t += 27;
     if (tasks.length) {
-      ueber('Am iPad (vorkorrigiert)');
-      t = pdfTabelle(doc, t, iCols, tasks.map(function (k) { var r = f.tasks[k.nr]; return { z: [k.nr, r.deine.join('\n').replace(/ ✓/g, ' – richtig').replace(/ ✗/g, ' – falsch'), r.loesung.join('\n'), pts(r.p) + ' / ' + k.max] }; }), SZ, LIMIT, weiter);
+      t = pdfTabelle(doc, t, iCols, tasks.map(function (k) { var r = f.tasks[k.nr]; return { z: [k.nr, r.deine.join('\n').replace(/ ✓/g, ' – richtig').replace(/ ✗/g, ' – falsch'), r.loesung.join('\n'), pts(r.p) + ' / ' + k.max] }; }), SZ, LIMIT, weiter, 'Am iPad (vorkorrigiert)');
       if (t + 20 > LIMIT) t = weiter();
       doc.text(R, t + 6, 'Summe am iPad: ' + pts(f.sum) + ' / ' + ipadMax, 10.5, { bold: true, align: 'right' }); t += 32;
     }
     if (heft.length) {
-      ueber('Im Heft');
       var hr = [];
       heft.forEach(function (k) {
         var lz = [{ t: k.auftrag, b: true }]; if (k.loesung && k.loesung.muster) lz.push({ t: 'Lösungsvorschlag: ' + k.loesung.muster, g: 0.2 });
         hr.push({ z: [k.nr, lz, blank + k.max] }); ((k.loesung && k.loesung.kriterien) || []).forEach(function (c) { hr.push({ ein: true, z: ['', c.text, blank + c.max] }); });
       });
-      t = pdfTabelle(doc, t, hCols, hr, SZ, LIMIT, weiter) + 20;
+      t = pdfTabelle(doc, t, hCols, hr, SZ, LIMIT, weiter, 'Im Heft') + 20;
     }
     if (A.darstellung) {
       var dk = A.darstellung.kriterien || [];
-      if (dk.length > 1) { ueber(dar); t = pdfTabelle(doc, t, [{ t: '', f: 0.07 }, { t: 'Kriterium', f: 0.78 }, { t: 'Punkte', f: 0.15, c: true }], dk.map(function (c) { return { z: ['', c.text, blank + c.max] }; }), SZ, LIMIT, weiter) + 20; }
+      if (dk.length > 1) t = pdfTabelle(doc, t, [{ t: '', f: 0.07 }, { t: 'Kriterium', f: 0.78 }, { t: 'Punkte', f: 0.15, c: true }], dk.map(function (c) { return { z: ['', c.text, blank + c.max] }; }), SZ, LIMIT, weiter, dar) + 20;
     }
     /* Summen, Notenschlüssel und Unterschrift bleiben zusammen und stehen unten auf der letzten Seite */
     var sums = []; if (tasks.length && (heft.length || A.darstellung)) sums.push(['Am iPad', pts(f.sum) + ' / ' + ipadMax]); if (heft.length) sums.push(['Im Heft', blank + heftMax]); if (A.darstellung) sums.push([dar, blank + A.darstellung.max]);
